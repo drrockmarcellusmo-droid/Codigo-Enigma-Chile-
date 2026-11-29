@@ -1,0 +1,300 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Recuperación del Kursk</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Animación de 30 s: cómo se recuperó el Kursk (2001). draw(t) dibuja el cuadro en el segundo t.
+const W=1920,H=1080,c=document.getElementById('c'),g=c.getContext('2d');
+const SURF=200,SEA=930,PXM=(SEA-SURF)/108;        // superficie, fondo (108 m), px por metro
+const R=62,X0=430,X1=1500,CY=SEA-R-4;             // casco ~155 m x 18 m, a escala
+const CUT=X1-150,SAIL=X1-560,TRAVEL=1150,FY=590;
+const BX0=500,BX1=1560,DECK=SURF-26,KEEL=SURF+44; // barcaza Giant 4
+const LIFT=(CY-R)-(KEEL+92); // la torre queda justo bajo la barcaza
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u;
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1),ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const rnd=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const fade=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+const HOLES=[...Array(26)].map((_,i)=>({x:X0+230+i*(CUT-70-(X0+230))/25,y:CY-R+(i%2?7:17)}));
+const KEYS=[[0,1,960,FY],[3.8,1,960,FY],[4.8,1.85,CUT-40,CY-70],[8.8,1.85,CUT-40,CY-70],[9.8,1.45,860,CY-120],[13.8,1.45,860,CY-120],[14.8,1,960,FY],[25,1,960,FY],[28.4,1,960+TRAVEL,FY],[30,1,960+TRAVEL,FY]];
+function cam(t){for(let i=0;i<KEYS.length-1;i++){const a=KEYS[i],b=KEYS[i+1];if(t<=b[0]){const u=ease(seg(t,a[0],b[0]));return[lerp(a[1],b[1],u),lerp(a[2],b[2],u),lerp(a[3],b[3],u)]}}return KEYS[KEYS.length-1].slice(1)}
+const seabedY=x=>{const near=x>X0-120&&x<X1+120?0.15:1;return SEA+near*(7*Math.sin(x*.011)+5*Math.sin(x*.037+1))};
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+
+// ---------- mundo ----------
+function background(t){
+  let gr=g.createLinearGradient(0,-600,0,SURF);gr.addColorStop(0,'#1a2230');gr.addColorStop(1,'#5d6c7d');
+  g.fillStyle=gr;g.fillRect(-3000,-1500,9000,SURF+1500);
+  g.fillStyle='rgba(200,210,220,.08)';for(let i=0;i<8;i++){g.beginPath();g.ellipse(-200+i*700+((t*8)%700),60+rnd(i)*80,260,40,0,0,7);g.fill()}
+  gr=g.createLinearGradient(0,SURF,0,SEA+150);gr.addColorStop(0,'#1f5a78');gr.addColorStop(.45,'#0d2f45');gr.addColorStop(1,'#03111b');
+  g.fillStyle=gr;g.fillRect(-3000,SURF,9000,1600);
+  g.save();g.globalCompositeOperation='lighter';
+  for(let i=0;i<14;i++){const x=-600+i*420+Math.sin(t*.6+i)*40;const gg=g.createLinearGradient(0,SURF,0,SURF+620);gg.addColorStop(0,'rgba(120,190,220,.10)');gg.addColorStop(1,'rgba(120,190,220,0)');
+    g.fillStyle=gg;g.beginPath();g.moveTo(x,SURF);g.lineTo(x+90,SURF);g.lineTo(x+260,SURF+620);g.lineTo(x+120,SURF+620);g.fill()}
+  g.restore();
+}
+function seabed(){
+  g.beginPath();g.moveTo(-3000,SEA+600);for(let x=-3000;x<=6000;x+=20)g.lineTo(x,seabedY(x));
+  // costa de Múrmansk a la derecha
+  g.lineTo(6000,SEA+600);g.closePath();
+  const gr=g.createLinearGradient(0,SEA-10,0,SEA+150);gr.addColorStop(0,'#4a4636');gr.addColorStop(1,'#1c1a14');g.fillStyle=gr;g.fill();
+  for(let i=0;i<90;i++){const x=-1500+i*80+rnd(i)*60;g.fillStyle='rgba(30,28,22,.9)';g.beginPath();g.ellipse(x,seabedY(x)+6,8+rnd(i+5)*18,5+rnd(i+9)*6,0,0,7);g.fill()}
+}
+function coast(){
+  const x0=2800;g.beginPath();g.moveTo(x0,SEA+200);g.lineTo(x0+40,SEA);g.lineTo(x0+130,SURF+40);g.lineTo(x0+150,SURF-10);g.lineTo(x0+260,SURF-40);
+  g.lineTo(x0+420,SURF-170);g.lineTo(x0+560,SURF-110);g.lineTo(x0+720,SURF-260);g.lineTo(x0+900,SURF-150);g.lineTo(x0+1300,SURF-200);g.lineTo(x0+1300,SEA+200);g.closePath();
+  g.fillStyle='#2f3431';g.fill();
+  g.fillStyle='#d9e0e6';g.beginPath();g.moveTo(x0+380,SURF-140);g.lineTo(x0+420,SURF-170);g.lineTo(x0+470,SURF-140);g.lineTo(x0+440,SURF-150);g.fill();
+  g.beginPath();g.moveTo(x0+680,SURF-225);g.lineTo(x0+720,SURF-260);g.lineTo(x0+770,SURF-222);g.fill();
+  // dique y grúas
+  g.fillStyle='#55606a';g.fillRect(x0+150,SURF-46,240,36);
+  g.strokeStyle='#c9a227';g.lineWidth=6;for(const cx of [x0+200,x0+330]){g.beginPath();g.moveTo(cx,SURF-46);g.lineTo(cx,SURF-170);g.lineTo(cx+90,SURF-170);g.stroke()}
+  
+}
+function surfaceLine(t){
+  g.strokeStyle='rgba(190,225,240,.75)';g.lineWidth=3;g.beginPath();
+  for(let x=-3000;x<=6000;x+=16){const y=SURF+3*Math.sin(x*.02+t*2.2)+2*Math.sin(x*.053-t*1.7);x==-3000?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+}
+function marineSnow(t){
+  g.fillStyle='rgba(200,225,235,.35)';
+  for(let i=0;i<260;i++){const x=-1200+rnd(i)*5400+Math.sin(t*.7+i)*8;const y=SURF+((rnd(i+1)*(SEA-SURF+60)+t*(6+rnd(i+2)*10))%(SEA-SURF));g.fillRect(x,y,2,2)}
+}
+function depthRuler(){
+  g.strokeStyle='rgba(255,255,255,.35)';g.fillStyle='rgba(255,255,255,.65)';g.lineWidth=2;g.font='600 20px Inter';
+  g.beginPath();g.moveTo(150,SURF);g.lineTo(150,SEA);g.stroke();
+  for(let m=0;m<=100;m+=20){const y=SURF+m*PXM;g.beginPath();g.moveTo(140,y);g.lineTo(160,y);g.stroke();g.fillText(m+' m',170,y+7)}
+  g.fillStyle='#ffcf3a';g.fillText('108 m',170,SEA-4);
+}
+
+// ---------- submarino ----------
+function hullPath(){
+  const s2=X0+170;g.beginPath();g.moveTo(X0,CY-12);
+  g.bezierCurveTo(X0+60,CY-R*.7,s2-60,CY-R,s2,CY-R);g.lineTo(X1-110,CY-R);
+  g.bezierCurveTo(X1-30,CY-R,X1,CY-R*.5,X1,CY);g.bezierCurveTo(X1,CY+R*.6,X1-40,CY+R,X1-110,CY+R);
+  g.lineTo(s2,CY+R);g.bezierCurveTo(s2-60,CY+R,X0+60,CY+R*.7,X0,CY+12);g.closePath();
+}
+function drawSub(part,dx,dy,t){
+  g.save();g.translate(dx,dy);
+  g.beginPath();if(part=='main')g.rect(-500,-2000,CUT-2+500,4000);else if(part=='bow')g.rect(CUT+2,-2000,1000,4000);else g.rect(-500,-2000,3000,4000);g.clip();
+  // timón y hélices
+  g.fillStyle='#15181c';g.beginPath();g.moveTo(X0+40,CY-14);g.lineTo(X0+10,CY-95);g.lineTo(X0+80,CY-95);g.lineTo(X0+110,CY-20);g.fill();
+  g.beginPath();g.moveTo(X0+40,CY+14);g.lineTo(X0+15,CY+80);g.lineTo(X0+80,CY+80);g.lineTo(X0+110,CY+20);g.fill();
+  g.fillStyle='#6b5a3a';g.beginPath();g.ellipse(X0-6,CY,8,30,0,0,7);g.fill();
+  // casco
+  hullPath();const gr=g.createLinearGradient(0,CY-R,0,CY+R);gr.addColorStop(0,'#5a636e');gr.addColorStop(.35,'#2c3238');gr.addColorStop(1,'#101215');
+  g.fillStyle=gr;g.fill();g.strokeStyle='#07090b';g.lineWidth=3;g.stroke();
+  g.save();hullPath();g.clip();
+  g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1.5;for(let x=X0+60;x<X1;x+=48){g.beginPath();g.moveTo(x,CY-R);g.lineTo(x,CY+R);g.stroke()}
+  g.beginPath();g.moveTo(X0,CY-R*.25);g.lineTo(X1,CY-R*.25);g.stroke();
+  // tubos de misiles junto a la vela
+  g.strokeStyle='rgba(255,255,255,.12)';for(let i=0;i<12;i++){const x=SAIL-300+i*40;if(x>SAIL-10&&x<SAIL+160)continue;g.strokeRect(x,CY-R+4,30,14)}
+  // daño de la explosión en la proa
+  g.fillStyle='#050505';g.beginPath();const bx=CUT+14;
+  g.moveTo(bx+20,CY-R);g.lineTo(bx+45,CY-R+30);g.lineTo(bx+30,CY-5);g.lineTo(bx+60,CY+25);g.lineTo(bx+95,CY+8);g.lineTo(bx+120,CY+40);g.lineTo(bx+136,CY-10);g.lineTo(bx+136,CY-R);g.closePath();g.fill();
+  g.strokeStyle='#8a4a22';g.lineWidth=3;g.stroke();
+  g.strokeStyle='#3a3f44';g.lineWidth=4;for(let i=0;i<4;i++){g.beginPath();g.moveTo(bx+50+i*25,CY-R+10);g.lineTo(bx+40+i*28,CY+10+i*6);g.stroke()}
+  g.restore();
+  // vela (torre)
+  g.fillStyle='#262b31';g.beginPath();g.moveTo(SAIL,CY-R+2);g.lineTo(SAIL+10,CY-R-60);g.quadraticCurveTo(SAIL+20,CY-R-74,SAIL+60,CY-R-74);g.lineTo(SAIL+150,CY-R-70);g.lineTo(SAIL+175,CY-R+2);g.closePath();g.fill();g.strokeStyle='#07090b';g.lineWidth=3;g.stroke();
+  g.fillStyle='#14171a';g.fillRect(SAIL+40,CY-R-100,6,28);g.fillRect(SAIL+70,CY-R-92,5,20);
+  g.restore();
+}
+function bubbles(t){
+  g.fillStyle='rgba(200,235,255,.5)';
+  for(let i=0;i<18;i++){const life=(t*.5+rnd(i))%1;const x=X1-80+rnd(i+3)*60+Math.sin(t*3+i)*6;const y=CY-R-life*260;g.beginPath();g.arc(x,y,2+rnd(i+7)*3,0,7);g.fill()}
+}
+
+// ---------- pasos ----------
+function sawSideView(t){
+  const p=seg(t,4.8,8.6);if(t<4.4||t>9.5)return;
+  const top=CY-R,ky=top+p*2*R;
+  g.strokeStyle='#ff9a2e';g.lineWidth=4;g.shadowColor='#ff8a00';g.shadowBlur=14;g.beginPath();g.moveTo(CUT,top);g.lineTo(CUT,ky);g.stroke();g.shadowBlur=0;
+  if(p>0&&p<1){g.fillStyle='rgba(255,210,150,.9)';for(let i=0;i<26;i++){const a=(t*7+rnd(i))%1;const dir=rnd(i+4)>.5?1:-1;g.globalAlpha=1-a;g.fillRect(CUT+dir*a*(30+rnd(i)*40),ky+(rnd(i+9)-.5)*20-a*30,3,3)}g.globalAlpha=1;
+    g.fillStyle='rgba(150,140,120,.25)';for(let i=0;i<8;i++){const a=(t*.8+rnd(i+20))%1;g.beginPath();g.arc(CUT+(rnd(i)-.5)*60,ky-a*90,10+a*30,0,7);g.fill()}}
+  g.strokeStyle='#fff';g.lineWidth=2;g.setLineDash([6,6]);g.beginPath();g.moveTo(CUT,top-120);g.lineTo(CUT,top-10);g.stroke();g.setLineDash([]);
+  g.fillStyle='#fff';g.font='700 22px Inter';g.fillText('Línea de corte',CUT-70,top-130);
+}
+function diver(x,y,ang,t,i){
+  g.save();g.translate(x,y);g.rotate(ang);
+  const k=Math.sin(t*6+i)*0.35;
+  g.fillStyle='#111';g.save();g.translate(-30,0);g.rotate(k);g.fillRect(-18,-3,18,6);g.restore();
+  g.fillStyle='#e0962c';g.beginPath();g.ellipse(0,0,24,8,0,0,7);g.fill();
+  g.fillStyle='#9aa3ab';g.fillRect(-14,-14,22,7);
+  g.fillStyle='#e0962c';g.beginPath();g.arc(28,-2,7,0,7);g.fill();g.fillStyle='#7fd3ff';g.fillRect(31,-5,5,5);
+  g.restore();
+}
+function diversAndHoles(t){
+  const hp=seg(t,10.1,13.7);const n=t>13.7?26:Math.floor(hp*26);
+  for(let i=0;i<26;i++)if(i<n||t>14)hole(HOLES[i],0,0,t,i);
+  if(t<9.7||t>14.3)return;
+  const a=fade(t,9.7,14.3,.4);g.globalAlpha=a;
+  const cur=HOLES[Math.min(25,n)];
+  const d1={x:cur.x-55,y:cur.y-55+Math.sin(t*2)*4},d2={x:cur.x+70,y:cur.y-90+Math.sin(t*2+1)*5};
+  // mangueras desde el buque de apoyo
+  g.strokeStyle='rgba(230,200,60,.6)';g.lineWidth=2;for(const d of [d1,d2]){g.beginPath();g.moveTo(d.x,d.y);g.quadraticCurveTo(d.x+60,(d.y+SURF)/2,1250,SURF+10);g.stroke()}
+  diver(d1.x,d1.y,.6,t,0);diver(d2.x,d2.y,.2,t,1);
+  // chorro de agua abrasiva
+  if(n<26){g.strokeStyle='rgba(170,235,255,.95)';g.lineWidth=3;g.beginPath();g.moveTo(d1.x+18,d1.y+14);g.lineTo(cur.x,cur.y);g.stroke();
+    g.fillStyle='rgba(210,245,255,.8)';for(let i=0;i<14;i++){const q=(t*6+rnd(i))%1;g.fillRect(cur.x+(rnd(i+2)-.5)*40*q,cur.y-q*25,2,2)}}
+  g.globalAlpha=1;
+  g.fillStyle='rgba(0,0,0,.55)';rr(cur.x-70,cur.y+R*0.55,150,40,8);g.fill();g.fillStyle='#fff';g.font='800 24px Inter';g.fillText('Agujero '+n+'/26',cur.x-58,cur.y+R*0.55+28);
+}
+function hole(h,dx,dy,t,i){
+  g.fillStyle='#030405';g.beginPath();g.ellipse(h.x+dx,h.y+dy,7,4,0,0,7);g.fill();g.strokeStyle='#9fb3c2';g.lineWidth=1.5;g.stroke();
+  const gi=seg(t,17.3+i*.04,17.8+i*.04);if(gi>0){g.fillStyle='#ffc21a';g.fillRect(h.x+dx-5,h.y+dy-8*gi,10,8*gi)}
+}
+function supportShip(t){
+  if(t>15.3)return;const x=1180-1500*ease(seg(t,14,15.3));const b=Math.sin(t*1.5)*3;
+  g.save();g.translate(x,SURF+b);
+  g.fillStyle='#1d2c44';g.beginPath();g.moveTo(-150,-18);g.lineTo(150,-18);g.lineTo(130,22);g.lineTo(-135,22);g.closePath();g.fill();
+  g.fillStyle='#e6e9ec';g.fillRect(50,-60,80,42);g.fillRect(70,-82,40,22);
+  g.strokeStyle='#d0a020';g.lineWidth=6;g.beginPath();g.moveTo(-140,-18);g.lineTo(-110,-90);g.lineTo(-80,-18);g.stroke();
+  g.fillStyle='rgba(31,90,120,.5)';g.fillRect(-160,0,320,24);g.restore();
+}
+function barge(t,tx,ty){
+  if(t<13.9)return;const ax=1600*(1-ease(seg(t,14,16)));const x=tx+ax,y=ty+Math.sin(t*1.2)*2;
+  g.save();g.translate(x,y);
+  g.fillStyle='#3a434e';g.beginPath();g.moveTo(BX0,DECK);g.lineTo(BX1,DECK);g.lineTo(BX1-10,KEEL);g.lineTo(BX0+10,KEEL);g.closePath();g.fill();
+  g.fillStyle='#7a2a20';g.fillRect(BX0+6,SURF,BX1-BX0-12,KEEL-SURF);
+  g.fillStyle='#fff';g.font='900 30px Inter';g.fillText('GIANT 4',BX0+40,DECK+30);
+  // pórtico y 26 gatos hidráulicos
+  g.strokeStyle='#8c96a0';g.lineWidth=5;g.beginPath();g.moveTo(HOLES[0].x-30,DECK-46);g.lineTo(HOLES[25].x+30,DECK-46);g.stroke();
+  for(let i=0;i<26;i+=5){g.beginPath();g.moveTo(HOLES[i].x,DECK);g.lineTo(HOLES[i].x,DECK-46);g.stroke()}
+  for(const h of HOLES){g.fillStyle='#d9a400';g.fillRect(h.x-6,DECK-40,12,26);g.fillStyle='#222';g.fillRect(h.x-7,DECK-44,14,5)}
+  g.fillStyle='#e6e9ec';g.fillRect(BX1-120,DECK-70,90,70);g.fillStyle='#3a4855';for(let i=0;i<4;i++)g.fillRect(BX1-112+i*21,DECK-58,14,10);
+  g.restore();
+  return x;
+}
+function cables(t,tx,ty,dy){
+  if(t<15.8)return;
+  g.strokeStyle='rgba(205,215,225,.85)';g.lineWidth=2;
+  HOLES.forEach((h,i)=>{const li=ease(seg(t,15.9+i*.03,17.2+i*.03));const y0=KEEL+ty;const y1=lerp(y0,h.y+dy,li);g.beginPath();g.moveTo(h.x+tx,DECK+ty);g.lineTo(h.x+tx,y1);g.stroke()});
+}
+function waterOverlay(t,tx,ty){
+  if(t<13.9)return;const ax=1600*(1-ease(seg(t,14,16)));
+  g.fillStyle='rgba(25,85,115,.42)';g.fillRect(BX0+tx+ax-4,SURF,BX1-BX0+8,KEEL-SURF+ty+6);
+}
+function siltCloud(t){
+  if(t<19.3||t>24)return;
+  for(let i=0;i<46;i++){const a=seg(t,19.3+rnd(i)*.6,23.5);if(a<=0)continue;const x=X0+60+rnd(i+1)*(CUT-X0-60);
+    g.fillStyle=`rgba(125,110,85,${(1-a)*.35})`;g.beginPath();g.arc(x+(rnd(i+2)-.5)*120*a,SEA-10-a*70*rnd(i+3),18+a*70,0,7);g.fill()}
+}
+function pontoons(t,tx){
+  const p=ease(seg(t,26.8,27.8));if(p<=0)return;
+  for(const x of [BX0-90,BX1+10]){g.fillStyle='#9a3a2a';g.fillRect(x+tx,SURF-10-p*0,80,40);g.fillStyle='#d9a400';g.fillRect(x+tx,SURF-10,80,6)}
+}
+
+// ---------- HUD (pantalla) ----------
+function wrap(text,maxW){const words=text.split(' ');const lines=[];let l='';for(const w of words){const tt=l?l+' '+w:w;if(g.measureText(tt).width>maxW&&l){lines.push(l);l=w}else l=tt}lines.push(l);return lines}
+function caption(t,a,b,text){
+  const al=fade(t,a,b);if(al<=0)return;g.globalAlpha=al;g.font='600 31px Inter';
+  const lines=wrap(text,1500);const h=lines.length*42+30;const y=H-44-h;
+  g.fillStyle='rgba(5,10,16,.78)';rr(W/2-800,y,1600,h,14);g.fill();
+  g.fillStyle='#fff';lines.forEach((l,i)=>{const w=g.measureText(l).width;g.fillText(l,W/2-w/2,y+44+i*42)});g.globalAlpha=1;
+}
+function header(t,a,b,num,text){
+  const al=fade(t,a,b);if(al<=0)return;g.globalAlpha=al;
+  g.font='900 32px Inter';const w=g.measureText(text).width;
+  g.fillStyle='rgba(5,10,16,.8)';rr(30,24,w+106,62,12);g.fill();
+  g.fillStyle='#ffc21a';g.beginPath();g.arc(66,55,22,0,7);g.fill();
+  g.fillStyle='#000';g.font='900 28px Inter';g.fillText(num,58,65);
+  g.fillStyle='#fff';g.font='900 32px Inter';g.fillText(text,102,66);g.globalAlpha=1;
+}
+function panel(x,y,w,h,title){g.fillStyle='rgba(5,12,20,.85)';rr(x,y,w,h,16);g.fill();g.strokeStyle='rgba(255,194,26,.8)';g.lineWidth=2;g.stroke();g.fillStyle='#ffc21a';g.font='800 22px Inter';g.fillText(title,x+20,y+36)}
+function insetSaw(t){
+  const al=fade(t,4.2,9.3,.4);if(al<=0)return;g.globalAlpha=al;
+  const x=1410,y=300,w=480,h=330;panel(x,y,w,h,'VISTA FRONTAL · SIERRA DE CABLE');
+  const cx=x+240,cy=y+190,r=82,sb=cy+r+8,p=seg(t,4.8,8.6);
+  g.fillStyle='#3d3a2e';g.fillRect(x+14,sb,w-28,y+h-sb-14);
+  g.fillStyle='#2c3238';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='#0a0c0e';g.lineWidth=3;g.stroke();
+  const ay=sb-34;for(const ax of [x+50,x+w-90]){g.fillStyle='#6a737c';g.fillRect(ax,ay,40,34);g.fillStyle='#d9a400';g.fillRect(ax+8,ay-26,24,26)}
+  const cyl=cy-r+p*2*r;const dx=Math.sqrt(Math.max(0,r*r-(cyl-cy)**2));
+  g.strokeStyle='#ff9a2e';g.lineWidth=3;g.shadowColor='#ff8a00';g.shadowBlur=10;
+  g.beginPath();g.moveTo(x+70,ay-26);g.lineTo(cx-dx,cyl);g.lineTo(cx+dx,cyl);g.lineTo(x+w-70,ay-26);g.stroke();g.shadowBlur=0;
+  if(p>0){g.strokeStyle='rgba(255,154,46,.5)';g.lineWidth=2;g.beginPath();g.moveTo(cx,cy-r);g.lineTo(cx,cyl);g.stroke()}
+  const dir=Math.sin(t*10)>0?1:-1;g.fillStyle='#fff';g.font='900 30px Inter';g.fillText(dir>0?'→':'←',cx-14,cyl-10);
+  g.font='600 19px Inter';g.fillStyle='#d8dee4';g.fillText('Gatos en el fondo tiran el cable de un lado a otro',x+20,y+h-16);
+  g.globalAlpha=1;
+}
+function insetGripper(t){
+  const al=fade(t,16.2,19.3,.4);if(al<=0)return;g.globalAlpha=al;
+  const x=1410,y=300,w=480,h=330;panel(x,y,w,h,'DETALLE · LA GARRA');
+  const px=x+240,py=y+200;
+  g.fillStyle='#1d5070';g.fillRect(x+14,y+50,w-28,py-y-50);g.fillStyle='#0c141b';g.fillRect(x+14,py+34,w-28,y+h-py-48);
+  g.fillStyle='#4a525c';g.fillRect(x+14,py,px-22-(x+14),34);g.fillRect(px+22,py,x+w-14-(px+22),34);
+  g.fillStyle='#d8dee4';g.font='600 18px Inter';g.fillText('Casco (acero)',x+24,py+24);g.fillText('Interior',x+24,py+60);
+  const d=ease(seg(t,16.6,17.6)),open=ease(seg(t,17.7,18.4)),pull=ease(seg(t,18.5,19));
+  const gy=lerp(y+70,py+62,d)-pull*24;
+  g.strokeStyle='#cfd6dd';g.lineWidth=3;g.beginPath();g.moveTo(px,y+50);g.lineTo(px,gy-30);g.stroke();
+  g.fillStyle='#ffc21a';g.fillRect(px-10,gy-36,20,40);
+  g.strokeStyle='#ffc21a';g.lineWidth=8;g.lineCap='round';
+  for(const s of [-1,1]){g.beginPath();g.moveTo(px,gy);g.lineTo(px+s*(8+open*44),gy-4+open*-6);g.stroke()}
+  g.lineCap='butt';
+  g.fillStyle='#fff';g.font='700 19px Inter';g.fillText(open>.5?'Se abre por dentro y engancha':'Entra por el agujero',x+20,y+h-16);
+  g.globalAlpha=1;
+}
+function liftHUD(t,dy){
+  const al=fade(t,19,25.2,.4);if(al<=0)return;g.globalAlpha=al;
+  const x=1430,y=300,w=450,h=220;panel(x,y,w,h,'IZADO · 8 OCT 2001');
+  const keelM=Math.round((CY+R+dy-SURF)/PXM),hrs=15*seg(t,19.4,24.8);
+  const mins=3*60+45+Math.round(hrs*60);const hh=String(Math.floor(mins/60)%24).padStart(2,'0'),mm=String(mins%60).padStart(2,'0');
+  g.fillStyle='#fff';g.font='700 26px Inter';
+  g.fillText('Profundidad del casco:',x+20,y+80);g.font='900 30px Inter';g.fillStyle='#7fd3ff';g.fillText(keelM+' m',x+330,y+80);
+  g.font='700 26px Inter';g.fillStyle='#fff';g.fillText('Carga en cables:',x+20,y+124);g.font='900 30px Inter';g.fillStyle='#ffc21a';g.fillText('≈4.900 t',x+300,y+124);
+  g.font='700 26px Inter';g.fillStyle='#fff';g.fillText('Hora:',x+20,y+168);g.font='900 30px Inter';g.fillStyle='#fff';g.fillText('03:45 → '+hh+':'+mm,x+110,y+168);
+  g.font='600 18px Inter';g.fillStyle='#c0c8d0';g.fillText('≈15 horas de izado continuo',x+20,y+204);
+  g.globalAlpha=1;
+}
+function progress(t){
+  const steps=[[3.6,9.6],[9.6,14.2],[14.2,18.9],[18.9,25],[25,28.6]];const y=H-20,x0=W/2-500,sw=200;
+  if(t<3.6||t>28.8)return;
+  steps.forEach(([a,b],i)=>{g.fillStyle='rgba(255,255,255,.18)';g.fillRect(x0+i*sw+4,y,sw-8,6);g.fillStyle='#ffc21a';g.fillRect(x0+i*sw+4,y,(sw-8)*seg(t,a,b),6)});
+}
+function titleCard(t){
+  const al=fade(t,0,3.7,.6);if(al<=0)return;g.globalAlpha=al;
+  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H);
+  g.fillStyle='#ffc21a';g.font='800 30px Inter';let s='CÓDIGO ENIGMA CHILE';g.fillText(s,W/2-g.measureText(s).width/2,330);
+  g.fillStyle='#fff';g.font='900 96px Inter';s='CÓMO SE RECUPERÓ EL KURSK';g.fillText(s,W/2-g.measureText(s).width/2,440);
+  g.font='600 40px Inter';g.fillStyle='#d8e2ea';s='Mar de Barents · 108 m de profundidad · 2001';g.fillText(s,W/2-g.measureText(s).width/2,505);
+  g.globalAlpha=1;
+}
+function endCard(t){
+  const al=seg(t,28.6,29.2);if(al<=0)return;g.globalAlpha=al;
+  g.fillStyle='rgba(0,0,0,.82)';g.fillRect(0,0,W,H);
+  g.fillStyle='#ffc21a';g.font='900 84px Inter';let s='CÓDIGO ENIGMA CHILE';g.fillText(s,W/2-g.measureText(s).width/2,500);
+  g.fillStyle='#fff';g.font='600 40px Inter';s='La tragedia del Kursk · 2000';g.fillText(s,W/2-g.measureText(s).width/2,570);
+  g.globalAlpha=1;
+}
+
+function draw(t){
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+  const [s,fx,fy]=cam(t);g.setTransform(s,0,0,s,W/2-s*fx,H/2-s*fy);
+  const tx=t>25?fx-960:0;const ty=-6*PXM*ease(seg(t,27,28.2));
+  const dy=-LIFT*ease(seg(t,19.4,24.8))+ty;
+  background(t);
+  if(t<25.5){g.globalAlpha=1-seg(t,24.8,25.5);depthRuler();g.globalAlpha=1}
+  seabed();coast();
+  const cutDone=t>8.6;
+  if(!cutDone){drawSub('whole',0,0,t);bubbles(t)}else{drawSub('bow',0,0,t);drawSub('main',tx,dy,t);
+    g.fillStyle='#b7c0c8';g.fillRect(CUT-4+tx,CY-R+dy,3,2*R);}
+  sawSideView(t);
+  if(t<19.4)diversAndHoles(t);else HOLES.forEach((h,i)=>hole(h,tx,dy,t,i));
+  siltCloud(t);
+  cables(t,tx,ty,dy);
+  supportShip(t);barge(t,tx,ty);waterOverlay(t,tx,ty);pontoons(t,tx);
+  surfaceLine(t);marineSnow(t);
+  g.setTransform(1,0,0,1,0,0);
+  titleCard(t);
+  header(t,3.6,9.6,'1','CORTE DE LA PROA');header(t,9.6,14.2,'2','26 AGUJEROS EN EL CASCO');
+  header(t,14.2,18.9,'3','LLEGA LA GIANT 4');header(t,18.9,25,'4','EL IZADO');header(t,25,28.6,'5','TRASLADO A MÚRMANSK');
+  insetSaw(t);insetGripper(t);liftHUD(t,dy);
+  caption(t,3.9,9.5,'Una sierra de cable abrasivo separó la proa destruida. No se usaron buzos: podía haber torpedos sin explotar.');
+  caption(t,9.8,14.1,'Buzos abrieron 26 agujeros en el casco con chorros de agua y abrasivo a alta presión, sin producir chispas.');
+  caption(t,14.4,18.8,'La barcaza bajó 26 cables de acero. En cada agujero se insertó una garra que se abre dentro del casco.');
+  caption(t,19.1,24.9,'26 gatos hidráulicos subieron el Kursk durante unas 15 horas. La proa quedó en el fondo del mar.');
+  caption(t,25.2,27.1,'Colgado bajo la barcaza, el Kursk fue llevado al astillero de Roslyakovo, cerca de Múrmansk.');
+  caption(t,27.1,28.7,'Dos pontones elevaron la barcaza 6 m para poder entrar al dique seco (21–22 oct 2001).');
+  {const al=fade(t,26.6,28.7,.4);if(al>0){g.globalAlpha=al;g.font='800 26px Inter';const tx='ASTILLERO DE ROSLYAKOVO →';const w=g.measureText(tx).width;
+    g.fillStyle='rgba(5,10,16,.8)';rr(1890-w-30,110,w+30,46,10);g.fill();g.fillStyle='#ffc21a';g.fillText(tx,1890-w-15,142);g.globalAlpha=1}}
+  progress(t);endCard(t);
+}
+document.fonts.load('900 40px Inter').then(()=>document.fonts.load('600 40px Inter')).then(()=>{draw(0);window.ready=true});
+</script></body></html>
