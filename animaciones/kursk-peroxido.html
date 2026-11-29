@@ -1,0 +1,288 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Kursk: el peróxido</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Animación de 30 s: cómo el peróxido de hidrógeno (HTP) de un torpedo provocó las explosiones del Kursk.
+const W=1920,H=1080,c=document.getElementById('c'),g=c.getContext('2d');
+const cc=document.createElement('canvas');cc.width=W;cc.height=H;const k=cc.getContext('2d'); // capa del corte interior
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,u)=>a+(b-a)*u;
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1),ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const rnd=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const fade=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+function rr(x,y,w,h,r,ctx=g){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const T1=15.3,T2=25.4; // primera y segunda explosión
+
+// ================= VISTA EXTERIOR =================
+const SURF=150,SEA=950,PXM=(SEA-SURF)/108,L=1100,R=60;
+function subPose(t){
+  const u=ease(seg(t,19.6,24.6));
+  const x=lerp(900,1000,u),y=lerp(SURF+20*PXM,SEA-R-4,u);
+  const a=0.14*Math.sin(Math.PI*Math.min(1,u*1.15))+0.02*u;
+  return {x,y,a};
+}
+function sea(t,shift){
+  let gr=g.createLinearGradient(0,-300,0,SURF);gr.addColorStop(0,'#1b2331');gr.addColorStop(1,'#5a6a7c');g.fillStyle=gr;g.fillRect(-500,-500,W+1000,SURF+500);
+  gr=g.createLinearGradient(0,SURF,0,SEA+120);gr.addColorStop(0,'#1f5a78');gr.addColorStop(.5,'#0d2f45');gr.addColorStop(1,'#03111b');g.fillStyle=gr;g.fillRect(-500,SURF,W+1000,H+500);
+  g.save();g.globalCompositeOperation='lighter';
+  for(let i=0;i<9;i++){const x=-300+i*300+Math.sin(t*.5+i)*30;const gg=g.createLinearGradient(0,SURF,0,SURF+650);gg.addColorStop(0,'rgba(120,190,220,.09)');gg.addColorStop(1,'rgba(120,190,220,0)');
+    g.fillStyle=gg;g.beginPath();g.moveTo(x,SURF);g.lineTo(x+80,SURF);g.lineTo(x+240,SURF+650);g.lineTo(x+110,SURF+650);g.fill()}
+  g.restore();
+  g.beginPath();g.moveTo(-500,H+500);for(let x=-500;x<=W+500;x+=20)g.lineTo(x,SEA+6*Math.sin(x*.012)+4*Math.sin(x*.04));g.lineTo(W+500,H+500);g.closePath();
+  gr=g.createLinearGradient(0,SEA,0,H);gr.addColorStop(0,'#4a4636');gr.addColorStop(1,'#1c1a14');g.fillStyle=gr;g.fill();
+  g.strokeStyle='rgba(190,225,240,.75)';g.lineWidth=3;g.beginPath();for(let x=-500;x<=W+500;x+=16){const y=SURF+3*Math.sin(x*.02+t*2.2);x==-500?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+  g.fillStyle='rgba(200,225,235,.35)';
+  for(let i=0;i<200;i++){const x=((rnd(i)*(W+400)-shift*(0.5+rnd(i+1)))%(W+400)+W+400)%(W+400)-200;const y=SURF+((rnd(i+2)*(SEA-SURF)+t*8)%(SEA-SURF));g.fillRect(x,y,2,2)}
+}
+function ruler(){
+  g.strokeStyle='rgba(255,255,255,.35)';g.fillStyle='rgba(255,255,255,.65)';g.lineWidth=2;g.font='600 20px Inter';
+  g.beginPath();g.moveTo(70,SURF);g.lineTo(70,SEA);g.stroke();
+  for(let m=0;m<=100;m+=20){const y=SURF+m*PXM;g.beginPath();g.moveTo(60,y);g.lineTo(80,y);g.stroke();g.fillText(m+' m',90,y+7)}
+  g.fillStyle='#ffcf3a';g.fillText('108 m',90,SEA-6);
+}
+function extSub(t){
+  const p=subPose(t);g.save();g.translate(p.x,p.y);g.rotate(p.a);
+  const s=-L/2,e=L/2;
+  g.fillStyle='#15181c';g.beginPath();g.moveTo(s+40,-14);g.lineTo(s+10,-95);g.lineTo(s+80,-95);g.lineTo(s+110,-20);g.fill();
+  g.beginPath();g.moveTo(s+40,14);g.lineTo(s+15,80);g.lineTo(s+80,80);g.lineTo(s+110,20);g.fill();
+  const spin=t*20;g.fillStyle='#6b5a3a';g.beginPath();g.ellipse(s-6,0,8,30*Math.abs(Math.cos(spin))+6,0,0,7);g.fill();
+  g.beginPath();g.moveTo(s,-12);g.bezierCurveTo(s+60,-R*.7,s+110,-R,s+170,-R);g.lineTo(e-110,-R);g.bezierCurveTo(e-30,-R,e,-R*.5,e,0);
+  g.bezierCurveTo(e,R*.6,e-40,R,e-110,R);g.lineTo(s+170,R);g.bezierCurveTo(s+110,R,s+60,R*.7,s,12);g.closePath();
+  const gr=g.createLinearGradient(0,-R,0,R);gr.addColorStop(0,'#5a636e');gr.addColorStop(.35,'#2c3238');gr.addColorStop(1,'#101215');g.fillStyle=gr;g.fill();g.strokeStyle='#07090b';g.lineWidth=3;g.stroke();
+  const sx=e-560;g.fillStyle='#262b31';g.beginPath();g.moveTo(sx,-R+2);g.lineTo(sx+10,-R-60);g.quadraticCurveTo(sx+20,-R-74,sx+60,-R-74);g.lineTo(sx+150,-R-70);g.lineTo(sx+175,-R+2);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#fff';g.font='800 22px Inter';g.fillText('K-141',sx+50,-R-30);
+  // daño y fuego en la proa
+  if(t>19){const big=t>T2;g.fillStyle='#050505';g.beginPath();const b=e-(big?200:90);
+    g.moveTo(b,-R);g.lineTo(b+30,-R+25);g.lineTo(b+10,0);g.lineTo(b+45,R-10);g.lineTo(e-10,R*.5);g.lineTo(e,-R*.3);g.closePath();g.fill();
+    g.strokeStyle='#8a4a22';g.lineWidth=3;g.stroke();
+    const fl=.5+.5*Math.sin(t*23)*Math.sin(t*7);const al=t<T2?.55+.35*fl:.2*fl;const fr=g.createRadialGradient(b+50,0,0,b+50,0,70+fl*20);fr.addColorStop(0,`rgba(255,220,120,${al})`);fr.addColorStop(.5,`rgba(255,110,10,${al*.6})`);fr.addColorStop(1,'rgba(255,60,0,0)');g.fillStyle=fr;g.beginPath();g.arc(b+50,0,90,0,7);g.fill()}
+  g.restore();
+  // estela de burbujas (marcha) y burbujas de la proa tras la 1ª explosión
+  g.fillStyle='rgba(200,235,255,.45)';
+  if(t<4)for(let i=0;i<20;i++){const a=(t*1.2+rnd(i))%1;g.beginPath();g.arc(p.x-L/2-20-a*260,p.y+(rnd(i+3)-.5)*30-a*20,2+rnd(i+5)*3,0,7);g.fill()}
+  if(t>19)for(let i=0;i<24;i++){const a=(t*.6+rnd(i))%1;const bx=p.x+Math.cos(p.a)*(L/2-80)+(rnd(i+3)-.5)*40;g.beginPath();g.arc(bx+Math.sin(t*3+i)*6,p.y+Math.sin(p.a)*(L/2-80)-a*(p.y-SURF),2+rnd(i+7)*4,0,7);g.fill()}
+  return p;
+}
+function secondBlast(t,p){
+  if(t<T2-.05)return;const u=t-T2;const bx=p.x+Math.cos(p.a)*(L/2-120),by=p.y+Math.sin(p.a)*(L/2-120);
+  if(u<.6){g.fillStyle=`rgba(255,245,220,${(1-u/.6)*.95})`;g.fillRect(-500,-500,W+1000,H+1000)}
+  const fb=Math.min(1,u/.5);const rad=60+fb*260;const gr=g.createRadialGradient(bx,by,0,bx,by,rad);
+  gr.addColorStop(0,`rgba(255,250,200,${1-seg(u,.2,2.5)})`);gr.addColorStop(.4,`rgba(255,140,20,${.9-seg(u,.3,2.8)*.9})`);gr.addColorStop(1,'rgba(255,60,0,0)');
+  g.fillStyle=gr;g.beginPath();g.arc(bx,by,rad,0,7);g.fill();
+  g.strokeStyle='rgba(220,240,255,.6)';for(let r=0;r<3;r++){const q=u-r*.25;if(q<0)continue;g.lineWidth=4*(1-seg(q,0,2));g.beginPath();g.arc(bx,by,q*700,0,7);g.stroke()}
+  for(let i=0;i<40;i++){const a=rnd(i)*Math.PI*2,sp=200+rnd(i+1)*500;const d=sp*Math.min(u,1.8)*(1-0.25*Math.min(u,1.8));g.fillStyle=`rgba(40,40,40,${1-seg(u,1,3)})`;g.save();g.translate(bx+Math.cos(a)*d,by+Math.sin(a)*d+u*u*40);g.rotate(u*5*rnd(i+2));g.fillRect(-6,-3,12,6);g.restore()}
+  g.fillStyle='rgba(200,235,255,.35)';for(let i=0;i<60;i++){const a=(u*.5+rnd(i)*.4);const y=by-a*700;if(y<SURF)continue;g.beginPath();g.arc(bx+(rnd(i+3)-.5)*160*(1+a),y,6+rnd(i)*14,0,7);g.fill()}
+  for(let i=0;i<30;i++){const a=seg(u,rnd(i)*.4,3);g.fillStyle=`rgba(125,110,85,${(1-a)*.25})`;g.beginPath();g.arc(bx+(rnd(i+1)-.5)*400*a,SEA-10-a*60,20+a*60,0,7);g.fill()}
+}
+function drawExterior(t){
+  const p0=subPose(t);
+  let s=1,fx=960,fy=540;const z=ease(seg(t,2.4,3.6));
+  if(t<4){s=lerp(1,2.6,z);fx=lerp(960,p0.x+L/2-140,z);fy=lerp(540,p0.y,z)}
+  let sh=0;if(t>T2&&t<T2+1.5)sh=(1-seg(t,T2,T2+1.5))*18;
+  g.setTransform(s,0,0,s,W/2-s*fx+(rnd(t*97)-.5)*sh,H/2-s*fy+(rnd(t*53)-.5)*sh);
+  sea(t,t*120);if(t>19)ruler();
+  const p=extSub(t);secondBlast(t,p);
+  g.setTransform(1,0,0,1,0,0);
+}
+
+// ================= CORTE INTERIOR (compartimento de torpedos) =================
+const TB={x0:880,x1:1790,y0:390,y1:560};            // tubo lanzatorpedos n.º 4
+const TP={x0:930,x1:1700,y0:420,y1:520};            // torpedo 65-76A
+const SEC=[[930,990,'#3b3f45','Hélices'],[990,1110,'#545b63','Motor'],[1110,1240,'#b0781e','Queroseno'],[1240,1540,'#4aa3c8','HTP (peróxido)'],[1540,1700,'#6d737a','Ojiva (de práctica)']];
+const LEAK={x:1400,y:520};
+function bowPath(ctx,inset){
+  const i=inset;ctx.beginPath();ctx.moveTo(-50,150+i);ctx.lineTo(1450,150+i);ctx.bezierCurveTo(1760,150+i,1890-i,330,1890-i,560);
+  ctx.bezierCurveTo(1890-i,790,1760,970-i,1450,970-i);ctx.lineTo(-50,970-i);ctx.closePath();
+}
+function storedTorpedoes(ctx,t){
+  for(let r=0;r<3;r++)for(let j=0;j<2;j++){const x=560+j*420,y=680+r*80;
+    ctx.fillStyle='#4d545c';rr(x,y,380,46,23,ctx);ctx.fill();ctx.strokeStyle='#22272c';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#7a2020';ctx.fillRect(x+300,y+4,40,38);}
+  ctx.fillStyle='#3a3f45';ctx.fillRect(540,910,860,10);
+}
+function torpedo(ctx,t){
+  const broken=t>T1;
+  // fragmentos si explotó
+  if(broken){const u=t-T1;for(let i=0;i<26;i++){const a=rnd(i)*Math.PI*2,sp=150+rnd(i+1)*500;const d=sp*Math.min(u,1.2);
+    ctx.fillStyle=SEC[i%5][2];ctx.save();ctx.translate(1180+Math.cos(a)*d,470+Math.sin(a)*d*.6);ctx.rotate(u*6*rnd(i+3));ctx.fillRect(-14,-7,28,14);ctx.restore()}}
+  ctx.save();if(broken){ctx.beginPath();ctx.rect(0,0,1050,H);ctx.rect(1330,0,600,H);ctx.clip()}
+  rr(TP.x0,TP.y0,TP.x1-TP.x0,TP.y1-TP.y0,50,ctx);ctx.save();ctx.clip();
+  for(const [a,b,col] of SEC){ctx.fillStyle=col;ctx.fillRect(a,TP.y0,b-a,TP.y1-TP.y0)}
+  // nivel de HTP que baja con la fuga
+  const drain=seg(t,9.8,15)*25;ctx.fillStyle='#2d4e5e';ctx.fillRect(1240,TP.y0,300,10+drain);
+  ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=3;for(const [a] of SEC){ctx.beginPath();ctx.moveTo(a,TP.y0);ctx.lineTo(a,TP.y1);ctx.stroke()}
+  ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(TP.x0,TP.y0+8,TP.x1-TP.x0,14);
+  ctx.restore();rr(TP.x0,TP.y0,TP.x1-TP.x0,TP.y1-TP.y0,50,ctx);ctx.strokeStyle='#111';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+}
+function leakAndReaction(ctx,t){
+  if(t<9.8||t>T1+.1)return;
+  const p=seg(t,9.8,T1);
+  // soldadura que falla
+  ctx.strokeStyle=`rgba(255,80,60,${.6+.4*Math.sin(t*10)})`;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(LEAK.x-14,LEAK.y);ctx.lineTo(LEAK.x+14,LEAK.y);ctx.stroke();
+  // gotas
+  ctx.fillStyle='#7fd0f0';for(let i=0;i<6;i++){const a=(t*2.2+i/6)%1;ctx.beginPath();ctx.ellipse(LEAK.x+(rnd(i)-.5)*8,LEAK.y+4+a*34,3,5,0,0,7);ctx.fill()}
+  // charco sobre el fondo del tubo (latón/cobre)
+  const w=40+p*320;ctx.fillStyle='rgba(110,200,235,.8)';ctx.beginPath();ctx.ellipse(LEAK.x,TB.y1-6,w/2,6,0,0,7);ctx.fill();
+  // descomposición: burbujas de oxígeno y vapor, brillo de calor
+  const heat=Math.pow(p,2);
+  const gr=ctx.createRadialGradient(LEAK.x,TB.y1-10,0,LEAK.x,TB.y1-10,60+w*.6);gr.addColorStop(0,`rgba(255,${200-heat*140|0},40,${.15+heat*.6})`);gr.addColorStop(1,'rgba(255,80,0,0)');
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(LEAK.x,TB.y1-10,60+w*.6,0,7);ctx.fill();
+  ctx.fillStyle='rgba(235,245,255,.75)';const n=8+p*50|0;
+  for(let i=0;i<n;i++){const a=(t*(1.5+p*3)+rnd(i))%1;ctx.beginPath();ctx.arc(LEAK.x+(rnd(i+2)-.5)*w,TB.y1-8-a*34,2+rnd(i+4)*3,0,7);ctx.fill()}
+  ctx.font='800 24px Inter';ctx.fillStyle='rgba(5,10,16,.85)';rr(LEAK.x-150,TB.y1+60,300,40,8,ctx);ctx.fill();ctx.fillStyle='#ff6a5a';ctx.fillText('Fuga por la soldadura',LEAK.x-136,TB.y1+88);
+  ctx.strokeStyle='#ff6a5a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(LEAK.x,TB.y1+60);ctx.lineTo(LEAK.x,LEAK.y+6);ctx.stroke();
+  // tubo que se deforma por la presión
+  if(p>.7){ctx.strokeStyle=`rgba(255,60,40,${(p-.7)*3})`;ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.strokeRect(TB.x0-4,TB.y0-4,TB.x1-TB.x0+8,TB.y1-TB.y0+8);ctx.setLineDash([])}
+}
+function firstBlast(ctx,t){
+  if(t<T1)return;const u=t-T1;
+  const rad=Math.min(1,u/.45)*900;const gr=ctx.createRadialGradient(1180,470,0,1180,470,rad);
+  gr.addColorStop(0,`rgba(255,250,210,${1-seg(u,.3,1.5)})`);gr.addColorStop(.35,`rgba(255,150,30,${.95-seg(u,.5,2)*.5})`);gr.addColorStop(1,'rgba(255,60,0,0)');
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(1180,470,rad,0,7);ctx.fill();
+  // incendio en todo el compartimento
+  const f=seg(u,.4,1.6);if(f>0){ctx.save();bowPath(ctx,40);ctx.clip();
+    for(let i=0;i<70;i++){const x=320+rnd(i)*1520,base=940-rnd(i+1)*200;const fl=Math.sin(t*(9+rnd(i)*8)+i);const h=(60+rnd(i+2)*120)*(1+.2*fl)*f;
+      const gg=ctx.createLinearGradient(0,base,0,base-h);gg.addColorStop(0,'rgba(255,200,60,.8)');gg.addColorStop(.6,'rgba(255,90,10,.6)');gg.addColorStop(1,'rgba(150,20,0,0)');
+      ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(x,base-h/2,20+rnd(i+3)*30,h/2,0,0,7);ctx.fill()}
+    ctx.fillStyle=`rgba(20,18,16,${.55*f})`;for(let i=0;i<14;i++){ctx.beginPath();ctx.arc(300+i*120+Math.sin(t+i)*20,200+rnd(i)*60+Math.sin(t*1.3+i)*10,90,0,7);ctx.fill()}
+    ctx.restore()}
+  if(u<.4){ctx.fillStyle=`rgba(255,255,240,${1-u/.4})`;ctx.fillRect(0,0,W,H)}
+}
+function labels(ctx,t){
+  const a=fade(t,4.4,10.2,.4);if(a<=0)return;ctx.globalAlpha=a;ctx.font='700 24px Inter';
+  const items=[[960,'Hélices',-1],[1050,'Motor',0],[1175,'Queroseno',1],[1390,'HTP',0],[1620,'Ojiva',1]];
+  for(const [x,txt,row] of items){const y=row==1?340:row==0?300:340;ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+8);ctx.lineTo(x,TP.y0);ctx.stroke();
+    const w=ctx.measureText(txt).width;ctx.fillStyle='rgba(5,10,16,.85)';rr(x-w/2-10,y-24,w+20,34,8,ctx);ctx.fill();ctx.fillStyle=txt=='HTP'?'#7fd3ff':'#fff';ctx.fillText(txt,x-w/2,y+2)}
+  ctx.font='800 26px Inter';ctx.fillStyle='#ffc21a';ctx.fillText('TUBO LANZATORPEDOS N.º 4',TB.x0,TB.y1+44);
+  ctx.globalAlpha=1;
+}
+function drawCutaway(t){
+  const ctx=k;ctx.setTransform(1,0,0,1,0,0);
+  let gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0e2c40');gr.addColorStop(1,'#061722');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  let sh=0;if(t>T1&&t<T1+1.2)sh=(1-seg(t,T1,T1+1.2))*22;ctx.translate((rnd(t*91)-.5)*sh,(rnd(t*37)-.5)*sh);
+  const zi=lerp(1.12,1,ease(seg(t,3.2,4.6)));ctx.translate(W/2,H/2);ctx.scale(zi,zi);ctx.translate(-W/2,-H/2);
+  bowPath(ctx,0);ctx.fillStyle='#2f363e';ctx.fill();
+  bowPath(ctx,30);gr=ctx.createLinearGradient(0,180,0,940);gr.addColorStop(0,'#1b2128');gr.addColorStop(1,'#0d1014');ctx.fillStyle=gr;ctx.fill();
+  ctx.save();bowPath(ctx,30);ctx.clip();
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=2;for(let x=0;x<1900;x+=70){ctx.beginPath();ctx.moveTo(x,150);ctx.lineTo(x,970);ctx.stroke()}
+  ctx.fillStyle='#2f363e';ctx.fillRect(300,170,26,780);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='700 22px Inter';ctx.fillText('COMPARTIMENTO 1 · TORPEDOS',360,215);ctx.fillText('COMP. 2',110,215);
+  ctx.restore();
+  // tubos 1–3 y 5–6 (esquema)
+  ctx.strokeStyle='#3d454e';ctx.lineWidth=3;for(const y of [250,600]){ctx.strokeRect(880,y,860,100)}
+  // tubo 4: de latón por dentro
+  ctx.fillStyle='#3a3226';ctx.fillRect(TB.x0,TB.y0,TB.x1-TB.x0,TB.y1-TB.y0);
+  ctx.fillStyle='#8a6a2a';ctx.fillRect(TB.x0,TB.y1-10,TB.x1-TB.x0,10);ctx.fillRect(TB.x0,TB.y0,TB.x1-TB.x0,8);
+  ctx.strokeStyle='#5a646e';ctx.lineWidth=5;ctx.strokeRect(TB.x0,TB.y0,TB.x1-TB.x0,TB.y1-TB.y0);
+  // tapa delantera del tubo (sale volando)
+  const dOff=t>T1?ease(seg(t,T1,T1+1))*300:0;ctx.fillStyle='#6a747e';ctx.save();ctx.translate(TB.x1+dOff,TB.y0+(TB.y1-TB.y0)/2);ctx.rotate(dOff/200);ctx.fillRect(-8,-(TB.y1-TB.y0)/2,16,TB.y1-TB.y0);ctx.restore();
+  ctx.fillStyle='#6a747e';ctx.fillRect(TB.x0-14,TB.y0-6,14,TB.y1-TB.y0+12);
+  storedTorpedoes(ctx,t);torpedo(ctx,t);leakAndReaction(ctx,t);labels(ctx,t);firstBlast(ctx,t);
+}
+
+// ================= HUD =================
+function wrap(text,maxW){const words=text.split(' ');const lines=[];let l='';for(const w of words){const tt=l?l+' '+w:w;if(g.measureText(tt).width>maxW&&l){lines.push(l);l=w}else l=tt}lines.push(l);return lines}
+function caption(t,a,b,text){
+  const al=fade(t,a,b);if(al<=0)return;g.globalAlpha=al;g.font='600 31px Inter';
+  const lines=wrap(text,1500);const h=lines.length*42+30;const y=H-44-h;
+  g.fillStyle='rgba(5,10,16,.8)';rr(W/2-800,y,1600,h,14);g.fill();
+  g.fillStyle='#fff';lines.forEach((l,i)=>{const w=g.measureText(l).width;g.fillText(l,W/2-w/2,y+44+i*42)});g.globalAlpha=1;
+}
+function header(t,a,b,num,text){
+  const al=fade(t,a,b);if(al<=0)return;g.globalAlpha=al;
+  g.font='900 32px Inter';const w=g.measureText(text).width;
+  g.fillStyle='rgba(5,10,16,.82)';rr(30,24,w+106,62,12);g.fill();
+  g.fillStyle='#ffc21a';g.beginPath();g.arc(66,55,22,0,7);g.fill();
+  g.fillStyle='#000';g.font='900 28px Inter';g.fillText(num,58,65);
+  g.fillStyle='#fff';g.font='900 32px Inter';g.fillText(text,102,66);g.globalAlpha=1;
+}
+function panel(x,y,w,h,title){g.fillStyle='rgba(5,12,20,.96)';rr(x,y,w,h,16);g.fill();g.strokeStyle='rgba(255,194,26,.85)';g.lineWidth=2;g.stroke();g.fillStyle='#ffc21a';g.font='800 22px Inter';g.fillText(title,x+20,y+36)}
+function atom(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=1.5;g.stroke()}
+function h2o2(x,y,rot){g.save();g.translate(x,y);g.rotate(rot);g.strokeStyle='#ddd';g.lineWidth=3;g.beginPath();g.moveTo(-26,-12);g.lineTo(-11,0);g.lineTo(11,0);g.lineTo(26,12);g.stroke();
+  atom(-26,-12,7,'#f2f2f2');atom(26,12,7,'#f2f2f2');atom(-11,0,11,'#e04848');atom(11,0,11,'#e04848');g.restore()}
+function water(x,y,rot){g.save();g.translate(x,y);g.rotate(rot);g.strokeStyle='#ddd';g.lineWidth=3;g.beginPath();g.moveTo(-14,-10);g.lineTo(0,0);g.lineTo(14,-10);g.stroke();atom(-14,-10,7,'#f2f2f2');atom(14,-10,7,'#f2f2f2');atom(0,0,11,'#e04848');g.restore()}
+function o2(x,y,rot){g.save();g.translate(x,y);g.rotate(rot);atom(-10,0,11,'#e04848');atom(10,0,11,'#e04848');g.restore()}
+function moleculeInset(t){
+  const al=fade(t,9.9,15.1,.4);if(al<=0)return;g.globalAlpha=al;
+  const x=40,y=110,w=660,h=400;panel(x,y,w,h,'LA REACCIÓN');
+  g.font='800 30px Inter';g.fillStyle='#fff';g.fillText('2 H₂O₂  →  2 H₂O  +  O₂  +  calor',x+20,y+82);
+  const by=y+h-70;g.fillStyle='#b8732e';g.fillRect(x+20,by,w-40,26);g.fillStyle='#fff';g.font='700 18px Inter';g.fillText('Cobre / latón del tubo (catalizador)',x+30,by+48);
+  g.save();rr(x+10,y+96,w-20,by-y-96,10);g.clip();
+  const speed=1+seg(t,10,15)*2.2;
+  for(let i=0;i<12;i++){const ph=((t-9.9)*.55*speed+rnd(i))%1;const mx=x+60+rnd(i+1)*(w-120);
+    if(ph<.6){const yy=lerp(y+110,by-16,ph/.6);h2o2(mx+Math.sin(t*2+i)*8,yy,t*1.5+i)}
+    else{const q=(ph-.6)/.4;water(mx-30*q,by-20-q*120,i+q*3);o2(mx+40*q,by-30-q*190,q*4);
+      g.fillStyle=`rgba(255,170,40,${(1-q)*.5})`;g.beginPath();g.arc(mx,by-6,24*(1-q)+6,0,7);g.fill()}}
+  g.restore();
+  g.font='600 18px Inter';g.fillStyle='#c8d2da';g.fillText('Rojo = oxígeno · Blanco = hidrógeno',x+w-330,y+36);
+  g.globalAlpha=1;
+}
+function gauges(t){
+  const al=fade(t,9.9,15.6,.4);if(al<=0)return;g.globalAlpha=al;
+  const x=40,y=530,w=660,h=160;panel(x,y,w,h,'DENTRO DEL TUBO');
+  const p=Math.pow(seg(t,9.9,T1),2.2);
+  const bars=[['Temperatura',p,'#ff7a1a'],['Presión',Math.pow(seg(t,10.5,T1),2.6),'#ff3b3b']];
+  bars.forEach(([lab,v,col],i)=>{const yy=y+70+i*48;g.fillStyle='#fff';g.font='700 22px Inter';g.fillText(lab,x+20,yy+18);
+    g.fillStyle='rgba(255,255,255,.15)';g.fillRect(x+190,yy,440,22);g.fillStyle=col;g.fillRect(x+190,yy,440*clamp(v,0,1),22)});
+  g.globalAlpha=1;
+}
+function seismo(t,a,b,title,note){
+  const al=fade(t,a,b,.3);if(al<=0)return;g.globalAlpha=al;
+  const x=1240,y=110,w=640,h=230;panel(x,y,w,h,title);
+  const cy=y+140;g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;g.beginPath();g.moveTo(x+20,cy);g.lineTo(x+w-20,cy);g.stroke();
+  g.save();rr(x+10,y+50,w-20,h-90,8);g.clip();
+  g.strokeStyle='#7fffa0';g.lineWidth=2;g.beginPath();
+  for(let px=0;px<=w-40;px+=2){const tau=t-(w-40-px)/220;let amp=2*Math.sin(tau*40)*rnd(Math.floor(tau*60));
+    for(const [te,A] of [[T1,26],[T2,120]]){const d=tau-te;if(d>0)amp+=A*Math.exp(-d*2.2)*Math.sin(d*55)}
+    const yy=cy+amp;px==0?g.moveTo(x+20+px,yy):g.lineTo(x+20+px,yy)}
+  g.stroke();g.restore();
+  g.fillStyle='#fff';g.font='700 20px Inter';g.fillText(note,x+20,y+h-16);g.globalAlpha=1;
+}
+function clock(t){
+  const al=fade(t,19.4,25.3,.3);if(al<=0)return;g.globalAlpha=al;
+  const x=1360,y=110,w=520,h=150;panel(x,y,w,h,'DESDE LA 1ª EXPLOSIÓN');
+  const s=Math.round(135*seg(t,19.6,25.2));g.fillStyle='#fff';g.font='900 64px Inter';
+  g.fillText('0'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),x+20,y+118);
+  g.font='600 20px Inter';g.fillStyle='#c8d2da';g.fillText('min : s',x+220,y+118);g.globalAlpha=1;
+}
+function titleCard(t){
+  const al=fade(t,0,3.2,.5);if(al<=0)return;g.globalAlpha=al;
+  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,W,H);
+  g.fillStyle='#ffc21a';g.font='800 30px Inter';let s='CÓDIGO ENIGMA CHILE';g.fillText(s,W/2-g.measureText(s).width/2,560);
+  g.fillStyle='#fff';g.font='900 92px Inter';s='¿QUÉ HIZO EXPLOTAR AL KURSK?';g.fillText(s,W/2-g.measureText(s).width/2,670);
+  g.font='600 38px Inter';g.fillStyle='#d8e2ea';s='12 de agosto de 2000 · Mar de Barents';g.fillText(s,W/2-g.measureText(s).width/2,735);
+  g.globalAlpha=1;
+}
+function endCard(t){
+  const al=seg(t,28.5,29.1);if(al<=0)return;g.globalAlpha=al;
+  g.fillStyle='rgba(0,0,0,.86)';g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';g.font='900 72px Inter';let s='Murieron los 118 tripulantes';g.fillText(s,W/2-g.measureText(s).width/2,470);
+  g.fillStyle='#ffc21a';g.font='900 44px Inter';s='CÓDIGO ENIGMA CHILE';g.fillText(s,W/2-g.measureText(s).width/2,570);
+  g.globalAlpha=1;
+}
+function progress(t){
+  const steps=[[3.6,9.7],[9.7,15.2],[15.2,19.2],[19.2,25.2],[25.2,28.5]];const y=H-20,x0=W/2-500,sw=200;
+  if(t<3.6||t>28.7)return;
+  steps.forEach(([a,b],i)=>{g.fillStyle='rgba(255,255,255,.18)';g.fillRect(x0+i*sw+4,y,sw-8,6);g.fillStyle='#ffc21a';g.fillRect(x0+i*sw+4,y,(sw-8)*seg(t,a,b),6)});
+}
+
+function draw(t){
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+  const cut=Math.min(seg(t,3.2,3.9),1-seg(t,18.7,19.4));
+  if(cut<1)drawExterior(t);
+  if(cut>0){drawCutaway(t);g.globalAlpha=cut;g.drawImage(cc,0,0);g.globalAlpha=1}
+  titleCard(t);
+  header(t,3.6,9.7,'1','EL TORPEDO 65-76A');header(t,9.7,15.2,'2','LA FUGA DE PERÓXIDO');
+  header(t,15.2,19.2,'3','PRIMERA EXPLOSIÓN · 11:28');header(t,19.2,25.2,'4','EL INCENDIO Y EL HUNDIMIENTO');header(t,25.2,28.5,'5','SEGUNDA EXPLOSIÓN');
+  moleculeInset(t);gauges(t);
+  seismo(t,15.3,19.1,'SISMÓGRAFO','1ª explosión: ≈100–250 kg de TNT');
+  seismo(t,25.3,28.5,'SISMÓGRAFO','2ª explosión: ≈2–3 t de TNT · 4,2 Richter');
+  clock(t);
+  caption(t,3.9,9.6,'El Kursk llevaba torpedos 65-76A. Su motor funcionaba con queroseno y peróxido de hidrógeno muy concentrado (HTP).');
+  caption(t,9.8,15.2,'Una soldadura defectuosa dejó escapar HTP. Al tocar el cobre y el latón del tubo, se descompuso: liberó oxígeno, vapor y mucho calor.');
+  caption(t,15.3,19.1,'La presión reventó el torpedo y su queroseno: primera explosión. El fuego llenó el compartimento de torpedos.');
+  caption(t,19.4,25.2,'El submarino se hundió hasta el fondo, a 108 m. El incendio siguió calentando las ojivas de los otros torpedos.');
+  caption(t,25.4,28.5,'Unos 2 minutos después estallaron varias ojivas a la vez. La proa quedó destruida.');
+  progress(t);endCard(t);
+}
+document.fonts.load('900 40px Inter').then(()=>document.fonts.load('600 40px Inter')).then(()=>{draw(0);window.ready=true});
+</script></body></html>
