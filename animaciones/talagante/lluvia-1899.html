@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lluvia de 1899</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=14;</script><script src="common.js"></script>
+<script>
+// Archivo clasificado n.º 1: 64 días de lluvia y 773 mm en Santiago, 1899.
+function skyline(){
+  g.fillStyle='#2a2f38';g.beginPath();g.moveTo(0,700);
+  const pk=[[0,560],[200,470],[380,520],[560,430],[760,500],[960,410],[1180,490],[1380,420],[1600,480],[1800,440],[1920,470]];for(const [x,y] of pk)g.lineTo(x,y);g.lineTo(1920,700);g.fill();
+  g.fillStyle='#14181d';let x=0;let i=0;while(x<1920){const w=60+rnd(i)*90,h=40+rnd(i+1)*50;g.fillRect(x,780-h,w,h+300);if(rnd(i+2)>.82){g.fillRect(x+w/2-14,780-h-110,28,110);g.beginPath();g.moveTo(x+w/2-18,780-h-110);g.lineTo(x+w/2,780-h-150);g.lineTo(x+w/2+18,780-h-110);g.fill()}x+=w;i++}
+  g.fillStyle='#0e1114';g.fillRect(0,780,1920,300);
+}
+function scene(t){
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0f141b');gr.addColorStop(1,'#1d242d');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  skyline();rain(t,320,.3);
+  if(Math.sin(t*1.7)>.985){g.fillStyle='rgba(200,210,255,.12)';g.fillRect(0,0,W,H)}
+  // anillo de días
+  const u=ease(seg(t,.8,7.5)),days=Math.round(64*u),cx=600,cy=470,r=190;
+  g.fillStyle='rgba(5,10,16,.8)';g.beginPath();g.arc(cx,cy,r+40,0,7);g.fill();
+  g.lineWidth=34;g.strokeStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+  g.strokeStyle='#7fd3ff';g.lineCap='round';g.beginPath();g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*(64/365)*u);g.stroke();g.lineCap='butt';
+  g.fillStyle='#fff';g.font='900 150px Inter';let s=String(days);g.fillText(s,cx-g.measureText(s).width/2,cy+40);
+  g.font='700 30px Inter';g.fillStyle='#c8d6e2';s='días con lluvia';g.fillText(s,cx-g.measureText(s).width/2,cy+95);
+  g.font='600 22px Inter';g.fillStyle='rgba(255,255,255,.6)';s='de 365 días del año';g.fillText(s,cx-g.measureText(s).width/2,cy+128);
+  // pluviómetro
+  const mm=Math.round(773*u),gx=1220,gy=150,gw=170,gh=600,top=gy+gh-gh*(773/850)*u;
+  g.fillStyle='rgba(5,10,16,.8)';rr(gx-150,gy-40,gw+400,gh+90,20);g.fill();
+  g.fillStyle='rgba(255,255,255,.08)';g.fillRect(gx,gy,gw,gh);
+  const wg=g.createLinearGradient(0,top,0,gy+gh);wg.addColorStop(0,'#7fd3ff');wg.addColorStop(1,'#2a78a8');g.fillStyle=wg;g.fillRect(gx,top,gw,gy+gh-top);
+  g.fillStyle='rgba(255,255,255,.35)';g.fillRect(gx,top,gw,4+2*Math.sin(t*8));
+  g.strokeStyle='#cfd8e0';g.lineWidth=4;g.strokeRect(gx,gy,gw,gh);
+  g.font='600 20px Inter';g.fillStyle='#cfd8e0';for(let m=0;m<=800;m+=100){const y=gy+gh-gh*(m/850);g.fillRect(gx-16,y-1,16,3);const tx=m+'';g.fillText(tx,gx-26-g.measureText(tx).width,y+7)}
+  g.fillStyle='#fff';g.font='900 84px Inter';g.fillText(mm+' mm',gx+gw+30,Math.max(top+30,gy+70));
+  g.font='700 26px Inter';g.fillStyle='#c8d6e2';g.fillText('de agua caída',gx+gw+34,Math.max(top+72,gy+112));
+  // temporales
+  const p1=seg(t,8.2,8.7),p2=seg(t,9,9.5);
+  g.globalAlpha=p1;label(330,760,'Temporal de 3 días · junio',{size:28,bg:'rgba(20,60,90,.9)'});
+  g.globalAlpha=p2;label(330,830,'Temporal de 3 días · mediados de agosto (el peor)',{size:28,bg:'rgba(140,30,30,.92)'});g.globalAlpha=1;
+  header(t,.2,DUR,'ARCHIVO CLASIFICADO N.º 1','INVIERNO DE 1899 · SANTIAGO');
+  caption(t,.9,7.9,'En 1899 llovió en Santiago 64 días, con 773 mm de agua: uno de los años más lluviosos del siglo.');
+  caption(t,8.1,11.6,'Ese invierno hubo dos temporales de tres días seguidos. El peor, a mediados de agosto.');
+  caption(t,11.8,DUR,'Y el año siguiente fue todavía peor.');
+  brand(t,DUR);
+}
+</script></body></html>

@@ -1,0 +1,100 @@
+TALAGANTE 1899 - 32 PROMPTS PARA DIGEN (16:9, 5-10 s cada uno)
+
+NEGATIVE PROMPT (para todos, si Digen lo permite):
+modern clothing, cars, power lines, electric lights, plastic, readable text, logos, watermark, gore, blood, bodies
+
+01
+Slow aerial shot at night over a rural valley in central Chile in 1899, heavy rain, dark storm clouds, faint lightning over distant mountains, a small village with a few dim oil lamps, poplar trees bending in the wind, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+02
+Small wooden 19th century railway station at night in heavy rain, a steam locomotive with wooden passenger cars slowly departing, warm lantern light from the car windows, a stationmaster in a long coat raising a lantern, wet platform reflecting the light, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+03
+Night shot of an old iron railway truss bridge over a violently flooded brown river, rain, fast water carrying branches and tree trunks against the stone pillars, a single lantern hanging on the bridge, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+04
+The headlamp of a steam locomotive entering an old iron bridge at night in heavy rain, steam and smoke, the bridge structure starts to sag and tremble under the weight, ominous slow motion, cut before the fall, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+05
+Empty muddy riverbank at grey dawn after a storm, a broken oil lantern lying in the mud, the swollen river flowing past, mist, no people, melancholic, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+06
+Close shot of a hand with a quill pen signing an official document on a wooden desk in a 19th century government office, oil lamp, wax seal, old map of a railway line in the background, warm light, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+07
+An ox cart and riders on horseback traveling slowly along a dusty dirt road in the central valley of Chile in the 1880s, poplar trees, Andes mountains in the distance, golden afternoon light, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+08
+A 19th century railway engineer in a suit and hat using a brass surveying theodolite in an open field, assistants holding measuring poles and chains, rolled plans under his arm, Chilean countryside, 1888, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+09
+Aerial shot slowly following a wide braided river through farmland in central Chile, gravel banks, willows and poplars, a small rural town nearby, late 19th century, no modern buildings, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+10
+Workers in 1889 building a railway embankment and stone bridge pillars on a riverbank, wheelbarrows, mules pulling carts of earth, wooden scaffolding, an engineer pointing at the river, dusty daylight, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+11
+Sunny day at a small rural railway station in 1891, a steam locomotive arriving with a cloud of steam, people in period clothing celebrating, workers loading crates of fruit and wine barrels onto a freight car, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+12
+An old brass rain gauge on a wooden post slowly filling with water during heavy rain, close-up, droplets splashing, a weather notebook on a table nearby, sepia vintage archival footage look, scratches, slight flicker, vignette, 16:9, no readable text
+
+13
+Time-lapse of dark storm clouds rolling over a low 19th century city of adobe houses and church towers, the Andes mountains hidden by clouds, constant heavy rain, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+14
+Flooded dirt street in Santiago de Chile in 1899, adobe houses with collapsed walls, people in ponchos wading through knee-deep brown water carrying belongings, an overturned cart, rain, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+15
+An old printing press in a 19th century newspaper workshop at night, a worker pulling the lever, freshly printed newspaper sheets stacking up, oil lamp light, sepia vintage archival footage look, scratches, slight flicker, vignette, 16:9, no readable text
+
+16
+A wide river in violent flood crossing a 19th century city, muddy waves overflowing the banks, whole trees and wooden beams carried by the current, spectators watching from a stone embankment in the rain, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+17
+Dusty rolled engineering blueprints forgotten on an old wooden desk, a candle burning down, rain drops leaking from the ceiling onto the plans, slow camera push-in, sepia vintage archival footage look, scratches, slight flicker, vignette, 16:9, no readable text
+
+18
+Tracking shot beside a 19th century steam locomotive running at night through heavy rain, glowing headlamp, sparks from the chimney, steam blowing sideways in the wind, wet rails shining, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+19
+Passengers in 1899 Chilean clothing boarding wooden train cars at night in the rain, ponchos, shawls and hats, carrying baskets of vegetables and cloth bundles, a mother holding a child's hand, lantern light, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+20
+Interior of a wooden passenger railway car in 1899 at night, oil lamps swinging gently, tired passengers on wooden benches, rain streaming down the dark windows, the car rocking, quiet and tense mood, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+21
+Point of view from the cab of a steam locomotive at night, the headlamp lighting rails in the rain, an old iron bridge appearing out of the darkness ahead over a roaring river, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+22
+Wide night shot of an old railway bridge collapsing into a flooded river as a steam train crosses it, a pillar giving way, the locomotive tilting forward, steam and sparks, heavy rain, dramatic slow motion, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+23
+Wooden train cars half submerged in a raging muddy river at night, broken bridge beams above, a whole uprooted tree carried by the current crashing past, rain, darkness, only faint light from a lantern, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+24
+Villagers in ponchos running along a muddy riverbank at night in heavy rain, holding up lanterns and torches, some on horseback, shouting toward the river, desperate search, seen from behind, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+25
+A long 19th century iron railway bridge with many spans over a huge flooded river, enormous brown waves smashing against the pillars, debris piling up, the bridge vibrating, stormy grey daylight, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+26
+A rural Chilean village in 1899 completely flooded, people clinging to floating roofs and wooden doors, a rider on horseback crossing deep water, a small white adobe church standing on slightly higher ground in the distance, sepia vintage archival footage look, scratches, slight flicker, vignette, 16:9, no readable text
+
+27
+Interior of a small candlelit adobe church at night, families kneeling and praying in front of a statue of the Virgin Mary, muddy water seeping under the wooden door, faces lit by candles, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+28
+A busy street market in Santiago in 1899, a street poet in a hat holding up printed broadsheets with woodcut illustrations and reciting aloud, a small crowd listening, vendors and baskets around, daylight, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+29
+Close-up of an old yellowed broadsheet on a table, a black and white woodcut illustration of a train falling from a bridge into a river, decorative border, slow camera pan, candlelight, sepia vintage archival footage look, scratches, slight flicker, vignette, 16:9, no readable text
+
+30
+A flooded river eating away an earth railway embankment at the end of a bridge at night, chunks of soil collapsing into the water, the rails left hanging in the air over the gap, heavy rain, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text
+
+31
+Drone shot of a long steel truss railway bridge with five spans over a river in central Chile, a modern freight train crossing slowly, a second new bridge beside it, farmland and poplar trees, clear day, modern day, drone footage, natural colors, sharp, 16:9
+
+32
+An old oil lantern resting on a stone by a calm river at dusk, the flame slowly flickering out, mist over the water, the silhouette of a railway bridge in the background, slow fade to black, cinematic, rural Chile 1899, period accurate, muted desaturated colors, film grain, 16:9, no text

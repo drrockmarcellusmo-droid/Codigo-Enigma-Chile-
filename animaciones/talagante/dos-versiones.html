@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><title>¿Qué cedió?</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=20;</script><script src="common.js"></script>
+<script>
+// Las dos versiones de lo que cedió: un pilar socavado o el terraplén de acceso arrastrado.
+const DECK=470,BED=860,L0=560,R0=1500,PIL=[800,1030,1260];
+function waterLevel(t){return 650-40*seg(t,0,DUR)}
+function banks(eroded){
+  // terraplén izquierdo (acceso) con frente erosionado
+  const fx=L0-eroded*300;
+  g.fillStyle='#6a5638';g.beginPath();g.moveTo(-10,DECK);g.lineTo(fx,DECK);
+  for(let i=0;i<=8;i++){const y=DECK+i*(BED-DECK)/8;g.lineTo(fx+40+i*10+(eroded>0?Math.sin(i*2.3)*eroded*22:0),y)}
+  g.lineTo(-10,BED+200);g.closePath();g.fill();
+  g.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<40;i++){const x=rnd(i)*(fx+40),y=DECK+20+rnd(i+1)*(BED-DECK);g.beginPath();g.arc(x,y,4+rnd(i+2)*6,0,7);g.fill()}
+  // orilla derecha
+  g.fillStyle='#5e4d33';g.beginPath();g.moveTo(1930,DECK);g.lineTo(R0,DECK);g.lineTo(R0-60,BED);g.lineTo(1930,BED+200);g.closePath();g.fill();
+  g.fillStyle='#3d3226';g.fillRect(-10,BED,1940,300);
+  label(160,DECK-150,'Terraplén de acceso',{size:22,color:'#e8d0a8'});
+}
+function water(t,yl){
+  g.fillStyle='rgba(120,95,60,.88)';g.beginPath();g.moveTo(L0-200,yl);
+  for(let x=L0-200;x<=R0+20;x+=20)g.lineTo(x,yl+6*Math.sin(x*.03-t*4));g.lineTo(R0+20,BED);g.lineTo(L0-200,BED);g.closePath();g.fill();
+  g.strokeStyle='rgba(230,210,170,.35)';g.lineWidth=3;for(let i=0;i<26;i++){const x=L0-150+((rnd(i)*1100+t*240*(.7+rnd(i+1)))%1150);const y=yl+30+rnd(i+2)*(BED-yl-60);g.beginPath();g.moveTo(x,y);g.lineTo(x+50,y);g.stroke()}
+}
+function span(x0,x1){g.fillStyle='#2e3338';g.fillRect(x0,DECK-8,x1-x0,16);g.strokeStyle='#8a939c';g.lineWidth=4;g.beginPath();g.moveTo(x0,DECK-8);
+  const n=Math.round((x1-x0)/58);for(let i=0;i<=n;i++){const x=x0+i*(x1-x0)/n;g.lineTo(x,i%2?DECK-70:DECK-8)}g.stroke();g.beginPath();g.moveTo(x0,DECK-70);g.lineTo(x1,DECK-70);g.lineWidth=3;g.stroke()}
+function pillar(x,dy=0,rot=0){g.save();g.translate(x,DECK+8+dy);g.rotate(rot);g.fillStyle='#7c7468';g.fillRect(-26,0,52,BED-DECK);g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=2;for(let y=30;y<BED-DECK;y+=36){g.beginPath();g.moveTo(-26,y);g.lineTo(26,y);g.stroke()}g.restore()}
+function train(){g.fillStyle='#141414';rr(-150,-62,150,54,6);g.fill();g.fillRect(-40,-96,26,36);g.fillStyle='#ffe08a';g.beginPath();g.arc(-4,-40,8,0,7);g.fill();
+  g.fillStyle='#222';for(const x of [-120,-80,-40])g.beginPath(),g.arc(x,-8,13,0,7),g.fill();
+  for(let i=0;i<2;i++){const x0=-160-(i+1)*150;g.fillStyle='#5a3d22';rr(x0,-60,144,52,5);g.fill();g.fillStyle='#ffcf70';for(let k=0;k<4;k++)g.fillRect(x0+14+k*32,-48,18,14);g.fillStyle='#222';g.beginPath();g.arc(x0+30,-6,10,0,7);g.arc(x0+114,-6,10,0,7);g.fill()}}
+function splash(t,x,t0){const u=t-t0;if(u<0||u>2)return;g.fillStyle=`rgba(220,230,240,${.8*(1-u/2)})`;for(let i=0;i<30;i++){const a=-Math.PI*rnd(i),sp=200+rnd(i+1)*300;g.beginPath();g.arc(x+Math.cos(a)*sp*u,waterLevel(t)+Math.sin(a)*sp*u+400*u*u,4+rnd(i+2)*6,0,7);g.fill()}}
+function v1(t){
+  const sc=ease(seg(t,3,6.6)),c=ease(seg(t,7.1,8.6));
+  water(t,waterLevel(t));banks(0);
+  // socavón bajo el pilar central
+  g.fillStyle='#2a2218';g.beginPath();g.ellipse(PIL[1],BED,60+sc*80,10+sc*45,0,0,Math.PI);g.fill();
+  pillar(PIL[0]);pillar(PIL[2]);pillar(PIL[1],sc*30+c*260,c*.25);
+  g.fillStyle='#3d3226';g.fillRect(-10,BED,1940,300);g.fillStyle='#2a2218';g.beginPath();g.ellipse(PIL[1],BED,60+sc*80,10+sc*45,0,0,Math.PI);g.fill();
+  span(L0,PIL[0]);span(PIL[2],R0);
+  const ang=Math.atan2(sc*30+c*300,230);
+  g.save();g.translate(PIL[0],DECK);g.rotate(ang);g.translate(-PIL[0],-DECK);span(PIL[0],PIL[1]);g.restore();
+  g.save();g.translate(PIL[2],DECK);g.rotate(-ang);g.translate(-PIL[2],-DECK);span(PIL[1],PIL[2]);g.restore();
+  g.strokeStyle='#c8c0b0';g.lineWidth=3;g.beginPath();g.moveTo(-10,DECK-9);g.lineTo(L0,DECK-9);g.stroke();
+  const fx=lerp(-120,PIL[1]-10,ease(seg(t,3.4,7.3)));
+  g.save();if(t>7.1){g.translate(PIL[0],DECK);g.rotate(ang*0.95);g.translate(-PIL[0],-DECK);g.translate(c*40,c*60)}g.translate(fx,DECK-8);train();g.restore();
+  splash(t,PIL[1]-60,8.3);
+  if(sc>0&&sc<1){const pu=.5+.5*Math.sin(t*7);g.strokeStyle=`rgba(255,80,60,${pu})`;g.lineWidth=4;g.beginPath();g.ellipse(PIL[1],BED-10,110,40,0,0,7);g.stroke()}
+  g.globalAlpha=seg(t,3.3,3.8)*(1-seg(t,7,7.3));label(PIL[1]+80,BED-80,'El agua socava la base del pilar',{size:22,color:'#ff8a7a'});g.globalAlpha=1;
+}
+function v2(t){
+  const er=ease(seg(t,12,15.4)),fx0=L0-er*300;
+  water(t,waterLevel(t));banks(er);
+  // bloques de tierra que caen
+  if(t>12&&t<16.5)for(let i=0;i<10;i++){const a=((t-12)*0.9+rnd(i))%1;g.fillStyle='#6a5638';g.fillRect(fx0+30+rnd(i+1)*60,DECK+40+a*(BED-DECK-60),14+rnd(i)*14,12)}
+  PIL.forEach(x=>pillar(x));g.fillStyle='#7c7468';g.fillRect(L0-20,DECK+8,40,BED-DECK);
+  span(L0,PIL[0]);span(PIL[0],PIL[1]);span(PIL[1],PIL[2]);span(PIL[2],R0);
+  // rieles que quedan colgando sobre el hueco
+  g.strokeStyle='#c8c0b0';g.lineWidth=3;g.beginPath();g.moveTo(-10,DECK-9);g.lineTo(fx0,DECK-9);g.quadraticCurveTo((fx0+L0)/2,DECK-9+er*40,L0,DECK-9);g.stroke();
+  const c=ease(seg(t,16.2,17.6));const fx=lerp(-400,fx0+70,ease(seg(t,13.5,16.3)));
+  g.save();g.translate(fx0,DECK);g.rotate(c*.9);g.translate(-fx0,-DECK);g.translate(fx+c*40,DECK-8+c*120);train();g.restore();
+  splash(t,fx0+120,17.3);
+  if(er>0&&er<1){const pu=.5+.5*Math.sin(t*7);g.strokeStyle=`rgba(255,80,60,${pu})`;g.lineWidth=4;g.strokeRect(fx0-10,DECK+10,L0-fx0+90,BED-DECK-30)}
+  g.globalAlpha=seg(t,12.3,12.8)*(1-seg(t,16,16.3));label(L0+100,DECK+300,'La crecida arrastra el terraplén',{size:22,color:'#ff8a7a'});g.globalAlpha=1;
+}
+function scene(t){
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0f151c');gr.addColorStop(1,'#1c232b');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  if(t<10.6)v1(t);else v2(t);
+  const fd=Math.max(1-seg(t,10.2,10.6),seg(t,10.6,11))?0:0;
+  const blk=Math.min(seg(t,10,10.6),1-seg(t,10.6,11.2));if(blk>0){g.fillStyle=`rgba(0,0,0,${blk})`;g.fillRect(0,0,W,H)}
+  rain(t,240,.25);
+  header(t,.2,2.9,'¿QUÉ FUE LO QUE CEDIÓ?');
+  header(t,2.9,10.3,'VERSIÓN 1: CEDIÓ UN PILAR');header(t,10.9,18.4,'VERSIÓN 2: EL RÍO SE LLEVÓ EL ACCESO');header(t,18.4,DUR,'¿PILAR O TERRAPLÉN?');
+  caption(t,.4,2.9,'Hay dos versiones de lo que ocurrió con el puente.');
+  caption(t,3.1,10.1,'Versión 1: el agua socava la base de un pilar. El pilar se hunde y los tramos caen con el tren.');
+  caption(t,11.1,18.3,'Versión 2: la crecida arrastra el terraplén de acceso. La vía queda colgando y el tren cae.');
+  caption(t,18.5,DUR,'Ninguna fuente lo confirma. Ese es el segundo enigma.');
+  note('Esquema genérico: no se conoce el diseño exacto del puente de 1899');brand(t,DUR);
+}
+</script></body></html>

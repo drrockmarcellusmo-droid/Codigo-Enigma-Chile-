@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mapa Santiago–Melipilla</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=18;</script><script src="common.js"></script>
+<script>
+// Mapa esquemático (no a escala) de la línea Santiago–Melipilla y los ríos Mapocho y Maipo.
+const P=(lon,lat)=>[140+(lon+71.30)/0.84*1660,120+(-33.37-lat)/0.42*760];
+const MAPOCHO=[[-70.48,-33.37],[-70.58,-33.41],[-70.68,-33.43],[-70.78,-33.455],[-70.84,-33.50],[-70.88,-33.56],[-70.92,-33.62],[-70.94,-33.655],[-70.96,-33.70],[-71.03,-33.72]].map(p=>P(...p));
+const MAIPO=[[-70.45,-33.60],[-70.57,-33.615],[-70.65,-33.655],[-70.725,-33.68],[-70.82,-33.73],[-70.90,-33.765],[-70.97,-33.745],[-71.03,-33.72],[-71.12,-33.705],[-71.21,-33.725],[-71.36,-33.70]].map(p=>P(...p));
+const ST=[['Santiago',-70.68,-33.455,'right'],['Lo Espejo',-70.70,-33.525,'right'],['Malloco',-70.84,-33.61,'right'],['Talagante',-70.928,-33.665,'right'],['El Monte',-71.02,-33.675,'above'],['Melipilla',-71.215,-33.69,'above']].map(([n,lo,la,pos])=>({n,p:P(lo,la),pos}));
+const SUR=[[-70.68,-33.455],[-70.70,-33.595],[-70.725,-33.68],[-70.74,-33.735]].map(p=>P(...p));
+const CROSS=P(-70.945,-33.667),MAIPOBR=P(-70.725,-33.68),ISLA=P(-70.90,-33.752);
+function polyLen(pts){let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return L}
+function drawPoly(pts,u){const L=polyLen(pts)*u;let acc=0;g.beginPath();g.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(acc+d>=L){const f=(L-acc)/d;g.lineTo(lerp(pts[i-1][0],pts[i][0],f),lerp(pts[i-1][1],pts[i][1],f));break}g.lineTo(...pts[i]);acc+=d}g.stroke()}
+function cam(t){const k=[[0,1,960,540],[8.6,1,960,540],[9.8,2.6,CROSS[0]-20,CROSS[1]-30],[12.6,2.6,CROSS[0]-20,CROSS[1]-30],[13.8,1,960,540],[18,1,960,540]];
+  for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(t<=b[0]){const u=ease(seg(t,a[0],b[0]));return[lerp(a[1],b[1],u),lerp(a[2],b[2],u),lerp(a[3],b[3],u)]}}return k[k.length-1].slice(1)}
+function scene(t){
+  const [s,fx,fy]=cam(t);g.setTransform(s,0,0,s,W/2-s*fx,H/2-s*fy);
+  g.fillStyle='#161c21';g.fillRect(-2000,-2000,6000,6000);
+  // cordilleras sugeridas
+  let gr=g.createLinearGradient(1700,0,1950,0);gr.addColorStop(0,'rgba(90,80,70,0)');gr.addColorStop(1,'rgba(90,80,70,.55)');g.fillStyle=gr;g.fillRect(1600,-500,800,2000);
+  gr=g.createLinearGradient(0,0,260,0);gr.addColorStop(0,'rgba(90,80,70,.45)');gr.addColorStop(1,'rgba(90,80,70,0)');g.fillStyle=gr;g.fillRect(-500,-500,800,2000);
+  g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=1;for(let x=0;x<W;x+=80){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=80){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  g.lineCap='round';g.lineJoin='round';
+  const rv=ease(seg(t,.3,2.6));g.strokeStyle='#3f8fc0';g.lineWidth=9/ s*1.3;drawPoly(MAPOCHO,rv);g.lineWidth=13/s*1.3;drawPoly(MAIPO,rv);
+  if(rv>.9){g.globalAlpha=seg(t,2.2,2.8);label(...P(-70.80,-33.47),'Río Mapocho',{color:'#8fd0ff',size:22});label(...P(-70.60,-33.585),'Río Maipo',{color:'#8fd0ff',size:22});g.globalAlpha=1}
+  // línea al sur (contexto del Maipo)
+  const su=ease(seg(t,13.8,15));if(su>0){g.strokeStyle='rgba(220,220,220,.5)';g.lineWidth=4/s*1.35;g.setLineDash([12,10]);drawPoly(SUR,su);g.setLineDash([])}
+  // vía Santiago–Melipilla
+  const LINE=ST.map(o=>o.p);const lu=ease(seg(t,2.6,8.2));
+  g.strokeStyle='#111';g.lineWidth=12/s*1.3;drawPoly(LINE,lu);g.strokeStyle='#e8e0d0';g.lineWidth=6/s*1.3;g.setLineDash([16/s,10/s]);drawPoly(LINE,lu);g.setLineDash([]);
+  const total=polyLen(LINE);let acc=0;
+  ST.forEach((o,i)=>{if(i>0)acc+=Math.hypot(o.p[0]-ST[i-1].p[0],o.p[1]-ST[i-1].p[1]);if(acc/total>lu+0.001)return;
+    const pop=clamp((lu*total-acc)/60+0.2,0,1);g.fillStyle='#ffc21a';g.beginPath();g.arc(o.p[0],o.p[1],10*pop/s*1.3,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=3/s;g.stroke();
+    g.globalAlpha=pop*(t>9.2&&t<13.2&&o.n!='Talagante'?.25:1);const sz=26/s*1.3;
+    if(o.pos=='right')label(o.p[0]+18/s,o.p[1],o.n,{size:sz});else if(o.pos=='below')label(o.p[0],o.p[1]+34/s*1.3,o.n,{size:sz,align:'center'});else label(o.p[0],o.p[1]-34/s*1.3,o.n,{size:sz,align:'center'});g.globalAlpha=1});
+  // cruce del Mapocho
+  const cr=seg(t,9.6,10.2);if(cr>0){const pu=1+.25*Math.sin(t*6);g.strokeStyle=`rgba(255,80,60,${cr})`;g.lineWidth=4/s;g.beginPath();g.arc(CROSS[0],CROSS[1],22*pu/s*1.6,0,7);g.stroke();
+    g.globalAlpha=cr*(t<13.6?1:.85);label(CROSS[0]-24/s,CROSS[1]+44/s,'Puente sobre el Mapocho',{size:24/s,color:'#ff8a7a',align:'right'});g.globalAlpha=1}
+  // Maipo e Isla de Maipo
+  const mb=seg(t,14.6,15.2);if(mb>0){g.globalAlpha=mb;g.fillStyle='#ff5a4a';g.beginPath();g.arc(...MAIPOBR,8,0,7);g.fill();label(MAIPOBR[0]+18,MAIPOBR[1]+30,'Puente del Maipo (San Bernardo–Buin)',{size:20,color:'#ff8a7a'});
+    label(...P(-70.71,-33.59),'San Bernardo',{size:18});label(...P(-70.75,-33.745),'Buin',{size:18});g.globalAlpha=1}
+  const il=seg(t,15.4,16);if(il>0){g.globalAlpha=il;const pu=1+.2*Math.sin(t*5);g.fillStyle='rgba(63,143,192,.35)';g.beginPath();g.ellipse(ISLA[0],ISLA[1],70*pu,34*pu,0,0,7);g.fill();label(ISLA[0],ISLA[1]+48,'Isla de Maipo (inundada)',{size:20,color:'#8fd0ff',align:'center'});g.globalAlpha=1}
+  g.setTransform(1,0,0,1,0,0);
+  header(t,.2,8.9,'FERROCARRIL SANTIAGO–MELIPILLA');header(t,9.2,13.4,'EL CRUCE DEL MAPOCHO');header(t,13.6,18,'AGOSTO DE 1899: EL MAIPO');
+  caption(t,2.8,8.9,'1888: se autoriza la línea. Estaciones en Lo Espejo, Malloco, Talagante, El Monte y Melipilla.');
+  caption(t,9.4,13.4,'En Talagante la vía debía cruzar el río Mapocho: la parte más difícil de toda la obra.');
+  caption(t,13.8,17.9,'Con el mismo temporal, el Maipo casi derriba el puente entre San Bernardo y Buin e inundó Isla de Maipo.');
+  note('Esquema aproximado, no a escala');brand(t,DUR);
+}
+</script></body></html>
