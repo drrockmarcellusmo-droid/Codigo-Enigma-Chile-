@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>La carga de 1937</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=13;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// 1937: 70 t de pólvora negra (≈50 autos) y 1.400 sacos de pólvora + 88 de explosivos.
+function panelBox(x,y,w,h){g.fillStyle='rgba(5,10,16,.7)';rr(x,y,w,h,18);g.fill();g.strokeStyle='rgba(255,194,26,.6)';g.lineWidth=2;g.stroke()}
+function scene(t){bg();
+  panelBox(60,150,880,740);panelBox(980,150,880,740);
+  txt('70 toneladas',500,240,64,'#fff','900','center');txt('de pólvora negra en una locomotora',500,284,26,'#c8d6e2','700','center');
+  const n=Math.floor(50*ease(seg(t,1,5.5)));for(let i=0;i<n;i++){const c=i%10,r=Math.floor(i/10);car(150+c*80,400+r*80,1.2)}
+  g.globalAlpha=seg(t,5.5,6);txt('≈ 50 autos de 1,4 toneladas',500,850,30,'#ffc21a','900','center');g.globalAlpha=1;
+  txt('1.400 sacos',1420,240,64,'#fff','900','center');txt('de pólvora, más 88 sacos de explosivos',1420,284,26,'#c8d6e2','700','center');
+  const m=Math.floor(70*ease(seg(t,6.4,10.2)));for(let i=0;i<m;i++){const c=i%14,r=Math.floor(i/14);sack(1060+c*52,410+r*62,1.2)}
+  const e=Math.floor(5*seg(t,10.2,10.8));for(let i=0;i<e;i++)sack(1060+i*52,410+5*62,1.2,'#c0392b');
+  g.globalAlpha=seg(t,10.8,11.2);txt('Cada saco dibujado = 20 sacos reales',1420,850,24,'#c8d6e2','600','center');g.globalAlpha=1;
+  g.globalAlpha=seg(t,1,1.5);txt('Fuente: Sindicato N.º 2, citando informaciones de la época',500,880,18,'rgba(255,255,255,.55)','600','center');g.globalAlpha=1;
+  g.globalAlpha=seg(t,6.4,6.9);txt('Fuente: Galaz-Mandakovic (2025)',1420,880,18,'rgba(255,255,255,.55)','600','center');g.globalAlpha=1;
+  header(t,.2,DUR,'1937: LA CARGA EXPLOSIVA');
+  caption(t,.8,6.2,'Según el sindicato, la locomotora llevaba 70 toneladas de pólvora negra: el peso de unos 50 autos.');
+  caption(t,6.4,DUR,'El estudio de Galaz-Mandakovic habla de 1.400 sacos de pólvora y 88 de explosivos.');brand(t,DUR);}
+</script></body></html>

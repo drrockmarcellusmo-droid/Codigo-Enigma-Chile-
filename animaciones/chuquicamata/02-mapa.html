@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mapa</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=12;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// Mapa esquemático de la región de Antofagasta con Chuquicamata y Calama.
+const P=(lo,la)=>[160+(lo+71)/3.2*1600,110+(-21.6-la)/2.6*820];
+const COAST=[[-70.18,-21.4],[-70.15,-21.9],[-70.21,-22.1],[-70.26,-22.6],[-70.33,-22.9],[-70.6,-23.0],[-70.55,-23.4],[-70.40,-23.6],[-70.44,-24.0],[-70.52,-24.4]].map(p=>P(...p));
+const C={Tocopilla:[-70.20,-22.09],Antofagasta:[-70.40,-23.65],Calama:[-68.93,-22.46],Chuquicamata:[-68.90,-22.31],'San Pedro de Atacama':[-68.20,-22.91]};
+function cam(t){const u=ease(seg(t,5.8,7.4));const ch=P(...C.Chuquicamata),ca=P(...C.Calama);return[lerp(1,2.6,u),lerp(960,(ch[0]+ca[0])/2+60,u),lerp(540,(ch[1]+ca[1])/2,u)]}
+function scene(t){const [s,fx,fy]=cam(t);g.setTransform(s,0,0,s,W/2-s*fx,H/2-s*fy);
+  g.fillStyle='#3a3226';g.fillRect(-1000,-1000,4000,3000);
+  g.fillStyle='#163046';g.beginPath();g.moveTo(-1000,-1000);g.lineTo(COAST[0][0],-1000);COAST.forEach(p=>g.lineTo(...p));g.lineTo(COAST[COAST.length-1][0],3000);g.lineTo(-1000,3000);g.closePath();g.fill();
+  label(200,600,'Océano Pacífico',{size:22,color:'#8fd0ff',bg:'rgba(0,0,0,0)'});
+  g.fillStyle='rgba(120,100,80,.6)';for(let i=0;i<12;i++){const [x,y]=P(-68.0+rnd(i)*.15,-21.7-i*.2);g.beginPath();g.moveTo(x-30,y+20);g.lineTo(x,y-26);g.lineTo(x+30,y+20);g.fill();g.fillStyle='rgba(235,240,245,.8)';g.beginPath();g.moveTo(x-8,y-14);g.lineTo(x,y-26);g.lineTo(x+8,y-14);g.fill();g.fillStyle='rgba(120,100,80,.6)'}
+  label(...P(-68.05,-24.05),'Cordillera de los Andes',{size:20,color:'#e8d0a8',bg:'rgba(0,0,0,0)',align:'center'});
+  g.strokeStyle='rgba(230,220,200,.5)';g.lineWidth=3/s;g.setLineDash([10/s,8/s]);g.beginPath();g.moveTo(...P(...C.Antofagasta));g.lineTo(...P(-69.6,-23.0));g.lineTo(...P(...C.Calama));g.lineTo(...P(...C.Chuquicamata));g.stroke();g.setLineDash([]);
+  Object.entries(C).forEach(([n,ll],i)=>{const a=seg(t,.6+i*.5,1+i*.5);if(a<=0)return;g.globalAlpha=a*(t>6.5&&n!='Calama'&&n!='Chuquicamata'?.3:1);const [x,y]=P(...ll);const big=n=='Chuquicamata';
+    g.fillStyle=big?'#ff5a4a':'#ffc21a';g.beginPath();g.arc(x,y,(big?11:8)/s*1.2,0,7);g.fill();
+    label(x+(n=='Calama'?16:16)/s,y+(n=='Calama'?22:-10)/s,n,{size:(big?26:22)/s*1.2,weight:big?'900':'700'});g.globalAlpha=1});
+  const r=seg(t,7.6,8.2);if(r>0){const a=P(...C.Calama),b=P(...C.Chuquicamata);g.globalAlpha=r;g.strokeStyle='#ffc21a';g.lineWidth=3/s;g.beginPath();g.moveTo(a[0]-30/s,a[1]);g.lineTo(b[0]-30/s,b[1]);g.stroke();
+    label(a[0]-40/s,(a[1]+b[1])/2,'≈ 15 km',{size:24/s,align:'right',color:'#ffc21a',weight:'900'});
+    label(b[0]+16/s,b[1]+30/s,'≈ 2.850 m de altura',{size:20/s,color:'#e8d0a8'});g.globalAlpha=1}
+  g.setTransform(1,0,0,1,0,0);
+  header(t,.2,DUR,'DÓNDE ESTÁ CHUQUICAMATA');
+  caption(t,.8,5.8,'Chuquicamata está en el desierto de Atacama, en la región de Antofagasta.');
+  caption(t,6,DUR,'A unos 15 km de Calama y a casi 3.000 metros de altura.');
+  note('Esquema aproximado, no a escala');brand(t,DUR);}
+</script></body></html>

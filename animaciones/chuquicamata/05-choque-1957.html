@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Choque 1957</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=12;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// 1957: un convoy con pólvora choca con un tren de lastre (esquema de vista superior).
+const J=[1180,540];
+function track(x0,y0,x1,y1){g.strokeStyle='#6b5a45';g.lineWidth=26;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.strokeStyle='#bdb3a3';g.lineWidth=2;
+  const a=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(a)*6,ny=Math.cos(a)*6;for(const s of [-1,1]){g.beginPath();g.moveTo(x0+nx*s,y0+ny*s);g.lineTo(x1+nx*s,y1+ny*s);g.stroke()}}
+function trainAt(px,py,ang,n,col,flags){g.save();g.translate(px,py);g.rotate(ang);for(let i=0;i<n;i++){g.fillStyle=i==0?'#2e5e8a':col;rr(-i*78-70,-16,70,32,5);g.fill();
+  if(flags&&i>0){g.fillStyle='#e03a2a';g.fillRect(-i*78-40,-26,6,12)}}g.restore()}
+function scene(t){bg('#2a241c','#3a3226');
+  for(let i=0;i<9;i++){g.fillStyle=i%2?'rgba(0,0,0,.08)':'rgba(255,255,255,.03)';g.fillRect(0,i*130,W,130)}
+  track(-50,540,1900,540);track(J[0],J[1],1900,-60);
+  const u=ease(seg(t,1,7));const ax=lerp(-120,J[0]-20,u);const bx=lerp(1700,J[0]+40,u),by=J[1]-(bx-J[0])*(600/720);
+  const hit=t>7.05;
+  if(!hit||t<7.4){trainAt(ax,540,0,4,'#7a5a38',true);trainAt(bx,by,Math.atan2(J[1]-by,J[0]-bx),4,'#777',false)}
+  else{g.globalAlpha=1-seg(t,7.4,8);trainAt(ax,540,.2,4,'#7a5a38',true);g.globalAlpha=1}
+  blast(J[0],J[1],t-7.05,420);
+  if(!hit){label(ax-160,600,'Convoy con ≈ 25 t de pólvora',{size:22,align:'center',color:'#ffc21a'});label(bx+60,by-50,'Tren con lastre',{size:22})}
+  if(t>9){g.globalAlpha=seg(t,9,9.5);label(J[0],J[1]+150,'≈ 3 muertos y 29 heridos graves (otras fuentes: 4 muertos)',{size:24,align:'center',color:'#ff8a7a'});g.globalAlpha=1}
+  header(t,.2,DUR,'5 DE SEPTIEMBRE DE 1957');
+  caption(t,.8,7,'Un convoy con unas 25 toneladas de pólvora y un tren con lastre circulaban por la misma red de vías.');
+  caption(t,7.2,DUR,'Los trenes chocaron y la carga explotó. La mina quedó paralizada por varios días.');
+  note('Esquema: no se conoce el trazado exacto');brand(t,DUR);}
+</script></body></html>

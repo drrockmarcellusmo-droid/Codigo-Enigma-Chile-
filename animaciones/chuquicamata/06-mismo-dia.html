@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mismo día</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=10;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// Calendario: 5 de septiembre de 1957 y de 1967, exactamente diez años de diferencia.
+function sheet(x,y,year,dow,tag,a){if(a<=0)return;g.globalAlpha=a;g.fillStyle='#f2ece0';rr(x-200,y-240,400,480,18);g.fill();g.fillStyle='#c0262d';rr(x-200,y-240,400,90,18);g.fill();g.fillRect(x-200,y-170,400,20);
+  txt('SEPTIEMBRE',x,y-180,40,'#fff','900','center');txt('5',x,y+80,220,'#1a1a1a','900','center');txt(dow+' · '+year,x,y+150,34,'#333','800','center');
+  label(x,y+300,tag,{size:28,align:'center',bg:'rgba(190,40,40,.95)',weight:'900'});g.globalAlpha=1}
+function scene(t){bg();
+  sheet(560,470,'1957','Jueves','2º polvorazo',seg(t,.6,1.2));
+  const yr=Math.round(lerp(1957,1967,ease(seg(t,3.2,5.6))));
+  sheet(1360,470,String(yr),yr==1967?'Martes':'·','3er polvorazo',seg(t,3,3.6)*(yr==1967?1:.6));
+  const k=seg(t,5.8,6.4);if(k>0){g.globalAlpha=k;g.strokeStyle='#ffc21a';g.lineWidth=5;g.beginPath();g.moveTo(780,300);g.quadraticCurveTo(960,180,1140,300);g.stroke();
+    label(960,200,'10 años exactos',{size:34,align:'center',color:'#ffc21a',weight:'900'});g.globalAlpha=1}
+  header(t,.2,DUR,'EL MISMO DÍA DEL AÑO');
+  caption(t,.8,5.8,'Dos de los tres polvorazos ocurrieron un 5 de septiembre.');
+  caption(t,6,DUR,'Entre uno y otro pasaron exactamente diez años.');brand(t,DUR);}
+</script></body></html>

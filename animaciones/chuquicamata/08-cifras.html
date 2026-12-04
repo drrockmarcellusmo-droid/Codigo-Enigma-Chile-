@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Cifras</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=14;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// Rango de muertos según las distintas fuentes en cada polvorazo.
+const SX=v=>420+v*12.5,ROWS=[[1937,57,100,true,'57 (una fuente)','más de 100 (Sindicato N.º 2)'],[1957,3,4,false,'3 (USM)','4 (Sindicato N.º 2)'],[1967,21,22,false,'21 (USM)','22 (varias fuentes)']];
+function scene(t){bg();
+  g.strokeStyle='rgba(255,255,255,.15)';g.lineWidth=1;for(let v=0;v<=110;v+=10){g.beginPath();g.moveTo(SX(v),200);g.lineTo(SX(v),820);g.stroke();txt(String(v),SX(v),850,18,'rgba(255,255,255,.5)','600','center')}
+  txt('Muertos',SX(55),890,20,'rgba(255,255,255,.6)','700','center');
+  ROWS.forEach(([y,a,b,open,la,lb],i)=>{const k=ease(seg(t,1+i*2.6,2.6+i*2.6));if(k<=0)return;const yy=300+i*210;
+    txt(String(y),300,yy+12,44,'#fff','900','right');
+    g.fillStyle='rgba(255,90,74,.35)';g.fillRect(SX(a),yy-18,(SX(b)-SX(a))*k,36);
+    if(open&&k>.95){g.fillStyle='rgba(255,90,74,.35)';g.beginPath();g.moveTo(SX(b),yy-18);g.lineTo(SX(b)+40,yy);g.lineTo(SX(b),yy+18);g.fill()}
+    g.fillStyle='#ff5a4a';g.beginPath();g.arc(SX(a),yy,11,0,7);g.fill();if(k>.95){g.beginPath();g.arc(SX(b),yy,11,0,7);g.fill()}
+    g.globalAlpha=k;label(SX(a),yy-52,la,{size:20,align:a<10?'left':'center'});label(SX(b)+(b<10?0:0),yy+54,lb,{size:20,align:b<10?'left':'center'});g.globalAlpha=1});
+  header(t,.2,DUR,'LAS CIFRAS NO COINCIDEN');
+  caption(t,.8,DUR,'En ninguno de los tres polvorazos las fuentes coinciden en el número de muertos.');brand(t,DUR);}
+</script></body></html>

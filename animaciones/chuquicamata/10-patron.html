@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Patrón</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=14;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// Los tres polvorazos lado a lado: siempre explosivos en movimiento.
+const COLS=[[340,'1937','Tren · pólvora negra','Cortocircuito (según el sindicato)'],[960,'1957','Tren · 25 t de pólvora','Choque con un tren de lastre'],[1580,'1967','Dos camiones · explosivos','Junto a la cuadrilla, banco C-2']];
+function scene(t){bg();
+  COLS.forEach(([cx,y,l1,l2],i)=>{const a=seg(t,.6+i*2.4,1.1+i*2.4);if(a<=0)return;g.globalAlpha=a;
+    g.fillStyle='rgba(5,10,16,.7)';rr(cx-280,160,560,620,18);g.fill();g.strokeStyle='rgba(255,90,74,.7)';g.lineWidth=2;g.stroke();
+    txt(y,cx,250,64,'#ff5a4a','900','center');
+    const gy=520;g.fillStyle='#6b5640';g.fillRect(cx-260,gy,520,10);
+    const m=seg(t,1+i*2.4,2.6+i*2.4);const off=lerp(-120,40,m);
+    if(i<2){loco(cx+off+80,gy,1);wagon(cx+off-30,gy,1);wagon(cx+off-130,gy,1);if(i==1){loco(cx+220-off*.2,gy,1,'#555')}}
+    else{truck(cx-60+off*.3,gy,1);truck(cx+120+off*.3,gy,1);for(let k=0;k<4;k++)person(cx-220+k*34,gy,.9)}
+    blast(cx,gy-40,t-(2.6+i*2.4),200);
+    txt(l1,cx,640,26,'#fff','800','center');txt(l2,cx,690,22,'#c8d6e2','600','center');g.globalAlpha=1});
+  const b=seg(t,8.6,9.2);if(b>0){g.globalAlpha=b;label(960,860,'Siempre: explosivos en movimiento',{size:40,align:'center',weight:'900',bg:'rgba(190,40,40,.95)'});g.globalAlpha=1}
+  header(t,.2,DUR,'EL PATRÓN DE LOS TRES POLVORAZOS');
+  caption(t,9.6,DUR,'El problema no fue solo el explosivo, sino cómo se movía por una mina que nunca paraba.');brand(t,DUR);}
+</script></body></html>

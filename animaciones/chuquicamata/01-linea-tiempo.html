@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Línea de tiempo</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=16;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// Línea de tiempo 1915–2007 con los tres polvorazos marcados.
+const X=y=>140+(y-1910)*16.6,AY=540;
+const EV=[[1915,'Primera barra de cobre',0,'down',620],[1923,'La Anaconda compra la mina*',0,'down',700],[1937,'1er polvorazo',1,'up',430],[1957,'2º polvorazo',1,'up',430],[1967,'3er polvorazo',1,'up',340],
+ [1969,'El Estado compra el 51 %',0,'down',620],[1971,'Nacionalización del cobre',0,'down',700],[1976,'Nace Codelco',0,'down',780],[2007,'Cierre del campamento',0,'down',620]];
+function scene(t){bg();
+  const ph=lerp(1905,2012,seg(t,.8,13));
+  g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=6;g.beginPath();g.moveTo(X(1908),AY);g.lineTo(X(2012),AY);g.stroke();
+  g.strokeStyle='#ffc21a';g.beginPath();g.moveTo(X(1908),AY);g.lineTo(X(Math.max(1908,ph)),AY);g.stroke();
+  for(let y=1910;y<=2010;y+=10){g.fillStyle='rgba(255,255,255,.5)';g.fillRect(X(y)-1,AY-10,2,20);txt(String(y),X(y),AY+44,18,'rgba(255,255,255,.55)','600','center')}
+  EV.forEach(([y,l,red,dir,ly],i)=>{const a=seg(ph,y,y+2.5);if(a<=0)return;g.globalAlpha=a;const x=X(y),col=red?'#ff5a4a':'#ffc21a';
+    g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(x,AY);g.lineTo(x,ly+(dir=='up'?16:-16));g.stroke();
+    g.fillStyle=col;g.beginPath();g.arc(x,AY,red?14:9,0,7);g.fill();
+    const al=y==2007?'right':'center';const lx=y==2007?x+20:x;
+    label(lx,ly,(red?'':y+' · ')+l,{size:red?30:22,align:al,color:red?'#fff':'#fff',bg:red?'rgba(190,40,40,.95)':'rgba(5,10,16,.85)',weight:red?'900':'700'});
+    if(red)txt(String(y),x,ly-36,26,'#ff8a7a','900','center');g.globalAlpha=1});
+  header(t,.2,DUR,'CHUQUICAMATA, 1915–2007');
+  caption(t,1,7,'Desde la primera barra de cobre en 1915, la mina estuvo medio siglo en manos de empresas de Estados Unidos.');
+  caption(t,7.2,DUR,'Los tres polvorazos ocurrieron antes de que Chile se convirtiera en dueño de la mina.');
+  g.globalAlpha=seg(t,4,4.5);note('*1920 o 1923, según la fuente');g.globalAlpha=1;brand(t,DUR);}
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Propiedad</title><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>window.DUR=13;</script><script src="common.js"></script><script src="icons.js"></script>
+<script>
+// Participación del Estado de Chile en Chuquicamata, 1915–1980, con los polvorazos marcados.
+const X=y=>200+(y-1915)*24,Y=v=>760-v*4.4;
+const PTS=[[1915,0],[1969,0],[1969,51],[1971,51],[1971,100],[1980,100]];
+function scene(t){bg();
+  g.strokeStyle='rgba(255,255,255,.15)';g.lineWidth=1;for(const v of [0,51,100]){g.beginPath();g.moveTo(X(1915),Y(v));g.lineTo(X(1980),Y(v));g.stroke();txt(v+' %',X(1915)-16,Y(v)+8,20,'rgba(255,255,255,.6)','700','right')}
+  for(let y=1920;y<=1980;y+=10)txt(String(y),X(y),Y(0)+40,20,'rgba(255,255,255,.55)','600','center');
+  txt('Propiedad del Estado de Chile',X(1915),Y(100)-50,24,'#c8d6e2','800');
+  const lim=lerp(1915,1980,ease(seg(t,.8,9)));
+  g.beginPath();g.moveTo(X(1915),Y(0));PTS.forEach(([y,v],i)=>{if(y<=lim)g.lineTo(X(y),Y(v));else if(i>0&&PTS[i-1][0]<=lim){g.lineTo(X(lim),Y(PTS[i-1][1]))}});
+  g.lineTo(X(Math.min(lim,1980)),Y(0));g.closePath();g.fillStyle='rgba(63,143,192,.35)';g.fill();
+  g.strokeStyle='#7fd3ff';g.lineWidth=5;g.beginPath();let first=true;PTS.forEach(([y,v],i)=>{if(y<=lim){first?g.moveTo(X(y),Y(v)):g.lineTo(X(y),Y(v));first=false}else if(i>0&&PTS[i-1][0]<=lim)g.lineTo(X(lim),Y(PTS[i-1][1]))});g.stroke();
+  [[1937,'1937'],[1957,'1957'],[1967,'1967']].forEach(([y,l])=>{if(lim<y)return;g.fillStyle='#ff5a4a';g.beginPath();g.arc(X(y),Y(0),12,0,7);g.fill();label(X(y),Y(0)-60,'Polvorazo '+l,{size:20,align:'center',bg:'rgba(190,40,40,.95)'})});
+  if(lim>1925){g.globalAlpha=seg(lim,1925,1930);label(X(1940),Y(0)-170,'Empresas de EE.UU.: Guggenheim y luego la Anaconda',{size:22,align:'center'});g.globalAlpha=1}
+  if(lim>1969){label(X(1969)-10,Y(51)-30,'1969: 51 %',{size:22,align:'right',color:'#7fd3ff'})}
+  if(lim>1971){label(X(1971)+10,Y(100)-30,'1971: nacionalización',{size:22,color:'#7fd3ff'})}
+  if(lim>1976){g.globalAlpha=seg(lim,1976,1978);label(X(1976),Y(100)+40,'1976: Codelco',{size:22,align:'center'});g.globalAlpha=1}
+  header(t,.2,DUR,'¿DE QUIÉN ERA LA MINA?');
+  caption(t,.8,7,'Durante más de cincuenta años, Chuquicamata fue de empresas de Estados Unidos.');
+  caption(t,7.2,DUR,'Los tres polvorazos ocurrieron antes de que el Estado de Chile fuera su dueño.');brand(t,DUR);}
+</script></body></html>
