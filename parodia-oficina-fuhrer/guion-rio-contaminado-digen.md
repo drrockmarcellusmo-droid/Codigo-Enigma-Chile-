@@ -149,3 +149,33 @@ Dialogue (Spanish, dictator, small defeated voice): "...Nein."
 - **Voces:** usa siempre la misma voz por personaje. Dictador: aguda y rabiosa con acento alemán exagerado. Klops: grave, lenta, monótona. Würstel: joven, amable, con gorgoteo.
 - **Orden sugerido para generar:** primero la Parte 4 (define al dictador) y la Parte 7 (define al mutante); si salen bien, haz el resto.
 - **Montaje en Vegas Pro 15:** proyecto 1920×1080 a 24 fps; coloca las 9 partes en orden, sin transiciones (los cortes secos ayudan a la comedia).
+
+---
+
+## PROMPTS PARA LAS HOJAS DE REFERENCIA
+
+Genera cada hoja en formato horizontal (16:9 o 3:2) y con fondo blanco liso. **Prompt negativo para las tres:** `3D, realistic, photorealistic, anime, gradients, shading, text, labels, letters, watermark, logo, swastika, political symbols, busy background, extra characters`
+
+### REF-1 · El dictador
+```
+Character reference sheet, South Park style: crude 2D construction-paper cutout cartoon, flat solid colors, no shading, simple geometric shapes, plain white background, landscape layout.
+One character shown five times in a row: front view, three-quarter view, side profile, back view, and a full-body angry pose with fists raised.
+The character: a short cartoon dictator with a giant round head on a small stubby body, black dot eyes, very thick expressive black eyebrows, a small black toothbrush mustache, black hair parted to the side with a strand falling over the forehead. Brown military uniform with a belt and a diagonal shoulder strap, a plain solid red armband on the left arm with no symbols, black boots, mitten hands. Over the uniform a long white coat-cape with bright red lining, worn open.
+Bottom row: six head close-ups with different expressions: smug, bored, furious screaming with red face, shocked, fake polite smile, terrified with trembling mustache. Small row of flat color swatches at the side. Consistent proportions in every view.
+```
+
+### REF-2 · General Klops
+```
+Character reference sheet, South Park style: crude 2D construction-paper cutout cartoon, flat solid colors, no shading, simple geometric shapes, plain white background, landscape layout.
+One character shown five times in a row: front view, three-quarter view, side profile, back view, and a full-body pose sitting at a table holding an open folder.
+The character: an old cartoon general with a giant round head on a small stubby body, completely bald, a long serious face, droopy half-closed eyes with heavy eyelids, a thin flat mouth, no mustache. Grey-green military uniform with a gold collar, gold shoulder boards and a few colorful medals on the chest, black belt, black boots, mitten hands. He holds a brown paper folder of reports.
+Bottom row: six head close-ups that are almost identical on purpose, showing his deadpan personality: neutral, reading, slightly raised eyebrow, talking, calling out loudly, unimpressed. Small row of flat color swatches at the side. Consistent proportions in every view.
+```
+
+### REF-3 · Soldado Würstel (mutante)
+```
+Character reference sheet, South Park style: crude 2D construction-paper cutout cartoon, flat solid colors, no shading, simple geometric shapes, plain white background, landscape layout.
+One character shown five times in a row: front view, three-quarter view, side profile, back view, and a full-body pose trying to salute with three arms at once.
+The character: a skinny young cartoon soldier who mutated after drinking polluted river water. Giant round head on a thin stubby body, bright fluorescent green skin with a soft glow outline, two big round innocent eyes plus a third eye in the middle of his forehead, a third arm growing out of his left side, a small friendly smile with a glowing green drool drop. Torn and stained grey soldier uniform, an oversized steel helmet that is half melted and slides over his forehead, black boots, mitten hands. Cute and pitiful, not scary.
+Bottom row: six head close-ups with different expressions: shy smile, proud salute face, confused, burping a glowing green bubble, worried, third eye blinking out of sync. Small row of flat color swatches at the side. Consistent proportions in every view.
+```
