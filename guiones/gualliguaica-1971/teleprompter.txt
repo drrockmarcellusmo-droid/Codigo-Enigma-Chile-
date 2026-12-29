@@ -65,7 +65,7 @@ HISTORIADOR
 Se levantaron balnearios populares en la costa. El primero se inauguró en febrero de 1971 en Peñuelas, junto a Coquimbo, y recibió a quinientos pobladores de Valparaíso. De ese campamento, según Ferrocarriles del Estado, venía el grupo del tren.
 
 NARRADOR
-Mamás, papás, abuelas, guaguas. Una colonia completa que ese día salió a conocer Vicuña.
+Mamás, papás, abuelas, guaguas. Una colonia completa, financiada por la Central Única de Trabajadores, que ese día salió a conocer Vicuña.
 
 HISTORIADOR
 ¿Cuántos eran? La primera versión de Ferrocarriles habló de unas cien personas. Otras fuentes hablan de trescientas cincuenta.
@@ -98,7 +98,7 @@ NARRADOR
 Arriba, al principio, nadie se alarmó. Hasta que alguien entendió que la máquina iba sin conductor. Y empezaron los gritos.
 
 HISTORIADOR
-El tren siguió tomando velocidad. Algunas fuentes hablan de hasta ciento veinte kilómetros por hora. Muchas personas se lanzaron a la vía con el tren en marcha.
+El tren siguió tomando velocidad. Unos calculan más de noventa kilómetros por hora. Otros, hasta ciento veinte. Muchas personas se lanzaron a la vía con el tren en marcha.
 
 NARRADOR
 Y en esos minutos, dentro de esos coches, dos personas tomaron una decisión.
@@ -194,7 +194,13 @@ NARRADOR
 Seis años. ¿Se imaginan cargar con eso toda la vida?
 
 HISTORIADOR
-Pero el propio diario aclaraba que eran versiones extraoficiales. Y Ferrocarriles, en su declaración pública, habló de "manos ajenas al personal", con una palabra al lado: presumiblemente.
+Y no fue solo la prensa. Según La Vanguardia, de España, el propio Allende dijo a los periodistas que unos niños habían puesto el tren en marcha.
+
+NARRADOR
+¿Y estaba probado?
+
+HISTORIADOR
+No. La Nación hablaba de versiones extraoficiales. Y Ferrocarriles, en su declaración pública, habló de "manos ajenas al personal", con una palabra al lado: presumiblemente.
 
 NARRADOR
 O sea, no lo podían asegurar.
@@ -209,16 +215,16 @@ HISTORIADOR
 Según el relato ferroviario que se conserva, la investigación de la empresa encontró un problema. Un reglamento antiguo pedía dejar las ruedas frenadas cuando un tren esperaba mucho rato. Con los años, esa costumbre se había perdido.
 
 NARRADOR
-Y el profesor René Arias, que ese día llegó caminando al lugar, contó años después que un fiscal del caso le dijo algo parecido. Que en Vicuña no le habían puesto la tranca al tren.
+Y el profesor René Arias, que ese día llegó caminando al lugar, contó años después que un fiscal del caso le dijo algo parecido. En Vicuña no le habían puesto la tranca al tren.
 
 HISTORIADOR
-Queda además un misterio técnico. Los frenos de aire de ese tren estaban hechos para que, si algo fallaba, se cerraran solos. ¿Por qué no lo hicieron? Según ese mismo relato, nunca se aclaró del todo.
+En ese relato hay algo más. Ya vamos a llegar ahí. Antes, un misterio técnico. Los frenos de aire estaban hechos para cerrarse solos si algo fallaba. ¿Por qué no lo hicieron? Según el relato ferroviario, nunca se aclaró del todo.
 
 NARRADOR
 Y a todo esto se sumó la política. Faltaban tres semanas para las elecciones municipales.
 
 HISTORIADOR
-Se pidieron renuncias. Se habló de sabotaje. Un diputado de oposición acusó de negligencia al personal del tren. Y se nombró un ministro en visita, es decir, un juez especial para el caso.
+Se pidieron renuncias. Se habló de sabotaje. Un diputado acusó de negligencia al personal del tren. Y se nombró un ministro en visita, un juez especial para el caso.
 
 NARRADOR
 ¿Y qué concluyó ese juez?
@@ -233,28 +239,34 @@ HISTORIADOR
 El domingo 14 de marzo, en el Estadio Chile, Allende anunció que lo condecoraría después de muerto, como Héroe Civil del Pueblo.
 
 NARRADOR
-Héroe Civil del Pueblo. Guarden ese título, y saltemos casi cincuenta años.
+Guarden ese título, y saltemos casi cincuenta años.
 
 HISTORIADOR
-Año 2019. Una memoria de periodismo de la Universidad de Chile reconstruye la historia de Gualliguaica. Y cuenta que el responsable del accidente fue un joven universitario, que se puso a manipular las palancas, soltó el mecanismo y murió.
+Año 2019. Una memoria de periodismo de la Universidad de Chile recoge el relato de René Arias, el profesor que habló con el fiscal. Y justo después de la tranca aparece esta frase.
 
 NARRADOR
-Un joven universitario. En la locomotora. Con las manos en las palancas. Y que murió ese día.
+"El responsable fue un joven universitario que empezó a manipular las palancas y soltó el mecanismo y, posteriormente, murió en el accidente."
 
 HISTORIADOR
-No podemos asegurar que hablen de Carlos. Pero entre los muertos que nombra la prensa, él es el único que aparece como universitario.
+No da un nombre, y no podemos asegurar que hable de Carlos. Pero entre los muertos que nombra la prensa, él es el único que aparece como universitario.
 
 NARRADOR
-¿Y cómo pasa alguien de héroe a culpable?
+¿Y eso lo dijo el fiscal?
 
 HISTORIADOR
-Puede que la respuesta esté en el primer diario, el del 12 de marzo. Ahí dice que tres pasajeros llegaron a la locomotora para detenerla. Pero que, como no sabían manejarla, solo lograron darle más velocidad.
+Por cómo está escrito, parece que sí. Pero es el recuerdo de un recuerdo. El fiscal se lo contó al profesor, y el profesor lo contó décadas después. La memoria no cita ningún expediente.
 
 NARRADOR
-Entonces alguien pudo escuchar que un estudiante movía las palancas. Y con los años se perdió lo más importante: para qué las movía.
+Entonces quedan dos historias. En una, un estudiante corre a detener el tren. En la otra, un estudiante lo echa a andar.
 
 HISTORIADOR
-Esa es una hipótesis nuestra. Y hay que decirlo todo: La Nación era un diario del gobierno, y a un gobierno golpeado por la tragedia le servía tener un héroe. Pero pruebas contra Carlos no encontramos ninguna.
+Y hay un dato que podría unirlas. El 12 de marzo, el diario contó que tres pasajeros llegaron a la locomotora para detenerla. Pero que, como no sabían manejarla, solo lograron darle más velocidad.
+
+NARRADOR
+Tal vez se supo que un estudiante movió las palancas. Y con los años se perdió lo más importante: para qué las movía.
+
+HISTORIADOR
+Esa es una hipótesis nuestra, y puede estar equivocada. La Nación era un diario del gobierno, y a ese gobierno le servía tener un héroe. Sin el expediente, nadie puede condenar a Carlos. Ni absolverlo.
 
 NARRADOR
 El tren elquino siguió corriendo cuatro años más. En 1975 se acabó el servicio, y después levantaron los rieles.
