@@ -67,9 +67,8 @@ Son aproximaciones. Conviene escuchar los nombres en un video antes de grabar.
 
 ## Lo que conviene saber antes de grabar
 
-1. **La referencia al Soyuz 1.** El guion dice que esa historia "también está en los
-   archivos de Código Enigma Chile". Si ese capítulo no se ha publicado, conviene
-   cambiar la frase por "Esa historia merece su propio capítulo".
+1. **La referencia al Soyuz 1.** Ese capítulo ya está publicado, y el guion invita a
+   buscarlo en el canal. Conviene dejar el enlace en la descripción o en una tarjeta.
 2. **Sabotaje.** Que un hijo de Grissom lo haya sostenido aparece en páginas de poca
    calidad; no se encontró la entrevista original. El guion lo atribuye y pone al lado
    la conclusión oficial. Si se quiere ir a lo seguro, se puede quitar ese intercambio.
