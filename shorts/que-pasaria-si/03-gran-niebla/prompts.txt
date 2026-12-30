@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+niebla
+Downtown Santiago, Chile, seen from a hill at dawn while a colossal dense wall of yellowish-grey smog rolls over the city and swallows it. Only the upper part of one very tall glass tower and a few rooftops still emerge from the thick dirty fog; the snow-capped Andes are a faint outline behind. Epic scale, ominous silence.
+
+londres (en el montaje se corrigió el verde hacia amarillo: londres2)
+Historical recreation of a London street in December 1952 in the middle of the day, drowned in very dense greenish-yellow coal smog. A red double-decker bus crawls forward with weak headlights while a man in a long coat and hat, seen from behind, walks in front of it holding a lit lantern to guide it. Glowing street lamps, wet cobblestones, brick houses dissolving into the smog. 1950s colour film stock look.
+
+ventana
+Interior of an ordinary apartment in Santiago, Chile, early morning. A mug of tea on the sill in front of a big window; outside there is only thick yellowish-grey smog, with the faint ghostly silhouettes of two nearby apartment buildings and nothing else. Dim cold light, quiet unease, empty of people.
+
+cine (misma corrección de color: cine2)
+Historical recreation of the inside of an old London cinema in 1952. Greenish-grey smog has drifted into the auditorium, the projector beam is a solid shaft of light through the haze, and the blank screen is barely visible at the front. Rows of worn velvet seats, a few spectators in hats and coats seen only as dark silhouettes from behind. 1950s colour film stock look.
+
+alameda
+A wide central avenue in Santiago, Chile, in daytime, completely stopped inside dense yellowish-grey smog. A long line of modern city buses and cars stands still with headlights on, their beams glowing in the haze, a few distant pedestrians in winter coats and face masks are only silhouettes, bare trees and tall buildings fade away within a few metres.
+
+sirena
+A nearly empty street in Santiago, Chile, at dusk, inside very thick smog. An ambulance approaches in the distance, visible only as a blurred white shape with red lights that tint the fog, wet asphalt reflecting red, dark building outlines on both sides. Tense and silent.
+
+hospital
+Historical recreation of a quiet London hospital ward in December 1952. A long row of empty, neatly made iron beds with white blankets, tall windows filled with greenish-yellow smog outside, a single lamp lit on a small table, a man's hat and a folded scarf resting on one chair. Solemn, respectful, completely empty of people. 1950s colour film stock look.
+
+valle
+Santiago, Chile, on a cold clear winter morning seen from a high viewpoint: a flat, sharply defined brown-grey layer of smog lies trapped over the whole city like a lid, with building tops barely visible inside it, and above that layer the air is perfectly clean and blue with the huge snow-capped Andes rising sharp and bright. Realistic, wide, large clean sky in the upper third.
+
+santiago97
+Historical recreation of a busy downtown avenue in Santiago, Chile, in the winter of 1997. Old yellow and white city buses in a row let out dark exhaust smoke, the air is brown and hazy, pedestrians in 1990s winter clothes seen from behind cover their noses with scarves, the sun is a pale disc behind the smog. 1990s colour film stock look.
+
+viva
+Es la última imagen del short 01 (Santiago al atardecer), reutilizada como cierre de la serie.

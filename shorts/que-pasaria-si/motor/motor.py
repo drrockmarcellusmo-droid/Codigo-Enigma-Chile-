@@ -59,13 +59,25 @@ def texto(d,xy,t,f,c,an="mm",st=7):d.text(xy,t,font=f,fill=c,anchor=an,stroke_wi
 def barras(p,t):
     B=D["barras"]
     if "bgb" not in G:G["bgb"]=Image.blend(base(B["fondo"]).resize((1080,1935)).crop((0,0,W,H)).filter(ImageFilter.GaussianBlur(9)),Image.new("RGB",(W,H),(6,14,20)),.62)
-    im=G["bgb"].copy();d=ImageDraw.Draw(im,"RGBA");d.text((540,330),B["titulo"],font=F(64),fill=(255,255,255),anchor="mm");mx=max(f[2] for f in B["filas"]);y0,al=1090,560
+    im=G["bgb"].copy();d=ImageDraw.Draw(im,"RGBA");d.text((540,330),B["titulo"],font=F(64 if len(B["titulo"])<20 else 52),fill=(255,255,255),anchor="mm");mx=max(f[2] for f in B["filas"]);y0,al=1090,560
     for k,(n,sb,v,un,w) in enumerate(B["filas"]):
         u=min(1,max(0,(t-p["pal"][w])/.9));u=1-(1-u)**3;x=300+k*480;h=al*v/mx*u;col=(92,176,214) if k==0 else AMA
         if t<p["pal"][w]-.05:continue
-        d.rectangle((x-120,y0-al,x+120,y0),fill=(255,255,255,16));d.rectangle((x-120,y0-h,x+120,y0),fill=col+(235,));d.text((x,y0-h-48),f"{round(v*u)} {un}",font=F(62),fill=(255,255,255),anchor="mm",stroke_width=5,stroke_fill=(6,14,20))
+        d.rectangle((x-120,y0-al,x+120,y0),fill=(255,255,255,16));d.rectangle((x-120,y0-h,x+120,y0),fill=col+(235,));d.text((x,y0-h-48),f"{round(v*u)} {un}".strip(),font=F(62),fill=(255,255,255),anchor="mm",stroke_width=5,stroke_fill=(6,14,20))
         d.text((x,y0+48),n,font=F(42),fill=(255,255,255),anchor="mm");d.text((x,y0+98),sb,font=F(28,False),fill=(196,212,218),anchor="mm")
     return np.asarray(im,np.float32)
+def esquema(d,p,t):
+    T=D["tapa"];y=T["y"];u=min(1,max(0,(t-p["pal"][T["aire"]])/.7));u=1-(1-u)**3
+    if u>0:
+        for k in range(46):
+            q=1-abs(k-23)/23;d.line((0,y-70+k*3-(1-u)*220,W*u,y-70+k*3-(1-u)*220),fill=(255,176,74,int(205*q*u)),width=3)
+        if u>.5:d.text((540,y-4-(1-u)*220),"AIRE TIBIO",font=F(52),fill=(255,255,255,int(255*u)),anchor="mm",stroke_width=6,stroke_fill=(70,36,0,int(235*u)))
+    h=min(1,max(0,(t-p["pal"][T["humo"]])/.35))
+    if h>0:
+        for k in range(7):
+            f=((t-p["pal"][T["humo"]])*.75+k*.37)%1;x=120+k*140;yy=y+275-f*165;al=int(235*h*min(1,f*5)*min(1,(1-f)*4))
+            d.line((x,yy+62,x,yy+14),fill=(255,255,255,al),width=11);d.polygon([(x-26,yy+20),(x+26,yy+20),(x,yy-18)],fill=(255,255,255,al))
+        d.text((540,y+365),"HUMO ENCERRADO",font=F(46),fill=(255,255,255,int(255*h)),anchor="mm",stroke_width=6,stroke_fill=(0,0,0,int(225*h)))
 def cuadro(p,t,n):
     fx();s=next((s for s in p["tomas"] if s["a"]<=t<s["b"]),p["tomas"][-1]);tm=s["tm"];nom=tm[1];u=min(1,max(0,(t-s["a"])/(s["b"]-s["a"])));ef=tm[6] if len(tm)>6 else ""
     if nom=="BARRAS":a=barras(p,t)
@@ -75,6 +87,12 @@ def cuadro(p,t,n):
         x=min(max(cx-w/2,0),1620-w);y=min(max(cy-h/2,0),2902-h);a=np.asarray(base(nom).transform((W,H),Image.AFFINE,(w/W,0,x,0,h/H,y),Image.BICUBIC),np.float32)
         if "niebla" in ef:
             q=int(t*34)%540;c=np.asarray(Image.fromarray((G["hum"][:,q:q+1080]*255).astype("uint8")).resize((W,H),Image.BILINEAR),np.float32)/255;c=(c*np.clip((np.linspace(0,1,H)[:,None]-.25)*1.6,0,1))[...,None]*.28;a=a*(1-c)+np.array([176,190,194],np.float32)*c
+        if "smog" in ef:
+            col=np.array([166,157,108] if "londres" in ef else [172,162,132],np.float32);fz=.42 if "denso" in ef else .27
+            for v,fa,al in ((26,0,1.0),(-41,300,.7)):
+                q=int(v*t+fa)%540;c=np.asarray(Image.fromarray((G["hum"][:,q:q+1080]*255).astype("uint8")).resize((W,H),Image.BILINEAR),np.float32)/255;c=c[...,None]*fz*al*(.85+.15*math.sin(t*.7+fa));a=a*(1-c)+col*c
+        if "sirena" in ef:
+            q=.5+.5*math.sin(2*math.pi*1.15*t);yy,xx=np.mgrid[0:H:8,0:W:8];g=np.exp(-(((xx-540)/520.)**2+((yy-900)/620.)**2));g=np.asarray(Image.fromarray((g*255).astype("uint8")).resize((W,H),Image.BILINEAR),np.float32)[...,None]/255;a=a+g*np.array([120,14,8],np.float32)*q*.75
     if "rayo" in ef:
         q=t-s["a"];b=sum(g*math.exp(-(q-k)*13) for k,g in ((.75,1),(.93,.7),(2.5,.55)) if q>=k);a=a*(1+.75*b)+np.array([22,30,38],np.float32)*b
     if "lluvia" in ef:
@@ -87,8 +105,9 @@ def cuadro(p,t,n):
     a=a*(G["vin"] if nom!="BARRAS" else 1)+G["gr"][n%5];dt=t-s["a"]
     if t>.3 and dt<.17:a=a+(1-dt/.17)*(60 if p["i"]==1 and tm[0]==0 else 24)
     im=Image.fromarray(np.clip(a,0,255).astype("uint8"));d=ImageDraw.Draw(im,"RGBA");i=str(p["i"])
+    if "tapa" in ef:esquema(d,p,t)
     et=tm[7] if len(tm)>7 else D["etiquetas"].get(i,"RECREACIÓN CON IA · HIPOTÉTICO")
-    if nom=="BARRAS":et="COMPARACIÓN CON DATOS REALES"
+    if nom=="BARRAS":et=D["barras"].get("etiqueta","COMPARACIÓN CON DATOS REALES")
     z=d.textlength(et,font=F(26,False))/2+26;d.rounded_rectangle((540-z,148,540+z,200),26,fill=(0,0,0,150));d.text((540,174),et,font=F(26,False),fill=(255,255,255,235),anchor="mm")
     if i in D["titulos"]:texto(d,(540,300),D["titulos"][i],F(58),AMA)
     for c,x0,x1 in p["cap"]:
@@ -108,13 +127,21 @@ def ambiente(T,P):
     sr=48000;n=int(T*sr)+4800;t=np.arange(n)/sr;R=np.random.default_rng(9);fr=np.fft.rfftfreq(n,1/sr)
     def banda(a,b):
         X=np.fft.rfft(R.standard_normal(n));X*=1/(1+(fr/b)**6)*(1-1/(1+(fr/max(a,1))**4));y=np.fft.irfft(X,n);return y/np.abs(y).max()
-    i0,i1=D["tormenta"];x0,x1=P[i0]["a"],P[i1]["fin"];env=np.clip((t-x0+.3)/.6,0,1)*np.clip((x1+.6-t)/1.2,0,1)
-    y=env*(.20*banda(900,7500)+.42*banda(90,420)*(.55+.45*np.sin(2*np.pi*.17*t)*np.sin(2*np.pi*.071*t+1)))
+    y=np.zeros(n)
+    if "calma" in D:
+        i0,i1=D["calma"];x0,x1=P[i0]["a"],P[i1]["fin"];e=np.clip((t-x0+.2)/1.2,0,1)*np.clip((x1+.6-t)/1.4,0,1);y+=e*(.34*banda(45,190)*(.7+.3*np.sin(2*np.pi*.11*t))+.05*banda(300,1400))
+    i0,i1=D.get("tormenta",[0,0]);x0,x1=P[i0]["a"],P[i1]["fin"];env=np.clip((t-x0+.3)/.6,0,1)*np.clip((x1+.6-t)/1.2,0,1)
+    if "tormenta" in D:y+=env*(.20*banda(900,7500)+.42*banda(90,420)*(.55+.45*np.sin(2*np.pi*.17*t)*np.sin(2*np.pi*.071*t+1)))
     tr=banda(20,130)
     for p in P:
         for s in p["tomas"]:
             if len(s["tm"])>6 and "rayo" in s["tm"][6]:
                 q=t-(s["a"]+.8);y+=np.where(q>0,.95*tr*np.clip(q/.05,0,1)*np.exp(-np.maximum(q,0)*1.15),0)
+            if len(s["tm"])>6 and "sirena" in s["tm"][6]:
+                q=np.clip(t-s["a"],0,None);fr0=880+330*np.sin(2*np.pi*.42*q-1.2);ph=2*np.pi*np.cumsum(fr0)/sr;w=np.clip((t-s["a"]+.25)/.7,0,1)*np.clip((s["b"]+1.3-t)/1.5,0,1);x=w*(np.sin(ph)+.25*np.sin(2*ph));z=x.copy()
+                for dl,g in ((.11,.5),(.23,.38),(.41,.27),(.67,.17)):
+                    m=int(dl*sr);z[m:]+=g*x[:-m]
+                y+=.085*z
             if s["tm"][1]=="mar":
                 w=np.clip((t-s["a"])/.5,0,1)*np.clip((s["b"]+.3-t)/.6,0,1);y+=w*.30*banda(150,1800)*(.45+.55*np.sin(2*np.pi*.19*(t-s["a"])-1)**2)
     (np.clip(y*.7,-1,1)*32767).astype("<i2").tofile("amb.raw")

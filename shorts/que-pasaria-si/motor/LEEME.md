@@ -1,0 +1,15 @@
+# Motor de montaje de la serie
+
+`motor.py` arma cualquier short de la serie desde el 02. Lo propio de cada video está en su `montaje/short.json`.
+
+- Voces (ElevenLabs, modelo eleven_v4): Narrador = "Loko Pepe" (`hNqeH7Wflw48bjzFSP93`), Historiador = "Mike Goldberg" (`hQ7Dpr0nOLkaeh25iknP`). `N.mp3` es la toma del Narrador y `H.mp3` la del Historiador. En el short 02, `M.mp3` es una frase del Historiador grabada aparte.
+- Se ejecuta desde una carpeta que contenga `short.json`, las voces, `musica.wav` (se genera con `musica.py` del short 01) e `img/`.
+- `short.json`:
+  - `lineas`: personaje, pista, texto con `|` entre subtítulos, inicio de cada palabra en la pista y fin de la última.
+  - `tomas`: por línea, `[palabra en que entra, imagen, zoom inicial, zoom final, foco inicial, foco final, efectos, etiqueta opcional]`.
+  - Efectos: `lluvia`, `rayo`, `niebla`, `polvo`, `smog` (con `londres` para el tono amarillo y `denso`), `sirena` y `tapa` (esquema de la inversión térmica, definido en `tapa`).
+  - La imagen `BARRAS` dibuja el gráfico definido en `barras`.
+  - `pausas`, `etiquetas`, `titulos`, `tormenta` y `calma` (de qué línea a qué línea suena cada ambiente).
+- Uso: `motor.py plan` (tiempos), `motor.py foto 3.5` (cuadro de prueba), `motor.py audio` (mezcla), `motor.py render` (tramos de video en `seg/`).
+- Unir: `ffmpeg -f concat -safe 0 -i seg/l.txt -i mezcla.wav -map 0:v -map 1:a -c:v libx264 -crf 24 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest salida.mp4`
+- Los audios, las imágenes y los videos no están en el repositorio.
