@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: Shot with a 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, and clean surfaces free of signage or lettering.
+
+huracan
+A photorealistic vertical documentary photograph of downtown Santiago, Chile, seen from a hill at dusk as a colossal hurricane wall of dark rotating clouds swallows the sky above the city. Curtains of rain fall over the towers, a lightning bolt lights the clouds from inside, and the snow-capped Andes are half hidden behind the storm. Epic scale, ominous silence.
+
+neworleans
+A photorealistic vertical aerial documentary photograph, a historical recreation of New Orleans in late August 2005 after the hurricane. Endless low neighborhoods sit under dark still water up to the rooftops, with only roofs and treetops visible in neat rows, and downtown towers far away on the horizon under a grey clearing sky. Quiet and solemn, completely empty of people.
+
+viento
+A photorealistic vertical documentary photograph at street level of a wide central avenue in Santiago, Chile, in a violent storm. Trees bend under the wind, rain flies sideways, broken branches litter the asphalt, a stopped green and white city bus sits with its headlights on, traffic lights swing, wet reflections shimmer, the afternoon sky is dark, and apartment towers fade into the rain.
+
+calle
+A photorealistic vertical documentary photograph of a street in downtown Santiago, Chile, turned into a fast brown river between tall buildings. Parked cars are covered by water almost to their roofs, a city bus stands stranded in the middle, small waves break against lamp posts, heavy rain falls, and the Andes are barely visible in the storm at the end of the street.
+
+mapocho
+A photorealistic vertical documentary photograph of the narrow stone-walled Mapocho river channel crossing Santiago, Chile, completely full of violent brown water that spills over the stone walls onto the riverside avenue. Foam and branches ride the current, an old iron pedestrian bridge hangs just above the water, and trees and city buildings stand behind under a dark rainy sky.
+
+metro
+A photorealistic vertical documentary photograph from the top of the stairs of an underground metro station entrance in a big city. Muddy water pours down the steps like a waterfall into the flooded station below, handrails are half submerged, and a few emergency lights reflect on the dark water. Empty and eerie, with no people in view.
+
+ladera
+A photorealistic vertical aerial documentary photograph over the foothills at the eastern edge of Santiago, Chile, during a storm. A thick brown torrent of mud and boulders rushes down a steep ravine straight toward the first residential streets of the city, which slopes gently downhill into the misty valley. Low clouds cling to the dark mountains. Raw power, wide scale.
+
+mar
+A photorealistic vertical documentary photograph of the cold Pacific Ocean on the rocky central coast of Chile. Deep blue-green swells break against dark rocks with white spray, a few seabirds fly overhead, cold morning mist hangs over the water, and an immense horizon stretches under a pale sky. Austere, powerful, calm light.
+
+macul
+A photorealistic vertical documentary photograph, a historical recreation of a modest neighborhood in the foothills of Santiago, Chile, in May 1993, the morning after a mudflow. Dried brown mud and huge boulders fill a silent street up to the window sills of small houses, an old car is half buried, and a single pair of rubber boots sits on a doorstep. The dark ravine and mountains rise behind under a soft grey sky. Respectful, solemn, completely empty of people, with a 1990s film stock look.
+
+viva
+Es la última imagen del short 01 (Santiago al atardecer), reutilizada como cierre de la serie.
