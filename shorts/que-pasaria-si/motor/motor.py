@@ -87,18 +87,18 @@ def mapa(p,t):
         X,Y=cx+x*k,cy-y*k;z=9+9*(1-a);d.ellipse((X-z,Y-z,X+z,Y+z),fill=(255,255,255,int(255*a)));d.text((X+ox,Y+oy),n,font=F(38),fill=(255,255,255,int(255*a)),anchor=an,stroke_width=4,stroke_fill=(9,17,22,int(255*a)))
     return np.asarray(im,np.float32)
 def energia(p,t):
-    """Punto y circulo a escala: si el area es la energia, 4 grados de magnitud son un millon de veces (radio x1000)."""
-    E=D["energia"]
+    """Dos sismos a escala: el area es la energia. "radios" [chico, grande]: cada grado de magnitud multiplica el area por 31,6."""
+    E=D["energia"];r0,r1=E.get("radios",[2,2000]);z0=max(34,r0+16)
     if "bge" not in G:G["bge"]=Image.blend(base(E["fondo"]).resize((1080,1935)).crop((0,0,W,H)).filter(ImageFilter.GaussianBlur(10)),Image.new("RGB",(W,H),(5,12,18)),.74)
     im=G["bge"].copy();d=ImageDraw.Draw(im,"RGBA");cx,cy=540,820;u=min(1,max(0,(t-p["pal"][E["circulo"][2]])/.75));u=u*u*(3-2*u)
-    if u>0:d.ellipse((cx-2000*u,cy-2000*u,cx+2000*u,cy+2000*u),fill=(176,48,28),outline=(255,120,72),width=8)
+    if u>0:d.ellipse((cx-r1*u,cy-r1*u,cx+r1*u,cy+r1*u),fill=(176,48,28),outline=(255,120,72),width=8)
     a=min(1,max(0,(t-p["pal"][E["punto"][2]]+.05)/.25));q=int(255*a)
     if a>0:
-        d.ellipse((cx-2,cy-2,cx+2,cy+2),fill=(255,255,255,q));z=34+90*(1-a);d.ellipse((cx-z,cy-z,cx+z,cy+z),outline=(255,255,255,int(q*.8)),width=3);d.line((cx,cy+40,cx,cy+92),fill=(255,255,255,int(q*.8)),width=3)
+        d.ellipse((cx-r0,cy-r0,cx+r0,cy+r0),fill=(255,255,255,q));z=z0+90*(1-a);d.ellipse((cx-z,cy-z,cx+z,cy+z),outline=(255,255,255,int(q*.8)),width=3);d.line((cx,cy+40,cx,cy+92),fill=(255,255,255,int(q*.8)),width=3)
         d.text((cx,cy+128),E["punto"][0],font=F(46),fill=(255,255,255,q),anchor="mm");d.text((cx,cy+180),E["punto"][1],font=F(34,False),fill=(222,230,234,q),anchor="mm")
     if u>.6:
-        q=int(255*(u-.6)/.4);d.text((540,470),E["circulo"][0],font=F(76),fill=(255,255,255,q),anchor="mm");d.text((540,545),E["circulo"][1],font=F(42,False),fill=(255,232,220,q),anchor="mm")
-    d.text((540,330),E["titulo"],font=F(52),fill=(255,255,255),anchor="mm");d.text((540,1160),E["nota"],font=F(30,False),fill=(214,222,226) if u<.6 else (255,226,214),anchor="mm")
+        q=int(255*(u-.6)/.4);Y=E.get("y",470);d.text((540,Y),E["circulo"][0],font=F(76),fill=(255,255,255,q),anchor="mm");d.text((540,Y+75),E["circulo"][1],font=F(42,False),fill=(255,232,220,q),anchor="mm")
+    d.text((540,330),E["titulo"],font=F(52),fill=(255,255,255),anchor="mm");d.text((540,E.get("ynota",1160)),E["nota"],font=F(30,False),fill=(214,222,226) if u<.6 else (255,226,214),anchor="mm")
     return np.asarray(im,np.float32)
 def esquema(d,p,t):
     T=D["tapa"];y=T["y"];u=min(1,max(0,(t-p["pal"][T["aire"]])/.7));u=1-(1-u)**3

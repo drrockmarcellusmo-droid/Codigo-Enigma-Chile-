@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+puerto
+The bay of Valparaiso, Chile, at late afternoon seen from high on a hillside with steep colourful houses in the foreground and the cargo port with cranes below. An enormous accidental explosion has just happened in a port warehouse: a gigantic white dome of condensation cloud expands over the docks and a tall column of reddish brown smoke rises above it. Epic scale, frozen instant, ominous.
+
+beirut
+Historical recreation of the port of Beirut, Lebanon, in August 2020, the morning after the warehouse explosion. The tall concrete grain silos stand half destroyed beside a round crater filled with sea water, twisted metal sheds and grey debris all around, the hazy city behind. Solemn, respectful, completely empty of people, pale light.
+
+bodega
+Interior of a large old port warehouse in half darkness, hundreds of big plain white bulk sacks piled up to the ceiling, dusty air, a thin beam of light entering through a half open metal door, a small distant orange glow of fire reflected at the far end. Silent, abandoned, tense.
+
+onda
+A narrow street between old early twentieth century buildings in the flat lower part of Valparaiso, Chile, at the instant a shock wave passes: all the windows burst outward, glass and dust fill the air, wooden shutters fly off, parked cars rock. Empty of people, dramatic grey light, slight motion blur.
+
+cerros
+A steep street on a hill of Valparaiso, Chile, with colourful corrugated metal houses with broken windows and dust on the ground. Several neighbours of all ages, seen only from behind, stand together looking down toward the bay, where a huge column of reddish smoke rises from the port. Quiet shock, late afternoon light.
+
+familias
+A street in the lower city of Valparaiso, Chile, at dusk after a great explosion: facades without windows, rubble and broken glass on the ground. A few families, seen only from behind, walk away carrying blankets and suitcases, one person helping an elderly neighbour. Solemn, respectful, cold blue light.
+
+fuego53
+Historical recreation of Valparaiso, Chile, in the first hours of 1 January 1953: a big timber yard burning at night with tall orange flames, volunteer firefighters in 1950s dark uniform coats and helmets, seen only from behind, holding hoses in front of the fire, an old 1940s fire engine beside them, wet cobblestones reflecting the flames. Heroic, tense.
+
+cascos
+Solemn still life memorial: long rows of old mid twentieth century Chilean firefighter helmets, worn leather and metal, resting on a wooden table in a dim hall, one lit candle and white flowers in front, soft window light. Respectful, silent.
+
+fuegos
+The bay of Valparaiso, Chile, today on New Year night seen from a hill: beautiful golden and white fireworks over the calm sea, many small boats with lights, the colourful houses of the hills glowing, families seen from behind watching from a terrace. Peaceful, emotional, hopeful.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.
