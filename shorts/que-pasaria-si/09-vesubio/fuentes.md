@@ -19,7 +19,7 @@ Varias de estas páginas se consultaron mediante extractos de buscador, porque n
 
 - La edad de la erupción del Maipo está en discusión: los estudios dan entre 130.000 y 450.000 años. "Más de cien mil" es correcto en todos los casos.
 - "Decenas de veces" es un orden de magnitud. El resultado cambia según se mida roca sólida o ceniza suelta, y el volumen del Vesubio lo tomamos como aproximado.
-- El Tupungatito es un volcán distinto al del escenario. No hay ningún aviso de una erupción como la del Vesubio, y conviene aclararlo si alguien pregunta en los comentarios.
+- El Tupungatito es un volcán real y vigilado, y el video no anuncia una erupción. En febrero de 2026 tuvo más de cien sismos en una hora y siguió en alerta verde, sin riesgo inmediato según Sernageomin ([T13](https://www.t13.cl/noticia/nacional/reportan-enjambre-sismico-volcan-tupungatito-se-registraron-mas-100-sismos-3-2-2026)). No encontramos reportes de fines de 2026: revisar el nivel de alerta en Sernageomin antes de publicar.
 - La fecha de la erupción del Vesubio también se discute: agosto u octubre del año 79.
 
 ## Al publicar
