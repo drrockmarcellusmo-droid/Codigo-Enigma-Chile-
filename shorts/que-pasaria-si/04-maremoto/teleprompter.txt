@@ -2,16 +2,16 @@ NARRADOR
 ¿Qué pasaría si el maremoto de Indonesia golpeara Valparaíso?
 
 HISTORIADOR
-Diciembre de 2004. Un terremoto de magnitud nueve levanta el mar. Mueren casi doscientas treinta mil personas, en catorce países.
+Diciembre de 2004. Un terremoto de magnitud nueve. Casi doscientos treinta mil muertos, en catorce países.
 
 NARRADOR
-Ahora imagina esa ola aquí, frente al puerto.
+Ahora imagina esa ola aquí.
 
 HISTORIADOR
 Primero, el mar se recoge. Muchos bajan a mirar. Es una trampa.
 
 NARRADOR
-Después, el agua. El puerto. El Almendral. Todo el plan, bajo las olas.
+Después, el agua. Todo el plan, bajo las olas.
 
 HISTORIADOR
 En Indonesia, la ola llegó en unos veinte minutos. Aquí podría tardar menos.
@@ -26,7 +26,7 @@ NARRADOR
 Pero hay un dato real. Esto ya pasó.
 
 HISTORIADOR
-Julio de 1730. Un terremoto que pudo igualar al de Indonesia. El mar arrasó el puerto. Se salvaron quienes vieron retirarse el agua y corrieron a lo alto.
+Julio de 1730. Un terremoto de fuerza parecida. El mar arrasó el puerto. Se salvaron quienes vieron retirarse el agua y corrieron a lo alto.
 
 NARRADOR
 ¿Tú sabes hacia dónde correr? Te leemos en los comentarios.

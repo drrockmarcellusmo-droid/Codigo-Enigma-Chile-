@@ -5,23 +5,24 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from multiprocessing import Pool
 W,H,FPS=1080,1920,30
-D=json.load(open("short.json"));L=D["lineas"];TE=D.get("tempo",1)
-for l in L:l[3]=[x/TE for x in l[3]];l[4]/=TE
+D=json.load(open("short.json"));L=D["lineas"]
 FD="/usr/share/fonts/opentype/inter/"
 _f={}
 def F(s,b=True):
     if (s,b) not in _f:_f[s,b]=ImageFont.truetype(FD+("Inter-ExtraBold.otf" if b else "Inter-SemiBold.otf"),s)
     return _f[s,b]
 AMA=(255,214,92);G={}
+def nivel(*ent):
+    r=subprocess.run(["ffmpeg","-hide_banner",*ent,"-af","loudnorm=print_format=json","-f","null","-"],capture_output=True,text=True).stderr;q=json.loads(r[r.rindex("{"):r.rindex("}")+1]);return float(q["input_i"]),float(q["input_tp"])
 def pista(f):
-    r=subprocess.run(["ffmpeg","-v","error","-i",f,"-af",(f"atempo={TE}," if TE!=1 else "")+"highpass=f=65,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140,loudnorm=I=-16:TP=-2","-ar","48000","-ac","1","-f","s16le","-"],capture_output=True)
-    return np.frombuffer(r.stdout,"<i2").astype(np.float32)/32768
+    """La voz tal como sale de ElevenLabs: sin filtros, compresion ni cambio de velocidad."""
+    r=subprocess.run(["ffmpeg","-v","error","-i",f,"-ar","48000","-ac","1","-f","f32le","-"],capture_output=True);return np.frombuffer(r.stdout,np.float32)
 def plan():
-    X={l[1]:pista(l[1]+".mp3") for l in L};t=.2;P=[];A=[]
+    X={l[1]:pista(l[1]+".mp3") for l in L};N={k:nivel("-i",k+".mp3") for k in X};M=min(i-1.5-tp for i,tp in N.values());X={k:x*10**((M-N[k][0])/20) for k,x in X.items()};print("voces a",round(M,1),"LUFS; ganancia dB",{k:round(M-N[k][0],1) for k in N});t=.2;P=[];A=[]
     for i,(s,pi,sub,ini,fin) in enumerate(L):
         x=X[pi];dur=len(x)/48000;prev=max([l[4] for l in L if l[1]==pi and l[4]<=ini[0]],default=0);sig=min([l[3][0] for l in L if l[1]==pi and l[3][0]>=fin],default=dur+1)
         a0=max(0,ini[0]-min(.25,(ini[0]-prev)/2));b0=min(dur,fin+min(.45,(sig-fin)*.6))
-        y=x[int(a0*48000):int(b0*48000)].copy();n=480;e=np.array([np.sqrt((y[k:k+n]**2).mean()+1e-12) for k in range(0,len(y),n)]);v=np.where(e>.012)[0];p0=max(0,v[0]-3)*n;p1=min(len(y),(v[-1]+6)*n)
+        y=x[int(a0*48000):int(b0*48000)].copy();n=480;e=np.array([np.sqrt((y[k:k+n]**2).mean()+1e-12) for k in range(0,len(y),n)]);v=np.where(e>.005)[0];p0=max(0,v[0]-3)*n;p1=min(len(y),(v[-1]+6)*n)
         off=a0+p0/48000;y=y[p0:p1];z=576;y[:z]*=np.linspace(0,1,z);y[-z:]*=np.linspace(1,0,z);d=len(y)/48000
         w0=[t+max(0,c-off) for c in ini]+[t+fin-off];cap=[];k=0
         for g in sub.split("|"):
@@ -154,8 +155,10 @@ def ambiente(T,P):
         else:y+=e*.2*banda(160,1500)*(.35+.65*np.sin(2*np.pi*.12*(t-x0))**2)
     (np.clip(y*.7,-1,1)*32767).astype("<i2").tofile("amb.raw")
 def audio():
-    q=json.load(open("plan.json"));T=q["T"];ambiente(T,q["P"])
-    subprocess.run(["ffmpeg","-y","-v","error","-f","s16le","-ar","48000","-ac","1","-i","voz.raw","-i","musica.wav","-f","s16le","-ar","48000","-ac","1","-i","amb.raw","-filter_complex",f"[0]asplit[v][k];[1]aresample=48000,volume=0.5[m0];[2]pan=stereo|c0=c0|c1=c0,volume=0.75[a0];[m0][a0]amix=inputs=2:normalize=0[m];[m][k]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=450[md];[v]pan=stereo|c0=c0|c1=c0[vs];[vs][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={T-1.2}:d=1.2","-ar","48000","mezcla.wav"],check=True)
+    """La musica y el ambiente bajan cuando hay voz; la voz solo recibe un volumen fijo."""
+    q=json.load(open("plan.json"));T=q["T"];ambiente(T,q["P"]);raw=["-f","s16le","-ar","48000","-ac","1"]
+    subprocess.run(["ffmpeg","-y","-v","error",*raw,"-i","voz.raw","-i","musica.wav",*raw,"-i","amb.raw","-filter_complex",f"[0]asplit[v][k];[1]aresample=48000,volume=0.36[m0];[2]pan=stereo|c0=c0|c1=c0,volume=0.54[a0];[m0][a0]amix=inputs=2:normalize=0[m];[m][k]sidechaincompress=threshold=0.015:ratio=5:attack=30:release=450[md];[v]pan=stereo|c0=c0|c1=c0[vs];[vs][md]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={T-1.2}:d=1.2","-ar","48000","-c:a","pcm_f32le","crudo.wav"],check=True)
+    i,tp=nivel("-i","crudo.wav");g=-1-tp;print("mezcla",round(i+g,1),"LUFS, ganancia fija",round(g,1),"dB");subprocess.run(["ffmpeg","-y","-v","error","-i","crudo.wav","-af",f"volume={g}dB","-c:a","pcm_s16le","mezcla.wav"],check=True)
 if __name__=="__main__":
     c=sys.argv[1]
     if c=="plan":
