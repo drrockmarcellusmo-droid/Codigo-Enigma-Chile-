@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+destello
+The city of Santiago, Chile, in the morning with its single very tall glass skyscraper and the snowy Andes behind, at the instant an asteroid explodes high in the sky above the city: a blinding white and orange fireball with a glowing trail, long hard shadows over the buildings. Epic scale, frozen instant, ominous.
+
+siberia
+Historical recreation of the Siberian taiga in June 1908 at dawn: a brilliant fireball with a long smoke trail crosses the sky over an endless conifer forest and a river, in the foreground a small camp of conical hide tents with a few reindeer. Awe, silence before the blast.
+
+bosque
+Aerial view of the Siberian taiga after the 1908 Tunguska explosion: countless conifer trees lying flat on the ground, all pointing outwards in a radial pattern up to the horizon, bare trunks, a few standing dead trunks in the centre, pale misty light. Immense, desolate.
+
+onda
+A wide main avenue in downtown Santiago, Chile, at the instant a shock wave from the sky arrives: the windows of all the buildings burst, a wall of dust rushes along the street, trees bend, buses and cars rock. Empty of people, harsh light, slight motion blur.
+
+polvo
+Aerial view of Santiago, Chile, after an enormous airburst: the whole city up to the horizon covered with a brown veil of dust and many thin columns of smoke, roofs torn off, the snowy Andes rising clean above the haze. Solemn, immense, no people.
+
+ventana
+Interior of a simple Chilean living room in the morning, the large window has just burst inward, pieces of glass suspended in the air, white curtains flying, a tea cup tipping on the table, outside a distant white glow over the mountains. No people, tense, slight motion blur.
+
+pastor
+Historical recreation: a lone reindeer herder in traditional hide clothes seen from behind, standing with one reindeer at the edge of a completely flattened forest in Siberia in 1908, grey smoky sky, fallen trunks as far as the eye can see. Quiet, respectful.
+
+monturaqui
+Aerial view of a simple bowl shaped meteorite impact crater about 350 metres wide in the high Atacama desert of Chile, low raised rim, small pale flat of salt and clay at the bottom, bare brown and ochre desert all around, volcanoes on the far horizon, low sun, deep blue clear sky.
+
+paz
+The city of Santiago, Chile, today at golden hour seen from a green hill, its tall glass skyscraper shining, the snowy Andes glowing pink behind, first lights turning on, a couple seen from behind sitting on the grass. Peaceful, hopeful, clear sky in the upper third.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.
