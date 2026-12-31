@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+skyline
+The endless skyline of Tokyo, Japan, at dusk during a colossal earthquake: a very tall slender broadcasting tower and hundreds of skyscrapers rising through clouds of dust, districts going dark while others still glow, Mount Fuji faint on the horizon, heavy dark sky. Epic scale, ominous, realistic.
+
+valdivia
+Historical recreation of the city of Valdivia in southern Chile in May 1960, just after a giant earthquake: a street of old wooden houses leaning and broken, the ground cracked and flooded, a few people in 1960 winter clothes seen only from behind. Solemn, respectful, cold rainy light.
+
+calle
+Street level in a modern Tokyo district during a violent earthquake at night. People of all ages seen only from behind crouch in the middle of a wide crossing, protecting their heads with bags, power lines swing, small pieces of glass and dust fall, the lights flicker. Tense, slight motion blur.
+
+gente
+A huge famous pedestrian crossing in Tokyo on a normal rainy evening seen from high above, hundreds of people with transparent umbrellas crossing in all directions between tall buildings, faces not recognizable, warm and cool city lights.
+
+oficina
+Interior of an office on a very high floor of a Tokyo skyscraper during a long earthquake: ceiling lamps swinging strongly, papers and monitors sliding off the desks, workers seen only from behind sheltering under tables, through the large windows neighbouring towers lean against a grey sky. Tense, slight motion blur.
+
+trenes
+An elevated railway in Tokyo at dusk after a great earthquake: a silver commuter train stopped on the viaduct, the city around it without electric light, a long line of passengers seen from behind walking along the tracks with flashlights. Quiet, eerie.
+
+apagon
+Night aerial view of the immense city of Tokyo in a total blackout: dark silhouettes of thousands of buildings up to the horizon under a deep blue sky, a few distant orange fires with columns of smoke, tiny emergency lights along one single avenue. Solemn, immense, respectful.
+
+pacifico
+The open Pacific Ocean seen from high altitude at dawn: one single very long low line of swell crossing the whole dark sea from side to side beneath scattered clouds, the curve of the horizon far away. Vast, silent, mysterious.
+
+sanriku
+Historical recreation of a small Japanese fishing village on the Sanriku coast in May 1960, the morning after a tsunami: wooden fishing boats thrown among traditional wooden houses, mud and broken planks, villagers in 1960 clothes seen only from behind standing on a green hillside looking at the calm grey sea. Solemn, respectful.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.
