@@ -5,7 +5,8 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from multiprocessing import Pool
 W,H,FPS=1080,1920,30
-D=json.load(open("short.json"));L=D["lineas"]
+D=json.load(open("short.json"));L=D["lineas"];TE=D.get("tempo",1)
+for l in L:l[3]=[x/TE for x in l[3]];l[4]/=TE
 FD="/usr/share/fonts/opentype/inter/"
 _f={}
 def F(s,b=True):
@@ -13,7 +14,7 @@ def F(s,b=True):
     return _f[s,b]
 AMA=(255,214,92);G={}
 def pista(f):
-    r=subprocess.run(["ffmpeg","-v","error","-i",f,"-af","highpass=f=65,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140,loudnorm=I=-16:TP=-2","-ar","48000","-ac","1","-f","s16le","-"],capture_output=True)
+    r=subprocess.run(["ffmpeg","-v","error","-i",f,"-af",(f"atempo={TE}," if TE!=1 else "")+"highpass=f=65,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140,loudnorm=I=-16:TP=-2","-ar","48000","-ac","1","-f","s16le","-"],capture_output=True)
     return np.frombuffer(r.stdout,"<i2").astype(np.float32)/32768
 def plan():
     X={l[1]:pista(l[1]+".mp3") for l in L};t=.2;P=[];A=[]
@@ -26,10 +27,10 @@ def plan():
         for g in sub.split("|"):
             m=len(g.split());cap.append([g,w0[k],w0[k+m]]);k+=m
         assert k==len(ini),i
-        cap[-1][2]=t+d+.15;P.append(dict(i=i,s=s,v0=t,d=d,cap=cap,pal=w0));A.append((t,y));print(i,s,"corte",round(off,2),round(off+d,2),"texto",ini[0],fin);t+=d+D["pausas"].get(str(i),.2)
+        cap[-1][2]=t+d+.15;P.append(dict(i=i,s=s,v0=t,d=d,cap=cap,pal=w0));A.append((t,y));print(i,s,"corte",round(off,2),round(off+d,2),"texto",round(ini[0],2),round(fin,2));t+=d+D["pausas"].get(str(i),.2)
     for k,p in enumerate(P):p["a"]=0 if k==0 else P[k-1]["fin"];p["fin"]=t if k==len(P)-1 else P[k+1]["v0"]-.08
     for p in P:
-        q=[dict(tm=s,a=p["a"] if s[0]==0 else p["pal"][s[0]]-.06) for s in D["tomas"][str(p["i"])]]
+        q=[dict(tm=s,a=p["a"] if s[0]==0 else p["pal"][s[0]]-.01) for s in D["tomas"][str(p["i"])]]
         for u,v in zip(q,q[1:]+[dict(a=p["fin"])]):u["b"]=v["a"]
         p["tomas"]=q
     m=np.zeros(int(t*48000)+4800,np.float32)
@@ -106,6 +107,9 @@ def cuadro(p,t,n):
     if t>.3 and dt<.17:a=a+(1-dt/.17)*(60 if p["i"]==1 and tm[0]==0 else 24)
     im=Image.fromarray(np.clip(a,0,255).astype("uint8"));d=ImageDraw.Draw(im,"RGBA");i=str(p["i"])
     if "tapa" in ef:esquema(d,p,t)
+    if "reloj" in ef:
+        C=D["cuenta"];k=min(1,max(0,(t-p["pal"][C["desde"]])/(p["pal"][C["hasta"]]-p["pal"][C["desde"]])));q=int(round(C["minutos"]*60*(1-k**1.15)));al=int(255*min(1,max(0,(t-s["a"])/.25)))
+        yc=C.get("y",430);d.text((540,yc),f"{q//60:02d}:{q%60:02d}",font=F(190),fill=(255,255,255,al) if k<1 else AMA,anchor="mm",stroke_width=9,stroke_fill=(0,0,0,int(al*.9)));d.text((540,yc+125),C["texto"],font=F(36),fill=(255,255,255,al),anchor="mm",stroke_width=5,stroke_fill=(0,0,0,int(al*.9)))
     et=tm[7] if len(tm)>7 else D["etiquetas"].get(i,"RECREACIÓN CON IA · HIPOTÉTICO")
     if nom=="BARRAS":et=D["barras"].get("etiqueta","COMPARACIÓN CON DATOS REALES")
     z=d.textlength(et,font=F(26,False))/2+26;d.rounded_rectangle((540-z,148,540+z,200),26,fill=(0,0,0,150));d.text((540,174),et,font=F(26,False),fill=(255,255,255,235),anchor="mm")
@@ -144,6 +148,10 @@ def ambiente(T,P):
                 y+=.085*z
             if s["tm"][1]=="mar":
                 w=np.clip((t-s["a"])/.5,0,1)*np.clip((s["b"]+.3-t)/.6,0,1);y+=w*.30*banda(150,1800)*(.45+.55*np.sin(2*np.pi*.19*(t-s["a"])-1)**2)
+    for i0,i1,tipo in D.get("mar",[]):
+        x0,x1=P[i0]["a"],P[i1]["fin"];e=np.clip((t-x0+.3)/.9,0,1)*np.clip((x1+.7-t)/1.3,0,1)
+        if tipo=="ola":y+=e*(.5*banda(28,150)*(.7+.3*np.sin(2*np.pi*.13*t))+.27*banda(180,2600)*(.6+.4*np.sin(2*np.pi*.21*t)))
+        else:y+=e*.2*banda(160,1500)*(.35+.65*np.sin(2*np.pi*.12*(t-x0))**2)
     (np.clip(y*.7,-1,1)*32767).astype("<i2").tofile("amb.raw")
 def audio():
     q=json.load(open("plan.json"));T=q["T"];ambiente(T,q["P"])
