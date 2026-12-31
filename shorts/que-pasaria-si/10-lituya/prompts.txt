@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+ola
+A narrow fjord in Chilean Patagonia with very steep mountains covered by dense green forest and snowy summits; a colossal wave of grey water climbs hundreds of metres up the forested mountainside, throwing spray and broken trees into the air, a tiny fishing boat far below gives the scale. Terrifying, epic, realistic.
+
+lituya
+Historical recreation: a remote bay in Alaska in July 1958 in the long evening light, at the head of the bay a gigantic mass of rock breaks off a steep mountain next to a glacier and plunges into the water, raising an enormous white splash. No people, frozen instant.
+
+derrumbe
+A deep narrow fjord in the Aysen region of southern Chile: an entire forested mountainside slides down into the dark water in a cloud of dust and rock, seen from a small boat whose bow appears in the lower foreground. Tense, realistic.
+
+roca
+The steep side of a fjord after a giant wave: a perfectly clean band of bare pale rock hundreds of metres high, with the forest torn away, above it a sharp straight line where the untouched dark green forest begins, calm grey water below. Seen from the air, immense, silent.
+
+troncos
+The calm surface of a narrow bay completely carpeted with thousands of floating tree trunks torn out by the roots, steep mountains around with stripped slopes, low mist, grey light. No people, desolate.
+
+bote
+Historical recreation, 1958: on the deck of a small wooden fishing boat, a father in a wool sweater and life vest and his seven year old son in a life vest, both seen only from behind and holding on to the cabin, look at an enormous dark wave approaching along the bay between the mountains. Emotional, tense, respectful.
+
+fiordo
+A real looking calm fjord in Aysen, southern Chile, today: very high forested rock walls falling straight into deep dark still water, thin waterfalls, low clouds, one small wooden boat. Beautiful and slightly threatening.
+
+aysen
+Historical recreation of the Aysen fjord in April 2007 after an earthquake: fresh brown landslide scars on several forested mountains, muddy brown water full of branches, broken floating salmon farm walkways and nets, overcast sky. No people, solemn.
+
+amanecer
+The Aysen fjord today at sunrise: a small wooden pier with white flowers laid on it, three people seen only from behind in warm jackets look at the calm golden water between the mountains, clear soft sky in the upper third. Peaceful, hopeful, respectful.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.

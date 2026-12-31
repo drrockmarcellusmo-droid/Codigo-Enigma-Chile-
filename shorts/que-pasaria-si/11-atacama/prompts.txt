@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+torrente
+A violent brown torrent of mud, rocks and debris runs along a wide highway in Dubai between glass skyscrapers, with an extremely tall stepped needle-shaped tower in the background under a dark storm sky, cars dragged by the mud. Epic, ominous, realistic.
+
+pueblo
+Historical recreation of a small desert town in the Atacama region of Chile in March 2015: a river of thick brown mud runs along the main street between low simple houses, half buried cars and pick-up trucks, a few people seen only from behind standing on a roof, bare brown hills behind, overcast sky. Solemn, respectful.
+
+ola
+Street level in a luxury district of Dubai: a waist-high front of brown mud with palm branches and planks advances between modern buildings, pushing expensive cars, lit shop windows, heavy rain. Empty of people, tense, slight motion blur.
+
+dunas
+The skyline of Dubai today seen from the desert at dusk: golden sand dunes in the foreground and far away the line of skyscrapers with one extremely tall needle-shaped tower, warm haze. Calm, vast.
+
+autopista
+Aerial view of an enormous twelve lane highway in Dubai turned into a wide brown river between skyscrapers, rows of stopped cars with water up to the windows, elevated metro line beside it, grey stormy light. Immense scale, no people.
+
+quebrada
+A narrow dry ravine in the Atacama desert of Chile during an extraordinary rain: a fast torrent of brown mud and boulders rushes down between bare ochre mountains toward the camera, dark clouds. Powerful, realistic.
+
+torre
+Seen from below, the tallest skyscraper in the world, a stepped silver needle that disappears into low grey clouds, at its feet a large modern plaza covered by still brown water reflecting the tower, a few floating palm branches. No people, silent, imposing.
+
+aeropuerto
+Historical recreation of April 2024: the runway and taxiways of a large airport in Dubai flooded after record rain, white passenger airplanes without any markings standing in water that reflects the grey sky, a ground vehicle leaving a wake. Realistic, strange, quiet.
+
+florido
+The Atacama desert of Chile in bloom at sunset after the rain: an endless carpet of pink and violet wild flowers between soft hills, two people seen only from behind walking on a path, clear warm sky in the upper third. Peaceful, hopeful.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.

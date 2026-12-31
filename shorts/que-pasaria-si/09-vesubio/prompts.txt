@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+columna
+The city of Santiago, Chile, by day with its single very tall glass skyscraper, and behind it, rising from the snowy Andes, a colossal volcanic eruption column of grey ash more than thirty kilometres high that spreads at the top like an umbrella pine over the sky. Epic scale, ominous, realistic.
+
+pompeya
+Historical recreation of a street in the Roman city of Pompeii in the year 79: stone paving, columns and red painted walls, people in Roman tunics seen only from behind hurry away carrying bundles and holding cloths over their heads, ash and small stones fall, at the end of the street the volcano with a gigantic dark column. Dramatic, solemn.
+
+nube
+A hill in Santiago, Chile, in the morning: several neighbours seen only from behind stand still looking at an immense volcanic ash cloud with lightning inside that advances from the snowy Andes over the city. Awe, silence.
+
+techos
+A residential neighbourhood of low houses in Santiago, Chile, covered by a thick layer of grey volcanic ash and small pumice stones, one roof collapsed under the weight, cars buried up to the windows, bare trees white with ash. Empty of people, dim grey light, eerie silence.
+
+oscuro
+A main avenue in Santiago, Chile, in complete darkness in the middle of the day because of volcanic ash: car headlights glow through heavy falling ash, a few people seen only from behind walk with masks, umbrellas and flashlights. Oppressive, quiet, cinematic.
+
+ardiente
+A gigantic pyroclastic flow, a boiling wall of grey and brown volcanic cloud hundreds of metres high, rushes down a deep valley of the Andes in central Chile between bare steep mountains, following a river toward the camera, a small empty road in the foreground. Terrifying scale, realistic.
+
+tupungatito
+A real looking snowy active volcano in the high Andes of central Chile with a small calm white plume of steam from its crater, a small volcano monitoring station with a solar panel and an antenna on the rocks in the foreground, clean blue sky, cold morning light. Calm, scientific.
+
+antes
+Prehistoric recreation of the valley of Santiago, Chile, more than one hundred thousand years ago, without any city: a wide golden grassland with a small herd of guanacos running, while behind the Andes a supervolcanic eruption of unimaginable size fills the entire horizon with grey clouds and pyroclastic flows. Epic, primeval.
+
+pudahuel
+The plains west of Santiago, Chile, today at golden hour: a low natural cliff of pale pinkish grey volcanic ash rock beside a dirt road, one geologist seen from behind touching the wall with one hand, dry grass, the distant city and the snowy Andes in the background. Calm, hopeful, clear sky in the upper third.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.
