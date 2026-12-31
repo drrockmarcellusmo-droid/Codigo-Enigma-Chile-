@@ -155,10 +155,16 @@ def ambiente(T,P):
         else:y+=e*.2*banda(160,1500)*(.35+.65*np.sin(2*np.pi*.12*(t-x0))**2)
     (np.clip(y*.7,-1,1)*32767).astype("<i2").tofile("amb.raw")
 def audio():
-    """La musica y el ambiente bajan cuando hay voz; la voz solo recibe un volumen fijo."""
-    q=json.load(open("plan.json"));T=q["T"];ambiente(T,q["P"]);raw=["-f","s16le","-ar","48000","-ac","1"]
-    subprocess.run(["ffmpeg","-y","-v","error",*raw,"-i","voz.raw","-i","musica.wav",*raw,"-i","amb.raw","-filter_complex",f"[0]asplit[v][k];[1]aresample=48000,volume=0.36[m0];[2]pan=stereo|c0=c0|c1=c0,volume=0.54[a0];[m0][a0]amix=inputs=2:normalize=0[m];[m][k]sidechaincompress=threshold=0.015:ratio=5:attack=30:release=450[md];[v]pan=stereo|c0=c0|c1=c0[vs];[vs][md]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={T-1.2}:d=1.2","-ar","48000","-c:a","pcm_f32le","crudo.wav"],check=True)
-    i,tp=nivel("-i","crudo.wav");g=-1-tp;print("mezcla",round(i+g,1),"LUFS, ganancia fija",round(g,1),"dB");subprocess.run(["ffmpeg","-y","-v","error","-i","crudo.wav","-af",f"volume={g}dB","-c:a","pcm_s16le","mezcla.wav"],check=True)
+    """La musica baja con una curva fija cuando hay voz; la voz solo recibe un volumen fijo.
+    short.json "musica": pausa = dB de la musica respecto de la voz en las pausas; voz = dB extra que baja mientras hablan."""
+    q=json.load(open("plan.json"));T=q["T"];P=q["P"];ambiente(T,P);raw=["-f","s16le","-ar","48000","-ac","1"];C={"pausa":-6,"voz":-6,**D.get("musica",{})}
+    vz=nivel(*raw,"-i","voz.raw")[0]+3;mu=nivel("-i","musica.wav")[0]
+    r=subprocess.run(["ffmpeg","-v","error","-i","musica.wav","-af","equalizer=f=2200:t=q:w=0.8:g=-3","-ar","48000","-ac","2","-f","f32le","-"],capture_output=True);x=np.frombuffer(r.stdout,np.float32).reshape(-1,2);n=int(T*48000);x=x[:n] if len(x)>=n else np.vstack([x,np.zeros((n-len(x),2),np.float32)])
+    t=np.arange(n)/48000;e=np.zeros(n)
+    for p in P:e=np.maximum(e,np.clip((t-p["v0"]+.12)/.12,0,1)*np.clip((p["v0"]+p["d"]+.38-t)/.38,0,1))
+    (x*10**((vz+C["pausa"]-mu+C["voz"]*e)/20)[:,None]).astype(np.float32).tofile("mus.raw")
+    subprocess.run(["ffmpeg","-y","-v","error",*raw,"-i","voz.raw","-f","f32le","-ar","48000","-ac","2","-i","mus.raw",*raw,"-i","amb.raw","-filter_complex",f"[0]asplit[v][k];[2]pan=stereo|c0=c0|c1=c0,volume={C.get('ambiente',.5)}[a0];[a0][k]sidechaincompress=threshold=0.015:ratio=5:attack=30:release=450[ad];[v]pan=stereo|c0=c0|c1=c0[vs];[vs][1][ad]amix=inputs=3:normalize=0:duration=first,afade=t=out:st={T-1.2}:d=1.2","-ar","48000","-c:a","pcm_f32le","crudo.wav"],check=True)
+    i,tp=nivel("-i","crudo.wav");g=-1-tp;print("voz",round(vz,1),"musica en pausas",round(vz+C["pausa"],1),"con voz",round(vz+C["pausa"]+C["voz"],1),"| mezcla",round(i+g,1),"LUFS, ganancia fija",round(g,1),"dB");subprocess.run(["ffmpeg","-y","-v","error","-i","crudo.wav","-af",f"volume={g}dB","-c:a","pcm_s16le","mezcla.wav"],check=True)
 if __name__=="__main__":
     c=sys.argv[1]
     if c=="plan":

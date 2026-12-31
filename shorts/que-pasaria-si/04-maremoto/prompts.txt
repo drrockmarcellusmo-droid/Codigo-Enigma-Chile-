@@ -27,3 +27,7 @@ Historical recreation of the flat shore of colonial Valparaiso, Chile, in July 1
 
 valpo
 Valparaiso, Chile, today at golden hour seen from a hill: colourful houses cascading down the hills, a historic funicular railway, the calm bay with a few ships and the port, first lights turning on, warm and peaceful, a clear sky in the upper third.
+
+MÚSICA
+Generada en ElevenLabs (eleven_music_v2_5, instrumental, 57 segundos). Se alargó 0,7 s el silencio del segundo 38,7 para que el golpe caiga en el corte a 1730.
+Dark cinematic documentary trailer underscore at 110 BPM in D minor, instrumental, tense and driving, made to sit under a spoken voice: pulsing low synth bass ostinato, tight taiko and hybrid percussion, ticking clock hi-hats, short staccato strings, deep sub hits, sparse midrange and no lead melody. It opens immediately with a deep hit and the pulse already moving, adds percussion after 12 seconds, builds with ticking urgency and rising strings to a peak at 30 seconds, drops briefly to warm sustained strings, strikes a big low hit at 37 seconds and returns with the full driving rhythm until 50 seconds, then resolves on a soft hopeful string chord that fades out. Crisp modern production.
