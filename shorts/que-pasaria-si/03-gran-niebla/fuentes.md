@@ -9,7 +9,7 @@ Short hipotético. Las imágenes son recreaciones hechas con IA y el video lo di
 | Diciembre de 1952, cinco días de niebla y humo de carbón | Del viernes 5 al martes 9 de diciembre de 1952. [Wikipedia, Great Smog of London](https://en.wikipedia.org/wiki/Great_Smog_of_London) |
 | En algunas calles no se veía a un metro | En los barrios interiores la visibilidad bajaba a cerca de un metro, incluso de día. Misma fuente |
 | En Londres pararon los buses | Se detuvo el transporte público, salvo el metro. Misma fuente |
-| El humo entró hasta en los cines, y hubo que suspender funciones | El smog se filtró a los interiores y se cancelaron conciertos y funciones de cine. Misma fuente |
+| El humo entró hasta en los cines | El smog se filtró a los interiores y se cancelaron conciertos y funciones de cine. Misma fuente |
 | Primero se habló de cuatro mil muertos; hoy se calculan hasta doce mil | Informes de gobierno de la época: 4.000. Estudios posteriores: entre 10.000 y 12.000. Misma fuente |
 | Una capa de aire tibio tapa el valle y el humo queda encerrado | Inversión térmica, el mismo fenómeno que hubo sobre Londres. [Memoria Chilena, Inversión térmica](https://www.memoriachilena.gob.cl/602/w3-article-95179.html), [Fundación Terram](https://www.terram.cl/descargar/ambiente/contaminacion/app_-_analisis_de_politicas_publicas/APP-3-Contaminacion-Atmosferica-de-la-Region-Metropolitana.pdf) |
 | En 1997 hubo treinta y siete preemergencias ambientales | [Diario Financiero](https://www.df.cl/economia-y-politica/las-cifras-de-la-contaminacion), [El Ciudadano](https://www.elciudadano.com/?p=7234) y [tesis de la Universidad de Chile](https://repositorio.uchile.cl/bitstream/handle/2250/151304/TESIS-santiago-bajo-amenaza.pdf?sequence=2&isAllowed=y) |

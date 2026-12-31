@@ -5,7 +5,7 @@ HISTORIADOR
 Veintiséis de abril de 1986. De madrugada, explota el reactor cuatro.
 
 NARRADOR
-Ahora imagina esa central aquí, en La Reina, a los pies de la cordillera.
+Ahora imagina esa central aquí, en La Reina.
 
 HISTORIADOR
 Esa noche, nadie avisó a los vecinos. La evacuación tardó un día y medio.
@@ -14,7 +14,7 @@ NARRADOR
 Después, los buses. Y una promesa: serán solo tres días.
 
 HISTORIADOR
-La zona prohibida llegó a los treinta kilómetros. Aquí caerían Plaza de Armas, Maipú, Puente Alto, San Bernardo y hasta el aeropuerto.
+La zona prohibida llegó a los treinta kilómetros. Aquí caerían Plaza de Armas, Maipú, Puente Alto y hasta el aeropuerto.
 
 NARRADOR
 Casas con la mesa puesta. Calles sin nadie.
@@ -26,7 +26,7 @@ NARRADOR
 Pero hay un dato real. En La Reina sí existe un reactor nuclear.
 
 HISTORIADOR
-Tranquilos. Es seiscientas cuarenta veces más chico y no genera electricidad. Produce material para la medicina.
+Tranquilos. Es seiscientas cuarenta veces más chico, y produce material para la medicina.
 
 NARRADOR
 ¿Tú sabías que estaba ahí? Te leemos en los comentarios.

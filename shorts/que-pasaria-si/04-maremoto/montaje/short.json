@@ -27,4 +27,4 @@
 "titulos":{"1": "INDONESIA, 2004", "7": "SISMO FUERTE: EVACÚA", "8": "DATO REAL", "9": "VALPARAÍSO, 1730"},
 "cuenta":{"desde": 0, "hasta": 12, "minutos": 20, "y": 960, "texto": "HASTA LA PRIMERA OLA"},
 "mar":[[0, 0, "ola"], [2, 2, "ola"], [3, 3, "lejos"], [4, 4, "ola"], [7, 7, "lejos"], [9, 9, "lejos"], [10, 10, "lejos"]],
-"musica":{"pausa":-5,"voz":-6,"ambiente":0.42}}
+"musica":{"pista":"musica-tension.mp3","tramos":[[0,38.7],0.7,[38.7,57]],"pausa":-5,"voz":-6,"ambiente":0.42}}

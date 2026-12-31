@@ -68,6 +68,23 @@ def barras(p,t):
         d.rectangle((x-120,y0-al,x+120,y0),fill=(255,255,255,16));d.rectangle((x-120,y0-h,x+120,y0),fill=col+(235,));d.text((x,y0-h-48),f"{round(v*u)} {un}".strip(),font=F(62),fill=(255,255,255),anchor="mm",stroke_width=5,stroke_fill=(6,14,20))
         d.text((x,y0+48),n,font=F(42),fill=(255,255,255),anchor="mm");d.text((x,y0+98),sb,font=F(28,False),fill=(196,212,218),anchor="mm")
     return np.asarray(im,np.float32)
+def mapa(p,t):
+    """Circulo de distancia sobre un mapa simple. Cada punto: [nombre, km este, km norte, palabra en que aparece, dx, dy, ancla]."""
+    M=D["mapa"]
+    if "bgm" not in G:
+        b=base(M["fondo"]).crop((0,1560,1100,2360)).resize((2640,1920),Image.LANCZOS).crop((300,0,1380,1920)).filter(ImageFilter.GaussianBlur(5));G["bgm"]=Image.blend(b,Image.new("RGB",(W,H),(6,13,18)),.66)
+    im=G["bgm"].copy();d=ImageDraw.Draw(im,"RGBA");cx,cy,R=610,850,425
+    for k in range(0,W,90):d.line((k,0,k,H),fill=(90,140,150,20))
+    for k in range(0,H,90):d.line((0,k,W,k),fill=(90,140,150,20))
+    u=min(1,max(0,(t-p["a"])/1.7));u=1-(1-u)**3;q=R*u;capa=Image.new("RGBA",(W,H));c=ImageDraw.Draw(capa);c.ellipse((cx-q,cy-q,cx+q,cy+q),fill=(214,60,40,62),outline=(255,98,66,255),width=5)
+    s=((t*.7)%1)*q;c.ellipse((cx-s,cy-s,cx+s,cy+s),outline=(255,120,80,int(110*(1-s/R))),width=3);im.paste(capa,(0,0),capa)
+    d.text((540,300),M["titulo"],font=F(50),fill=(255,255,255),anchor="mm");d.text((540,358),M["sub"],font=F(31,False),fill=(176,196,200),anchor="mm");k=R/M["km"]
+    d.ellipse((cx-13,cy-13,cx+13,cy+13),fill=AMA);d.text((cx+22,cy-34),M["centro"],font=F(40),fill=AMA,anchor="lm",stroke_width=4,stroke_fill=(9,17,22))
+    for n,x,y,w,ox,oy,an in M["puntos"]:
+        a=min(1,max(0,(t-p["pal"][w]+.05)/.22))
+        if a<=0:continue
+        X,Y=cx+x*k,cy-y*k;z=9+9*(1-a);d.ellipse((X-z,Y-z,X+z,Y+z),fill=(255,255,255,int(255*a)));d.text((X+ox,Y+oy),n,font=F(38),fill=(255,255,255,int(255*a)),anchor=an,stroke_width=4,stroke_fill=(9,17,22,int(255*a)))
+    return np.asarray(im,np.float32)
 def esquema(d,p,t):
     T=D["tapa"];y=T["y"];u=min(1,max(0,(t-p["pal"][T["aire"]])/.7));u=1-(1-u)**3
     if u>0:
@@ -83,10 +100,15 @@ def esquema(d,p,t):
 def cuadro(p,t,n):
     fx();s=next((s for s in p["tomas"] if s["a"]<=t<s["b"]),p["tomas"][-1]);tm=s["tm"];nom=tm[1];u=min(1,max(0,(t-s["a"])/(s["b"]-s["a"])));ef=tm[6] if len(tm)>6 else ""
     if nom=="BARRAS":a=barras(p,t)
+    elif nom=="MAPA":a=mapa(p,t)
     else:
         z=(tm[2]+(tm[3]-tm[2])*u)*1.02;w=1620/z;h=w*H/W;vb=2.4 if "rayo" in ef else 1
         cx=(tm[4][0]+(tm[5][0]-tm[4][0])*u)*1620+vb*(2.6*math.sin(t*1.7)+1.4*math.sin(t*3.1));cy=(tm[4][1]+(tm[5][1]-tm[4][1])*u)*2902+vb*(2.6*math.sin(t*1.3+1)+1.2*math.sin(t*2.7))
         x=min(max(cx-w/2,0),1620-w);y=min(max(cy-h/2,0),2902-h);a=np.asarray(base(nom).transform((W,H),Image.AFFINE,(w/W,0,x,0,h/H,y),Image.BICUBIC),np.float32)
+        if "fuego" in ef:
+            m=np.clip((a[...,0]-a[...,2]-55)/110,0,1)[...,None];a=a*(1+m*(.13*math.sin(t*11)+.09*math.sin(t*17.3+1)+.06*math.sin(t*29)))
+        if "humo" in ef:
+            q=int(t*34)%540;c=np.asarray(Image.fromarray((G["hum"][:,q:q+1080]*255).astype("uint8")).resize((W,H),Image.BILINEAR),np.float32)/255;c=(c*np.clip(1.1-np.linspace(0,1,H)[:,None]*1.3,0,1))[...,None]*.26;a=a*(1-c)+np.array([141,152,155],np.float32)*c
         if "niebla" in ef:
             q=int(t*34)%540;c=np.asarray(Image.fromarray((G["hum"][:,q:q+1080]*255).astype("uint8")).resize((W,H),Image.BILINEAR),np.float32)/255;c=(c*np.clip((np.linspace(0,1,H)[:,None]-.25)*1.6,0,1))[...,None]*.28;a=a*(1-c)+np.array([176,190,194],np.float32)*c
         if "smog" in ef:
@@ -99,12 +121,12 @@ def cuadro(p,t,n):
         q=t-s["a"];b=sum(g*math.exp(-(q-k)*13) for k,g in ((.75,1),(.93,.7),(2.5,.55)) if q>=k);a=a*(1+.75*b)+np.array([22,30,38],np.float32)*b
     if "lluvia" in ef:
         for tx,(vx,vy),g in zip(G["llu"],((-330,1500),(-560,2550)),(.5,.62)):a=a+np.roll(tx,(int(vy*t)%H,int(vx*t)%W),(0,1))*np.array([188,204,214],np.float32)*g
-    if "polvo" in ef:
+    if "polvo" in ef or "fuego" in ef:
         cp=Image.new("L",(W//2,H//2));q=ImageDraw.Draw(cp)
         for r0,r1,r2,r3,r4 in G["par"]:
-            v=.008+.02*r2;yy=((r1-t*v)%1)*H/2;xx=((r0+.02*math.sin(t*(.6+r3)+r4*6))%1)*W/2;k=.7+1.3*r3;q.ellipse((xx-k,yy-k,xx+k,yy+k),fill=int((120+120*r4)*(.6+.4*math.sin(t*(3+4*r3)+r0*9))))
-        a=a+np.asarray(cp.filter(ImageFilter.GaussianBlur(.8)).resize((W,H),Image.BILINEAR),np.float32)[...,None]/255*np.array([190,200,205])*.4
-    a=a*(G["vin"] if nom!="BARRAS" else 1)+G["gr"][n%5];dt=t-s["a"]
+            v=.05+.10*r2 if "fuego" in ef else .008+.02*r2;yy=((r1-t*v)%1)*H/2;xx=((r0+.02*math.sin(t*(.6+r3)+r4*6))%1)*W/2;k=.7+1.3*r3;q.ellipse((xx-k,yy-k,xx+k,yy+k),fill=int((120+120*r4)*(.6+.4*math.sin(t*(3+4*r3)+r0*9))))
+        a=a+np.asarray(cp.filter(ImageFilter.GaussianBlur(.8)).resize((W,H),Image.BILINEAR),np.float32)[...,None]/255*(np.array([255,140,50])*.75 if "fuego" in ef else np.array([190,200,205])*.4)
+    a=a*(G["vin"] if nom not in("BARRAS","MAPA") else 1)+G["gr"][n%5];dt=t-s["a"]
     if t>.3 and dt<.17:a=a+(1-dt/.17)*(60 if p["i"]==1 and tm[0]==0 else 24)
     im=Image.fromarray(np.clip(a,0,255).astype("uint8"));d=ImageDraw.Draw(im,"RGBA");i=str(p["i"])
     if "tapa" in ef:esquema(d,p,t)
@@ -154,10 +176,20 @@ def ambiente(T,P):
         if tipo=="ola":y+=e*(.5*banda(28,150)*(.7+.3*np.sin(2*np.pi*.13*t))+.27*banda(180,2600)*(.6+.4*np.sin(2*np.pi*.21*t)))
         else:y+=e*.2*banda(160,1500)*(.35+.65*np.sin(2*np.pi*.12*(t-x0))**2)
     (np.clip(y*.7,-1,1)*32767).astype("<i2").tofile("amb.raw")
+def componer():
+    """Arma musica.wav desde una pista: "tramos" lista [inicio, fin] en segundos de la pista, o un numero = silencio. Sirve para calzar los golpes con los cortes."""
+    C=D["musica"];x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",C["pista"],"-ar","48000","-ac","2","-f","f32le","-"],capture_output=True).stdout,np.float32).reshape(-1,2);f=960;y=np.zeros((f,2),np.float32)
+    for s in C["tramos"]:
+        if not isinstance(s,list):y=np.vstack([y,np.zeros((int(s*48000),2),np.float32)]);continue
+        i,j=int(s[0]*48000),int(s[1]*48000);z=x[max(0,i-f):j].copy()
+        if i<f:z=np.vstack([np.zeros((f-i,2),np.float32),z])
+        if i>=f:z[:f]*=np.sqrt(np.linspace(0,1,f))[:,None]
+        y[-f:]*=np.sqrt(np.linspace(1,0,f))[:,None];y[-f:]+=z[:f];y=np.vstack([y,z[f:]])
+    subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar","48000","-ac","2","-i","-","musica.wav"],input=y[f:].astype(np.float32).tobytes(),check=True)
 def audio():
     """La musica baja con una curva fija cuando hay voz; la voz solo recibe un volumen fijo.
     short.json "musica": pausa = dB de la musica respecto de la voz en las pausas; voz = dB extra que baja mientras hablan."""
-    q=json.load(open("plan.json"));T=q["T"];P=q["P"];ambiente(T,P);raw=["-f","s16le","-ar","48000","-ac","1"];C={"pausa":-6,"voz":-6,**D.get("musica",{})}
+    q=json.load(open("plan.json"));T=q["T"];P=q["P"];ambiente(T,P);"tramos" in D.get("musica",{}) and componer();raw=["-f","s16le","-ar","48000","-ac","1"];C={"pausa":-6,"voz":-6,**D.get("musica",{})}
     vz=nivel(*raw,"-i","voz.raw")[0]+3;mu=nivel("-i","musica.wav")[0]
     r=subprocess.run(["ffmpeg","-v","error","-i","musica.wav","-af","equalizer=f=2200:t=q:w=0.8:g=-3","-ar","48000","-ac","2","-f","f32le","-"],capture_output=True);x=np.frombuffer(r.stdout,np.float32).reshape(-1,2);n=int(T*48000);x=x[:n] if len(x)>=n else np.vstack([x,np.zeros((n-len(x),2),np.float32)])
     t=np.arange(n)/48000;e=np.zeros(n)

@@ -14,11 +14,11 @@ Short hipotético. Las imágenes son recreaciones hechas con IA y el video lo di
 | Vivían ciento veinte mil personas | [Wikipedia, Chernobyl exclusion zone](https://en.wikipedia.org/wiki/Chernobyl_exclusion_zone) |
 | En La Reina sí existe un reactor nuclear | RECH-1, de la CCHEN, en operación desde 1974, 5 MW. [World Nuclear News](https://world-nuclear-news.org/articles/iaea-team-assesses-utilisation-of-chilean-research) |
 | Seiscientas cuarenta veces más chico | 3.200 MW térmicos del reactor cuatro divididos por 5 MW |
-| No genera electricidad; produce material para la medicina | Reactor de investigación; su uso principal son los radioisótopos, sobre todo para medicina. Misma fuente |
+| Produce material para la medicina | Reactor de investigación; su uso principal son los radioisótopos, sobre todo para medicina. Misma fuente |
 
 ## Cálculos propios
 
-Distancias en línea recta desde el centro nuclear La Reina (punto aproximado): Plaza de Armas 11 km, Puente Alto 21 km, Maipú 23 km, aeropuerto 24 km, San Bernardo 24 km. Todas quedan dentro de los 30 km.
+Distancias en línea recta desde el centro nuclear La Reina (punto aproximado): Plaza de Armas 11 km, Puente Alto 21 km, Maipú 23 km, aeropuerto 24 km, San Bernardo 24 km. Todas quedan dentro de los 30 km. San Bernardo salió del guion al recortarlo, solo por tiempo.
 
 "Aquí serían millones" es una estimación: dentro del círculo queda la mayor parte del Gran Santiago, y la Región Metropolitana tiene 7.400.741 habitantes (Censo 2024).
 

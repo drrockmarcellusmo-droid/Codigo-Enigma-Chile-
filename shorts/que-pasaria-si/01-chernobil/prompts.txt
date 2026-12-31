@@ -29,3 +29,6 @@ Inside a small, clean and well-kept pool-type research reactor hall. Seen from t
 
 10 ciudad viva
 Present-day Santiago, Chile, alive at golden hour, seen from a green hill: thousands of buildings, warm lights beginning to turn on, traffic flowing along the avenues, clear air after rain and the enormous snow-capped Andes glowing orange behind the city. Hopeful, majestic mood. Photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces without signage or lettering. Vertical 9:16.
+
+MÚSICA
+La pista con percusión del short 04 (el texto con que se generó está en su prompts.txt), recortada por compases para que el golpe caiga en el momento clave. Los cortes están en "musica", dentro de montaje/short.json.

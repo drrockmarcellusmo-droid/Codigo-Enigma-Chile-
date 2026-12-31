@@ -30,3 +30,7 @@ Historical recreation of a busy downtown avenue in Santiago, Chile, in the winte
 
 viva
 Es la última imagen del short 01 (Santiago al atardecer), reutilizada como cierre de la serie.
+
+MÚSICA
+Pista tranquila generada en ElevenLabs (eleven_music_v2_5, instrumental, se pidieron 60 segundos y entregó 78), para los videos de tono más relajado. Los cortes están en "musica", dentro de montaje/short.json.
+Calm, mysterious documentary underscore at 84 BPM in A minor, instrumental, relaxed but moving forward, made to sit under a spoken voice: soft felt piano notes, warm analog pads, gentle muted pluck ostinato, light brushed percussion, round sub bass, sparse midrange and no lead melody. It starts immediately with the pluck pulse and a soft low piano note, adds the light percussion after 12 seconds, grows slightly warmer and fuller until 38 seconds, drops to near silence for two seconds, returns with a soft deep hit and the full gentle groove until 52 seconds, then resolves on a hopeful piano and string chord that fades out. Intimate, clean, warm production.

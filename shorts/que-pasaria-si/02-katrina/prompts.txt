@@ -30,3 +30,6 @@ A photorealistic vertical documentary photograph, a historical recreation of a m
 
 viva
 Es la última imagen del short 01 (Santiago al atardecer), reutilizada como cierre de la serie.
+
+MÚSICA
+La pista con percusión del short 04 (el texto con que se generó está en su prompts.txt), recortada por compases para que el golpe caiga en el momento clave. Los cortes están en "musica", dentro de montaje/short.json.
