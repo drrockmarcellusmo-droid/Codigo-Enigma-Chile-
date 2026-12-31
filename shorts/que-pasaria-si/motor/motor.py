@@ -61,12 +61,13 @@ def texto(d,xy,t,f,c,an="mm",st=7):d.text(xy,t,font=f,fill=c,anchor=an,stroke_wi
 def barras(p,t):
     B=D["barras"]
     if "bgb" not in G:G["bgb"]=Image.blend(base(B["fondo"]).resize((1080,1935)).crop((0,0,W,H)).filter(ImageFilter.GaussianBlur(9)),Image.new("RGB",(W,H),(6,14,20)),.62)
-    im=G["bgb"].copy();d=ImageDraw.Draw(im,"RGBA");d.text((540,330),B["titulo"],font=F(64 if len(B["titulo"])<20 else 52),fill=(255,255,255),anchor="mm");mx=max(f[2] for f in B["filas"]);y0,al=1090,560
+    im=G["bgb"].copy();d=ImageDraw.Draw(im,"RGBA");d.text((540,330),B["titulo"],font=F(64 if len(B["titulo"])<20 else 52),fill=(255,255,255),anchor="mm");mx=max(f[2] for f in B["filas"]);y0,al=1090,560;tres=len(B["filas"])==3;aw=95 if tres else 120
+    if "nota" in B:d.text((540,395),B["nota"],font=F(32,False),fill=(214,222,226),anchor="mm")
     for k,(n,sb,v,un,w) in enumerate(B["filas"]):
-        u=min(1,max(0,(t-p["pal"][w])/.9));u=1-(1-u)**3;x=300+k*480;h=al*v/mx*u;col=(92,176,214) if k==0 else AMA
+        u=min(1,max(0,(t-p["pal"][w])/.9));u=1-(1-u)**3;x=205+k*335 if tres else 300+k*480;h=al*v/mx*u;col=(92,176,214) if k==0 else AMA
         if t<p["pal"][w]-.05:continue
-        d.rectangle((x-120,y0-al,x+120,y0),fill=(255,255,255,16));d.rectangle((x-120,y0-h,x+120,y0),fill=col+(235,));d.text((x,y0-h-48),f"{round(v*u)} {un}".strip(),font=F(62),fill=(255,255,255),anchor="mm",stroke_width=5,stroke_fill=(6,14,20))
-        d.text((x,y0+48),n,font=F(42),fill=(255,255,255),anchor="mm");d.text((x,y0+98),sb,font=F(28,False),fill=(196,212,218),anchor="mm")
+        d.rectangle((x-aw,y0-al,x+aw,y0),fill=(255,255,255,16));d.rectangle((x-aw,y0-max(h,3),x+aw,y0),fill=col+(235,));d.text((x,y0-h-48),(f"{round(v*u):,}".replace(",",".")+" "+un).strip(),font=F(62),fill=(255,255,255),anchor="mm",stroke_width=5,stroke_fill=(6,14,20))
+        d.text((x,y0+48),n,font=F(36 if tres else 42),fill=(255,255,255),anchor="mm");d.text((x,y0+98),sb,font=F(28,False),fill=(196,212,218),anchor="mm")
     return np.asarray(im,np.float32)
 def mapa(p,t):
     """Circulo de distancia sobre un mapa simple. Cada punto: [nombre, km este, km norte, palabra en que aparece, dx, dy, ancla]."""
@@ -85,6 +86,20 @@ def mapa(p,t):
         if a<=0:continue
         X,Y=cx+x*k,cy-y*k;z=9+9*(1-a);d.ellipse((X-z,Y-z,X+z,Y+z),fill=(255,255,255,int(255*a)));d.text((X+ox,Y+oy),n,font=F(38),fill=(255,255,255,int(255*a)),anchor=an,stroke_width=4,stroke_fill=(9,17,22,int(255*a)))
     return np.asarray(im,np.float32)
+def energia(p,t):
+    """Punto y circulo a escala: si el area es la energia, 4 grados de magnitud son un millon de veces (radio x1000)."""
+    E=D["energia"]
+    if "bge" not in G:G["bge"]=Image.blend(base(E["fondo"]).resize((1080,1935)).crop((0,0,W,H)).filter(ImageFilter.GaussianBlur(10)),Image.new("RGB",(W,H),(5,12,18)),.74)
+    im=G["bge"].copy();d=ImageDraw.Draw(im,"RGBA");cx,cy=540,820;u=min(1,max(0,(t-p["pal"][E["circulo"][2]])/.75));u=u*u*(3-2*u)
+    if u>0:d.ellipse((cx-2000*u,cy-2000*u,cx+2000*u,cy+2000*u),fill=(176,48,28),outline=(255,120,72),width=8)
+    a=min(1,max(0,(t-p["pal"][E["punto"][2]]+.05)/.25));q=int(255*a)
+    if a>0:
+        d.ellipse((cx-2,cy-2,cx+2,cy+2),fill=(255,255,255,q));z=34+90*(1-a);d.ellipse((cx-z,cy-z,cx+z,cy+z),outline=(255,255,255,int(q*.8)),width=3);d.line((cx,cy+40,cx,cy+92),fill=(255,255,255,int(q*.8)),width=3)
+        d.text((cx,cy+128),E["punto"][0],font=F(46),fill=(255,255,255,q),anchor="mm");d.text((cx,cy+180),E["punto"][1],font=F(34,False),fill=(222,230,234,q),anchor="mm")
+    if u>.6:
+        q=int(255*(u-.6)/.4);d.text((540,470),E["circulo"][0],font=F(76),fill=(255,255,255,q),anchor="mm");d.text((540,545),E["circulo"][1],font=F(42,False),fill=(255,232,220,q),anchor="mm")
+    d.text((540,330),E["titulo"],font=F(52),fill=(255,255,255),anchor="mm");d.text((540,1160),E["nota"],font=F(30,False),fill=(214,222,226) if u<.6 else (255,226,214),anchor="mm")
+    return np.asarray(im,np.float32)
 def esquema(d,p,t):
     T=D["tapa"];y=T["y"];u=min(1,max(0,(t-p["pal"][T["aire"]])/.7));u=1-(1-u)**3
     if u>0:
@@ -101,9 +116,12 @@ def cuadro(p,t,n):
     fx();s=next((s for s in p["tomas"] if s["a"]<=t<s["b"]),p["tomas"][-1]);tm=s["tm"];nom=tm[1];u=min(1,max(0,(t-s["a"])/(s["b"]-s["a"])));ef=tm[6] if len(tm)>6 else ""
     if nom=="BARRAS":a=barras(p,t)
     elif nom=="MAPA":a=mapa(p,t)
+    elif nom=="ENERGIA":a=energia(p,t)
     else:
         z=(tm[2]+(tm[3]-tm[2])*u)*1.02;w=1620/z;h=w*H/W;vb=2.4 if "rayo" in ef else 1
         cx=(tm[4][0]+(tm[5][0]-tm[4][0])*u)*1620+vb*(2.6*math.sin(t*1.7)+1.4*math.sin(t*3.1));cy=(tm[4][1]+(tm[5][1]-tm[4][1])*u)*2902+vb*(2.6*math.sin(t*1.3+1)+1.2*math.sin(t*2.7))
+        if "temblor" in ef:
+            g=.45 if "leve" in ef else 1;cx+=g*(13*math.sin(t*41)+9*math.sin(t*67+1));cy+=g*(10*math.sin(t*47+2)+8*math.sin(t*73))
         x=min(max(cx-w/2,0),1620-w);y=min(max(cy-h/2,0),2902-h);a=np.asarray(base(nom).transform((W,H),Image.AFFINE,(w/W,0,x,0,h/H,y),Image.BICUBIC),np.float32)
         if "fuego" in ef:
             m=np.clip((a[...,0]-a[...,2]-55)/110,0,1)[...,None];a=a*(1+m*(.13*math.sin(t*11)+.09*math.sin(t*17.3+1)+.06*math.sin(t*29)))
@@ -126,7 +144,7 @@ def cuadro(p,t,n):
         for r0,r1,r2,r3,r4 in G["par"]:
             v=.05+.10*r2 if "fuego" in ef else .008+.02*r2;yy=((r1-t*v)%1)*H/2;xx=((r0+.02*math.sin(t*(.6+r3)+r4*6))%1)*W/2;k=.7+1.3*r3;q.ellipse((xx-k,yy-k,xx+k,yy+k),fill=int((120+120*r4)*(.6+.4*math.sin(t*(3+4*r3)+r0*9))))
         a=a+np.asarray(cp.filter(ImageFilter.GaussianBlur(.8)).resize((W,H),Image.BILINEAR),np.float32)[...,None]/255*(np.array([255,140,50])*.75 if "fuego" in ef else np.array([190,200,205])*.4)
-    a=a*(G["vin"] if nom not in("BARRAS","MAPA") else 1)+G["gr"][n%5];dt=t-s["a"]
+    a=a*(G["vin"] if nom not in("BARRAS","MAPA","ENERGIA") else 1)+G["gr"][n%5];dt=t-s["a"]
     if t>.3 and dt<.17:a=a+(1-dt/.17)*(60 if p["i"]==1 and tm[0]==0 else 24)
     im=Image.fromarray(np.clip(a,0,255).astype("uint8"));d=ImageDraw.Draw(im,"RGBA");i=str(p["i"])
     if "tapa" in ef:esquema(d,p,t)
@@ -135,6 +153,7 @@ def cuadro(p,t,n):
         yc=C.get("y",430);d.text((540,yc),f"{q//60:02d}:{q%60:02d}",font=F(190),fill=(255,255,255,al) if k<1 else AMA,anchor="mm",stroke_width=9,stroke_fill=(0,0,0,int(al*.9)));d.text((540,yc+125),C["texto"],font=F(36),fill=(255,255,255,al),anchor="mm",stroke_width=5,stroke_fill=(0,0,0,int(al*.9)))
     et=tm[7] if len(tm)>7 else D["etiquetas"].get(i,"RECREACIÓN CON IA · HIPOTÉTICO")
     if nom=="BARRAS":et=D["barras"].get("etiqueta","COMPARACIÓN CON DATOS REALES")
+    if nom=="ENERGIA":et="COMPARACIÓN CON DATOS REALES"
     z=d.textlength(et,font=F(26,False))/2+26;d.rounded_rectangle((540-z,148,540+z,200),26,fill=(0,0,0,150));d.text((540,174),et,font=F(26,False),fill=(255,255,255,235),anchor="mm")
     if i in D["titulos"]:texto(d,(540,300),D["titulos"][i],F(58),AMA)
     for c,x0,x1 in p["cap"]:

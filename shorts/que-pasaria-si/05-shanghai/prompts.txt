@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+skyline
+The skyline of Shanghai, China, at dusk seen from across the Huangpu river during a colossal earthquake: the cluster of giant skyscrapers of the Pudong district rises through clouds of dust, whole districts going dark while others still glow, rough choppy waves on the river, a heavy dark sky. Epic scale, ominous, realistic.
+
+chile
+Historical recreation of central Chile at dawn on 27 February 2010, after a great earthquake: a collapsed section of a modern concrete highway overpass with a few cars stopped at the broken edge, cracked asphalt, dust in the air, dry summer hills behind. Solemn, respectful, empty of people, cold first light.
+
+calle
+Street level on a wide avenue in Shanghai, China, during a violent earthquake at night. People of all ages seen only from behind run toward the middle of the road away from the tall buildings, street lamps and trees lean, small pieces of glass and dust fall through the air, the lights flicker. Tense, urgent, slight motion blur.
+
+gente
+A huge dense crowd filling a wide pedestrian shopping street in Shanghai, China, on a normal evening, seen from high above and behind so that no face is recognizable, thousands of people as far as the eye can see between tall buildings, warm evening lights.
+
+torres
+Aerial view of Shanghai, China, in hazy morning light: an endless forest of residential high-rise towers, hundreds of identical tall apartment buildings extending to the horizon, elevated highways winding between them. Overwhelming density, calm.
+
+suelo
+A street between modern apartment towers in Shanghai, China, after an earthquake where the soft soil has liquefied: grey wet silt and water have boiled up through long cracks in the pavement, parked cars are half sunk and tilted, one apartment tower in the background leans slightly. Empty of people, grey overcast light, eerie silence.
+
+apagon
+Night aerial view of Shanghai, China, in a total blackout after a great earthquake: dark silhouettes of thousands of towers under a deep blue sky, columns of dust and a few distant fires glowing orange, tiny red and blue emergency lights along one single avenue. Solemn, immense, respectful.
+
+paz
+Shanghai, China, today at sunrise seen from the riverside promenade: the intact modern skyline shining in soft golden light, calm river with one barge, two elderly people doing tai chi seen from behind in the foreground, clear sky in the upper third. Peaceful, hopeful.
+
+noche27
+Historical recreation of a quiet residential street in a Chilean city before dawn on 27 February 2010, minutes after a great earthquake, during a total blackout. Several families in pyjamas wrapped in blankets, seen only from behind, stand together in the middle of the street beside low houses, one person holds a flashlight and another a small battery radio, a nearly full bright moon lights the scene. Intimate, tender, solidarity, deep blue moonlight.
+
+MÚSICA
+musica-tension.mp3, la misma pista del short 04, completa y sin cortes: su golpe del segundo 39,4 cae en "Allá es casi imposible".

@@ -9,8 +9,9 @@
 - `short.json`:
   - `lineas`: personaje, pista, texto con `|` entre subtítulos, inicio de cada palabra en la pista y fin de la última.
   - `tomas`: por línea, `[palabra en que entra, imagen, zoom inicial, zoom final, foco inicial, foco final, efectos, etiqueta opcional]`. Cada foco es un punto `[x, y]` de 0 a 1.
-  - Efectos: `lluvia`, `rayo`, `fuego`, `humo`, `niebla`, `polvo`, `smog` (con `londres` para el tono amarillo y `denso`), `sirena`, `reloj` (cuenta regresiva, definida en `cuenta`) y `tapa` (esquema de la inversión térmica, definido en `tapa`).
-  - La imagen `BARRAS` dibuja el gráfico definido en `barras`.
+  - Efectos: `lluvia`, `rayo`, `fuego`, `humo`, `niebla`, `polvo`, `smog` (con `londres` para el tono amarillo y `denso`), `sirena`, `temblor` (cámara que tiembla; con `leve`, menos), `reloj` (cuenta regresiva, definida en `cuenta`) y `tapa` (esquema de la inversión térmica, definido en `tapa`).
+  - La imagen `BARRAS` dibuja el gráfico definido en `barras`, con dos o tres barras y una `nota` opcional bajo el título.
+  - La imagen `ENERGIA` compara dos sismos definidos en `energia`: un punto y un círculo cuya área es un millón de veces mayor. Solo sirve para una diferencia de 4 grados de magnitud.
   - La imagen `MAPA` dibuja un círculo de distancia con los puntos definidos en `mapa`.
   - `mar`: `[línea inicial, línea final, "ola" o "lejos"]`, para el ruido del maremoto o un oleaje suave.
   - `musica`: `pista` es el archivo y `tramos` los trozos que se usan, `[inicio, fin]` en segundos de la pista, o un número para dejar un silencio; así el golpe cae en el corte que uno quiera. Volumen en dB: `pausa` es la música respecto de la voz cuando nadie habla; `voz`, cuánto más baja mientras hablan; `ambiente`, el volumen de los efectos. La curva solo afecta a la música.
