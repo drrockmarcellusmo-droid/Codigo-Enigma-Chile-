@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+valpo
+The hills of Valparaiso, Chile, today seen from the port after a strong earthquake: colourful corrugated metal houses with cracked and fallen walls, a stopped funicular, dust in the air and a big column of fire smoke rising from the lower city. Dramatic, realistic.
+
+sf
+Historical recreation of a street in San Francisco on the morning of 18 April 1906: collapsed brick facades, bent tram rails, people in period clothing seen only from behind walking away with trunks, a wall of black smoke at the end of the street. Documentary.
+
+sffuego
+Historical recreation of San Francisco in April 1906 at night seen from a hilltop: the entire city burning below, orange glow under gigantic smoke clouds, a group of people in period clothing seen only from behind sitting on the grass with their belongings. Epic, sad.
+
+cerros
+A steep narrow street on a hill of Valparaiso, Chile, today after an earthquake: cracked pavement, fallen adobe wall, tangled electric cables, neighbours seen only from behind standing in the middle of the street looking at the bay below, where smoke rises. Honest, tense.
+
+agua
+Night scene on a hillside street of Valparaiso, Chile: a firefighter seen only from behind kneels beside a hydrant that gives only a thin trickle of water, an empty flat hose on the ground, houses glowing orange with fire farther up the hill. Helplessness, cinematic.
+
+carpas
+Historical recreation of a park in San Francisco in April 1906: long rows of white canvas tents on the grass, families in period clothing seen only from behind cooking on small fires, morning haze. Quiet, documentary.
+
+incendio
+A wildfire at night racing across a hill covered with small wooden houses in Valparaiso, Chile, thousands of embers in the wind, people seen only from behind going down a long stairway with blankets and a dog. Realistic, urgent.
+
+almendral
+Historical recreation of the El Almendral district of Valparaiso, Chile, in August 1906 after the earthquake: a wide street of ruined two storey buildings with only facades standing, beams and bricks, people in dark winter period clothing seen only from behind, smoke and grey rain clouds. Solemn.
+
+amanecer
+Valparaiso, Chile, today at calm golden dawn seen from a hill viewpoint: colourful houses, funicular tracks, the bay with ships, one person seen from behind leaning on a railing, clear sky in the upper third. Peaceful, hopeful.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.

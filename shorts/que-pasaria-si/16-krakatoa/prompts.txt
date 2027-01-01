@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+sur
+The waterfront of a small city in southern Chile with wooden shingle houses and fishing boats on a cold grey bay, several people seen only from behind looking at a colossal volcanic explosion on the horizon, a dark ash column tens of kilometres high with lightning inside. Terrifying scale, realistic.
+
+krakatoa
+Historical recreation of August 1883: a tropical volcanic island between two coasts explodes violently, black eruption column, red glow, ash rain, a small three masted sailing ship seen in the foreground over agitated sea. Dramatic, realistic.
+
+ola
+A gigantic dark tsunami wave about thirty metres high approaching a tropical coast with palm trees and empty bamboo houses, ash covered sky, in 1883, nobody visible. Ominous, realistic.
+
+ventana
+Inside a wooden house in Chiloe, Chile, the window glass shatters inward from a sudden shock wave, curtains and cups flying, a wood stove and a kettle, outside a grey bay with a distant eruption column. Frozen instant, sharp detail, nobody in the room.
+
+onda
+The Earth seen from orbit with a visible circular atmospheric shock wave spreading as thin concentric rings through the clouds over the southern Pacific and South America, sunlight grazing the horizon, black space above. Scientific, awe.
+
+volcan
+A perfect snowy volcano cone in southern Chile with a small calm white plume, a volcano monitoring station with a solar panel, an antenna and a seismic instrument box on dark volcanic ground in the foreground, clean blue sky, morning light. Calm, scientific.
+
+quizapu
+Historical recreation of April 1932 in the Andes of the Maule region, Chile: a tremendous plinian eruption column rises above bare mountains and spreads like a mushroom, a few muleteers in ponchos on horseback seen only from behind stopped on a ridge watching it. Epic, realistic.
+
+ceniza
+Historical recreation of a town street in central Chile in April 1932 at midday turned almost dark by falling volcanic ash: adobe houses with tiled roofs covered in grey, an old 1930s car with its headlights on, people seen only from behind with hats and umbrellas. Quiet, eerie.
+
+crater
+The wide pale volcanic crater and grey pumice desert of Quizapu in the Andes of Maule, Chile, today at golden hour, two hikers seen only from behind on a ridge, snowy mountains behind, clear sky in the upper third. Peaceful, vast.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.

@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+hornos
+A gigantic 1912 ocean liner with four tall funnels sinking by the bow at dusk in a rough dark sea, its lights still on, with the black rocky cliff of Cape Horn, Chile, rising behind it and an iceberg nearby. Epic scale, ominous, realistic.
+
+iceberg
+Historical recreation of April 1912 at night: a huge ocean liner with four funnels and rows of lit windows sails on a perfectly calm black sea under many stars toward a large pale iceberg in the foreground. Silent tension.
+
+popa
+Historical recreation of April 1912 at night: the stern of a huge ocean liner rises out of the icy sea with its last lights on, seen from a crowded wooden lifeboat in the foreground whose passengers are seen only from behind wrapped in blankets. Solemn, respectful.
+
+hielo
+A weathered blue iceberg drifting among enormous waves in front of the dark cliffs of Cape Horn, Chile, by day, strong wind blowing spray from the wave crests, low storm clouds, one albatross. Wild, realistic.
+
+noche
+A black, calm, freezing sea at night seen from water level, small pieces of ice floating, thin mist, a sky full of stars reflected on the water, nobody in the scene. Absolute silence.
+
+botes
+Historical recreation of April 1912 at night on the deck of an ocean liner: a white wooden lifeboat being lowered with ropes, passengers in coats and life vests seen only from behind crowded at the rail, warm lamps, breath visible in the cold. Tense, respectful.
+
+rescate
+Historical recreation of dawn in April 1912: a steamship with one tall funnel arrives among small icebergs, two white lifeboats row toward it, people seen only from behind, pink and grey light over the cold sea. Quiet relief.
+
+itata
+Historical recreation of August 1922 off the coast of Coquimbo, Chile: an old single funnel passenger and cargo steamer struggles in a violent storm, a huge grey wave breaks over its deck, rain, dark mountains of the coast in the distance. Dramatic, realistic.
+
+costa
+The rocky desert coast of Coquimbo, Chile, today at golden sunset, calm sea, a few white flowers floating on the water in the foreground, one person seen from behind standing on the rocks looking at the horizon, clear sky in the upper third. Peaceful, remembrance.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.

@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+calle
+A wide pedestrian street in downtown Santiago, Chile, today, completely empty at dusk, all metal shutters closed, one single person seen from behind in a long dark coat with a cloth over the mouth walking away, loose papers on the ground, snowy Andes at the far end. Ominous silence.
+
+barco
+Historical recreation of a Mediterranean harbour in 1347 at cold dawn: a worn wooden Genoese galley moored to a stone quay, a few sailors seen only from behind carrying sacks, several black rats running down the thick mooring rope. Tense, realistic.
+
+rata
+Extreme close-up of a wet black rat standing on a thick ship rope at night, lit by a warm lantern, sharp whiskers and fur detail, dark medieval harbour blurred behind. Unsettling, natural history photography.
+
+medieval
+Historical recreation of a narrow street in a medieval Italian city in 1348 at nightfall: townspeople in wool cloaks seen only from behind covering their mouths with cloth, a closed wooden cart covered with a grey blanket, torches, doors closed. Solemn, respectful.
+
+feria
+A neighbourhood street market in Santiago, Chile, today, abandoned: empty wooden stalls with torn striped awnings, overturned fruit crates, a stray dog walking alone, low houses on both sides, overcast morning light.
+
+astros
+Historical recreation of a medieval physician in a dark robe and cap seen from behind, standing at an open stone window at night with an astrolabe in one hand, looking at the stars and planets, candles and old books on a table. Contemplative.
+
+laboratorio
+Close-up of gloved hands in a modern hospital laboratory in Chile holding a small glass vial of antibiotic beside a petri dish with bacterial cultures, cool clean light, blurred scientist seen from behind in the background. Hopeful, precise.
+
+iquique
+Historical recreation of the port of Iquique, Chile, in 1903: pine wood buildings with balconies, a wooden pier, a steamship with one funnel and small boats, dock workers and women in period clothing seen only from behind, desert hill behind the city, hazy morning sun.
+
+quema
+Historical recreation of Iquique, Chile, in 1903 at dusk: an empty wooden house being burned on purpose by health workers in long coats with cloth over their mouths, seen only from behind, holding buckets, neighbours watching from a distance, smoke rising over the desert city. Sober, dramatic.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.

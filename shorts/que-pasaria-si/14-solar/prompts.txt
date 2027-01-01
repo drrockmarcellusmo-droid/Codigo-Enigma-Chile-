@@ -1,0 +1,32 @@
+Imágenes generadas en Digen (Image Bot, modelo Nano Banana 2), 9:16, 2K. 20 créditos cada una.
+Cierre común de todos los prompts: photorealistic documentary photograph, 35mm lens, muted teal and grey color grading, subtle film grain, honest everyday detail, clean surfaces free of signage or lettering.
+
+aurora
+The skyline of Santiago, Chile, at night during a total blackout, every building dark including its single very tall glass skyscraper, and above the snowy Andes the whole sky glows with an intense blood red aurora with vertical rays. Awe and unease, realistic night photography.
+
+sol
+The Sun seen from space throwing a colossal loop of plasma, a coronal mass ejection, toward a very small blue Earth far away in the lower part of the frame, black space, real solar observatory look. Immense scale.
+
+telegrafo
+Historical recreation of a telegraph office in September 1859 at night: a brass telegraph key on a wooden desk throws bright blue electric sparks, paper tape curling, the operator in a vest seen only from behind leaning back in surprise, an oil lamp. Dramatic.
+
+hospital
+A hospital corridor in Santiago, Chile, today during a blackout, lit only by small emergency lamps, two nurses seen only from behind pushing an empty stretcher quickly, one holding a flashlight. Tense, honest.
+
+avenida
+A main avenue in Santiago, Chile, in total darkness, traffic lights off, a long line of car headlights, several people seen only from behind standing on the pavement and looking up at a deep red sky between dark buildings. Cinematic.
+
+transformador
+A huge high voltage transformer at an electrical substation at night giving off smoke and a shower of orange sparks, two technicians in helmets seen only from behind at a safe distance, power pylons under a faint red sky. Realistic.
+
+ciudad
+Aerial night view of an enormous North American city completely without electricity, thousands of dark skyscrapers as black silhouettes, only tiny moving car lights, faint red and green aurora on the horizon. Eerie, vast.
+
+metro
+A modern underground metro station in Santiago, Chile, during a blackout, the train stopped with open doors and no lights, passengers seen only from behind walking calmly along the platform with the lights of their phones. Documentary, real.
+
+antigua
+Historical recreation of Valparaiso, Chile, in September 1859 at night: wooden houses on the hills and sailing ships in the bay, a few people in period clothing seen only from behind on a hillside looking up at a red and white aurora that fills the sky over the sea, oil lanterns. Wonder, painterly light but realistic.
+
+MÚSICA
+Pista musica-tension.mp3, la misma de los shorts anteriores. Los tramos usados están en montaje/short.json.
